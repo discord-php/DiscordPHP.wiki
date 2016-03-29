@@ -1,6 +1,6 @@
 We use StyleCI for our code formatting. Here is the config file we use:
 
-```
+```yml
 preset: psr2
 
 risky: false
