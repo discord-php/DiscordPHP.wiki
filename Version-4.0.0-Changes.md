@@ -7,6 +7,10 @@ Version 4.0.0 contains a lot of large changes that changes the way the whole wra
 - Moving to the repository pattern
     - We will be switching to the repository pattern (compared to the active record patter we were using). This means that instead of running `$guild->save();` you will be running something similar to `$discord->guilds->save($guild);`.
 
+## Possible Changes
+
+- Converting attributes such as `$channel->guild` to functions so promises aren't weird.
+
 ## Nothing is final!
 
 We are early into the development of Version 4 and things are bound to change before it is released. 
