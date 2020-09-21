@@ -6,6 +6,36 @@ This wiki is currently a work in progress. Content may be missing or inaccurate.
 
 ### Library Architecture
 
+### Promises
+
+As a stateful library there is mass data that needs to be processed. This requires asynchronous execution to prevent data loss and slow downs. This means that promises are required to be used for most methods that would require contact with the Discord servers. Methods are indicated if they return promises. Read up on the usage of promises [here](https://web.dev/promises/), albeit in a JavaScript context, but the concepts carry over to PHP.
+
+#### Promise Usage
+
+Here is an example of sending a message in a channel, which will return a promise:
+
+```php
+echo 'before message'.PHP_EOL;
+
+$channel->sendMessage('my message')->then(function (Message $message) {
+    echo 'Message sent!'.PHP_EOL;
+    // Message was successfully sent, continue with execution.
+})->otherwise(function (\Exception $e) {
+    echo 'Error sending message: '.$e->getMessage().PHP_EOL;
+    // Message was not sent and an error occured.
+});
+
+echo 'after message'.PHP_EOL;
+```
+
+The output from this code would be the following:
+
+```
+before message
+after message
+Message sent!
+```
+
 #### Parts
 
 Parts act as data containers and represent Discord objects such as messages, guilds and channels. 
