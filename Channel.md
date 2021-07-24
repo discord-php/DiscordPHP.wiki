@@ -1,6 +1,6 @@
 Channels can be either part of [Guild](Guild) (Server), [Group](Group) Channel (Group Direct Message), [User](User) Private Channel (Direct Message).
 
-## [Methods](//discord-php.github.io/DiscordPHP/reference/namespaces/discord-parts-channel.html)
+## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html)
 
 ### getPinnedMessages
 ### setPermissions
