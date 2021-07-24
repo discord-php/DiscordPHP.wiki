@@ -51,7 +51,7 @@ Only in Voice Channels
 Your BOT must have permission `manage_channels` in the server
 
 ```php
-$guild->create([
+$newchannel = $guild->create([
     'name' => '#mychannel'
     'topic' => 'topic of my channel'
     'nsfw' => false,
