@@ -1,6 +1,6 @@
-Members can be either part of [Guild](Guild) or Voice [Channel](Channel)
+Members can be either part of [Guild](Guild) or Voice [Channel](Channel). See [User](User) for Discord User object.
 
-## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html)
+## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Member.html)
 
 ### updateFromPresence
 ### ban
