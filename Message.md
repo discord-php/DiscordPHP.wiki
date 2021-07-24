@@ -1,4 +1,4 @@
-Messages are part of [Channel](Channel)
+Messages are part of [Channel](Channel) (Text Channel or Direct Message)
 
 ## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html)
 
@@ -28,7 +28,7 @@ $message = $channel->messages->get('id', '123123123123123123');
 
 If the code above returns `null`, you may need to fetch it first:
 ```php
-$channel->messages->fetch('123123123123123123')->done(function (Message$message) {
+$channel->messages->fetch('123123123123123123')->done(function (Message $message) {
     // ...
 });
 ```
