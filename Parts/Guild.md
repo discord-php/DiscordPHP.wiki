@@ -1,6 +1,6 @@
 Guilds are known as 'Discord Servers' in the Discord application.
 
-## Methods
+## [Methods](//discord-php.github.io/DiscordPHP/reference/namespaces/discord-parts-guild.html)
 
 ### getInvites
 `getInvites(): Promise(Collection[Invite])`
@@ -27,19 +27,25 @@ Creates a role in the guild with a given array of attributes. Returns the create
 
 Transfers the ownership of the guild to another member. The bot must be the owner of the guild. Returns a promise with no data.
 
-## Repositories
+## [Repositories](//discord-php.github.io/DiscordPHP/reference/namespaces/discord-repository-guild.html)
 
-> `$guild->roles: Role[]`
-> `$guild->channels: Channel[]`
-> `$guild->members: Member[]`
-> `$guild->invites: Invite[]`
+### [BanRepository](Ban)
 > `$guild->bans: Ban[]`
+### [ChannelRepository](Channel)
+> `$guild->channels: Channel[]`
+### [EmojiRepository](Emoji)
 > `$guild->emojis: Emoji[]`
+### [InviteRepository](Invite)
+> `$guild->invites: Invite[]`
+### [MemberRepository](Member)
+> `$guild->members: Member[]`
+### [RoleRepository](Role)
+> `$guild->roles: Role[]`
 
 ***
 
 ## Get a specific Guild
-Change '123123123123123123' with the Guild ID you want to retrieve.
+Change `123123123123123123` below with the Guild ID you want to retrieve.
 
 Cached:
 ```php
