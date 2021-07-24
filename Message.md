@@ -1,0 +1,34 @@
+Messages are part of [Channel](Channel)
+
+## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html)
+
+### getLinkAttribute
+### reply
+### crosspost
+### delayedReply
+### delayedDelete
+### react
+### deleteReaction
+### delete
+### createReactionCollector
+### addEmbed
+### getCreatableAttributes
+### getUpdatableAttributes
+### getRepositoryAttributes
+
+***
+
+## Get a specific Message
+You must first get the [Channel](Channel) object to use the code below. Change `123123123123123123` below with the Message ID you want to retrieve.
+
+Cached:
+```php
+$message = $channel->messages->get('id', '123123123123123123');
+```
+
+If the code above returns `null`, you may need to fetch it first:
+```php
+$channel->messages->fetch('123123123123123123')->done(function (Message$message) {
+    // ...
+});
+```
