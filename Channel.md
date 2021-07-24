@@ -52,7 +52,7 @@ Your BOT must have permission `manage_channels` in the server
 
 ```php
 $newchannel = $guild->create([
-    'name' => '#mychannel'
+    'name' => 'mychannel'
     'topic' => 'topic of my channel'
     'nsfw' => false,
 ]);
