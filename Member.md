@@ -22,12 +22,12 @@ You must first get the [Guild](Guild) object to use the code below. Change `1231
 
 Cached:
 ```php
-$message = $guild->members->get('id', '123123123123123123');
+$member = $guild->members->get('id', '123123123123123123');
 ```
 
 If the code above returns `null`, you may need to fetch it first:
 ```php
-$guild->members->fetch('123123123123123123')->done(function (Message $message) {
+$guild->members->fetch('123123123123123123')->done(function (Member $member) {
     // ...
 });
 ```
