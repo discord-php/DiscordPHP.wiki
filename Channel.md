@@ -32,13 +32,18 @@ Channels can be either part of [Guild](Guild) (Server), [Group](Group) Channel (
 
 ### [InviteRepository](Invite)
 ### [MessageRepository](Message)
+Only in Text Channels
+> `$channel->messages: Message[]`
 ### [OverwriteRepository](Overwrite)
+> `$channel->overwrites: Overwrite[]`
 ### [ReactionRepository](Reaction)
 ### [ThreadRepository](Thread)
 Incoming in v7
 ### [WebhookRepository](Webhook)
+> `$channel->webhooks: Webhook[]`
 ### [VoiceMemberRepository as MemberRepository](Member)
 Only in Voice Channels
+> `$channel->members: Member[]`
 
 ***
 
