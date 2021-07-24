@@ -35,3 +35,20 @@ Transfers the ownership of the guild to another member. The bot must be the owne
 > `$guild->invites: Invite[]`
 > `$guild->bans: Ban[]`
 > `$guild->emojis: Emoji[]`
+
+***
+
+## Get a specific Guild
+Change '123123123123123123' with the Guild ID you want to retrieve.
+
+Cached:
+```php
+$guild = $discord->guilds->get('id', '123123123123123123');
+```
+
+If the code above returns `null`, you may need to fetch it first:
+```php
+$discord->guilds->fetch('123123123123123123')->done(function (Guild $guild) {
+    // ...
+});
+```
