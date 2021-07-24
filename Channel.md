@@ -58,7 +58,7 @@ $guild->create([
 ]);
 
 $guild->save($newchannel)->done(function (Channel $channel) {
-    echo 'Created a new text channel: ', $channel;
+    echo 'Created a new text channel - ID: ', $channel->id;
 });
 ```
 
