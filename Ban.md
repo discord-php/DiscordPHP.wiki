@@ -10,15 +10,6 @@ A Ban is a ban on a user specific to a guild. It is also IP based.
 
 ***
 
-## Creating a Role in the Guild
-Your BOT must have permission `manage_roles` in the server
-
-```php
-$member->ban(5, 'bad person')->done(function (Ban $ban) {
-    // ...
-});
-```
-
 ## Get a specific Ban
 Retrieving a ban requires `GUILD_BANS` discord intent and `ban_members` channel permission
 
