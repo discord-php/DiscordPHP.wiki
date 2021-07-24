@@ -1,6 +1,6 @@
 Channels can be either part of [Guild](Guild) (Server), [Group](Group) Channel (Group Direct Message), [User](User) Private Channel (Direct Message).
 
-## Methods
+## [Methods](//discord-php.github.io/DiscordPHP/reference/namespaces/discord-parts-channel.html)
 
 ### getPinnedMessages
 ### setPermissions
@@ -28,13 +28,17 @@ Channels can be either part of [Guild](Guild) (Server), [Group](Group) Channel (
 ### getUpdatableAttributes
 ### getRepositoryAttributes
 
-## Repositories
+## [Repositories](//discord-php.github.io/DiscordPHP/reference/namespaces/discord-repository-channel.html)
 
-### [MemberRepository](Member) (Only in voice channel)
+### [InviteRepository](Invite)
 ### [MessageRepository](Message)
 ### [OverwriteRepository](Overwrite)
+### [ReactionRepository](Reaction)
+### [ThreadRepository](Thread)
+Incoming in v7
 ### [WebhookRepository](Webhook)
-
+### [VoiceMemberRepository as MemberRepository](Member)
+Only in Voice Channels
 
 ***
 
@@ -54,7 +58,7 @@ $guild->save($newchannel)->done(function (Channel $channel) {
 ```
 
 ## Get a specific Channel
-You must first get the [Guild](Guild) object to use the code below. Change '123123123123123123' with the Channel ID you want to retrieve.
+You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the Channel ID you want to retrieve.
 
 Cached:
 ```php
