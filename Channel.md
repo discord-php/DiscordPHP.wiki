@@ -110,7 +110,7 @@ $channel->moveMember($member)->done(function () {
 ```
 
 Or, change `123123123123123123` below with the Member ID
-```
+```php
 $channel->moveMember('123123123123123123')->done(function () {
     // ...
 });
