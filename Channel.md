@@ -58,7 +58,7 @@ Only in Voice Channels
 
 ## [Events](//discord-php.github.io/DiscordPHP/#events)
 
-Requires `Guild` [discord intent](Intent)
+Requires `GUILD` intent
 ### CHANNEL_CREATE
 ### CHANNEL_DELETE
 ### CHANNEL_UPDATE
