@@ -47,8 +47,8 @@ Only in Voice Channels
 
 ***
 
-## Creating a Text Channel in the Guild
-Your BOT must have permission `manage_channels` in the server
+## Create a Text Channel in the Guild
+Your BOT must have `manage_channels` guild permission
 
 ```php
 $newchannel = $guild->create([
@@ -62,7 +62,7 @@ $guild->save($newchannel)->done(function (Channel $channel) {
 });
 ```
 
-## Get a specific Channel
+## Get a Specific Channel
 You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the Channel ID you want to retrieve.
 
 Cached:
@@ -77,7 +77,7 @@ $guild->channels->fetch('123123123123123123')->done(function (Channel $channel) 
 });
 ```
 
-## Sending a Message to a Text Channel
+## Send a Message to a Text Channel
 ```php
 $channel->sendMessage('Hello world!');
 ```
