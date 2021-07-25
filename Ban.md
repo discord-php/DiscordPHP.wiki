@@ -18,9 +18,9 @@ A Ban is a ban on a user specific to a guild. It is also IP based.
 ## Ban a Member
 Your BOT must have `ban_members` [permission](Permission).
 
-You must first get the [Guild](Guild) and the [Member](Member) object to use the code below.
+You must first get the [Guild](Guild) object and the [Member](Member) object to use the code below.
 
-Ban the `$member` with reason "_bad person_" and delete messages from 5 days back:
+Ban the `$member` with reason "_bad person_" and delete their messages from 5 days back:
 ```php
 $member->ban(5, 'bad person')->done(function (Ban $ban) {
     // ...
