@@ -16,6 +16,11 @@ Messages are part of [Channel](Channel) (Text Channel or Direct Message)
 ### getUpdatableAttributes
 ### getRepositoryAttributes
 
+
+## Repositories
+
+### [ReactionRepository](Reaction)
+
 ## [Events](//discord-php.github.io/DiscordPHP/#events)
 
 Requires `GUILD_MESSAGES` intent for guild, or `DIRECT_MESSAGES` intent for direct message
