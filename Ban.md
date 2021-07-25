@@ -9,6 +9,7 @@ A Ban is a ban on a user specific to a guild. It is also IP based.
 ### getRepositoryAttributes
 
 ## [Events](//http://discord-php.github.io/DiscordPHP/#events)
+Requires `GUILDS` [discord intent](Intent)
 
 ### GUILD_BAN_ADD
 ### GUILD_BAN_REMOVE
@@ -16,9 +17,9 @@ A Ban is a ban on a user specific to a guild. It is also IP based.
 ***
 
 ## Ban a Member
-Your BOT must have `ban_members` [permission](Permission).
+Your BOT must have `ban_members` [permission](Permission)
 
-You must first get the [Guild](Guild) object and the [Member](Member) object to use the code below.
+You must first get the [Guild](Guild) object and the [Member](Member) object to use the code below
 
 Ban the `$member` with reason "_bad person_" and delete their messages from 5 days back:
 ```php
@@ -28,9 +29,9 @@ $member->ban(5, 'bad person')->done(function (Ban $ban) {
 ```
 
 ## Unban a Member
-Your BOT must have `ban_members` [permission](Permission).
+Your BOT must have `ban_members` [permission](Permission)
 
-You must first get the [Guild](Guild) object and the [Member](Member) object to use the code below. Change `123123123123123123` below with the User ID you want to retrieve.
+You must first get the [Guild](Guild) object and the [Member](Member) object to use the code below
 
 Unban with `$user` object:
 ```php
@@ -39,7 +40,7 @@ $guild->unban($user)->done(function () {
 });
 ```
 
-Or with User ID:
+Or, change `123123123123123123` below with the User ID:
 ```php
 $guild->unban('123123123123123123')->done(function () {
     // ...
