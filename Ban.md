@@ -28,10 +28,10 @@ $member->ban(5, 'bad person')->done(function (Ban $ban) {
 });
 ```
 
-## Unban a Member
+## Unban an User
 Your BOT must have `ban_members` [permission](Permission)
 
-You must first get the [Guild](Guild) object and the [Member](Member) object to use the code below
+You must first get the [Guild](Guild) object and the [User](User) object to use the code below
 
 Unban with `$user` object:
 ```php
