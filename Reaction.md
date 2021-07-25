@@ -1,0 +1,97 @@
+Reactions are part of [Message](Message).
+
+Represents a reaction to a message by members(s).
+
+## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Reaction.html)
+
+### isPartial
+### fetch
+### getUsers
+### getAllUsers
+
+## [Events](//discord-php.github.io/DiscordPHP/#events)
+
+Requires `GUILD_MESSAGE_REACTIONS` intent for guild, or `DIRECT_MESSAGE_REACTIONS` intent for direct message
+### MESSAGE_REACTION_ADD
+### MESSAGE_REACTION_REMOVE
+### MESSAGE_REACTION_REMOVE_ALL
+### MESSAGE_REACTION_REMOVE_EMOJI
+
+***
+
+## React to a message
+
+Your BOT must have `add_reactions` permission
+
+You must first get the [Message](Message) object to use the code below
+
+Adds a reaction `$emoji` to the `$message`:
+```php
+$message->react($emoji)->done(function () {
+    // ...
+});
+```
+
+Or with Unicode Emoji:
+```php
+$message->react('😀')->done(function () {
+    // ...
+});
+```
+
+Or with Custom Emoji:
+```php
+$message->react(':michael:251127796439449631')->done(function () {
+    // ...
+});
+```
+
+## Delete Reaction(s) from a Message
+
+Your BOT must have `manage_messages` permission (except `REACT_DELETE_ME`)
+
+You must first get the [Message](Message) object to use the code below
+
+Delete all reactions (e.g. delete all [😀1][❤️2])
+```php
+$message->deleteReaction(Message::REACT_DELETE_ALL)->done(function () {
+    // ...
+});
+```
+
+Delete reaction by current user (e.g. the bot reacted 😀 so **[😀4]** becomes [😀3]):
+```php
+$message->deleteReaction(Message::REACT_DELETE_ME, $emoji)->done(function () {
+    // ...
+});
+```
+
+Delete reaction by another user (e.g. another user reacted 😀 so [😀2] becomes [😀1]), change `123123123123123123` with User ID:
+```php
+$message->deleteReaction(Message::REACT_DELETE_ID, $emoji, '123123123123123123')->done(function () {
+    // ...
+});
+```
+
+Delete all reactions of one emoji (e.g. deleting 😂 from [😀1][😂4][❤️2] becomes [😀1][❤️2])
+```php
+$message->deleteReaction(Message::REACT_DELETE_EMOJI, $emoji)->done(function () {
+    // ...
+});
+```
+
+## Get a Specific Reaction
+
+You must first get the [Message](Message) object to use the code below. Change `😀` below with the emoji you want to retrieve
+
+Cached:
+```php
+$reaction = $message->reactions->get('id', '😀');
+```
+
+If the code above returns `null`, you may need to fetch it first:
+```php
+$message->reactions->fetch('😀')->done(function (Reaction $reactions) {
+    // ...
+});
+```
