@@ -13,14 +13,21 @@ Members can be either part of [Guild](Guild) or Voice [Channel](Channel). See [U
 ### getUpdatableAttributes
 ### getRepositoryAttributes
 
+## [Events](//discord-php.github.io/DiscordPHP/#events)
+
+Requires `GUILD_MEMBERs` intent
+### GUILD_MEMBER_ADD
+### GUILD_MEMBER_REMOVE
+### GUILD_MEMBER_UPDATE
+
 ***
 
-## Get a specific Member
+## Get a Specific Member
 Retrieving a Guild Member requires `GUILD_MEMBERS` intent
 
-You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the Message ID you want to retrieve.
+You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the Message ID you want to retrieve
 
-Cached:
+Cached (i.e. `loadAllMembers` option is `true`):
 ```php
 $member = $guild->members->get('id', '123123123123123123');
 ```
@@ -28,6 +35,16 @@ $member = $guild->members->get('id', '123123123123123123');
 If the code above returns `null`, you may need to fetch it first:
 ```php
 $guild->members->fetch('123123123123123123')->done(function (Member $member) {
+    // ...
+});
+```
+
+## Set a Nickname of a Member
+Your BOT must have `manage_nicknames` [permission](Permission)
+
+Set `$member` nick name to "_newnick_"
+```php
+$member->setNickname('newnick')->done(function () {
     // ...
 });
 ```
