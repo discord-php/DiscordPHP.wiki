@@ -36,7 +36,7 @@ $channel->createInvite([
 
 You must first get the [Channel](Channel) object to use the code below.
 
-Get all `$invites` to `$channel`
+Get all `$invites` to `$channel`:
 ```php
 $channel->getInvites()->done(function (Collection $invites) {
     foreach ($invites as $invite) {
