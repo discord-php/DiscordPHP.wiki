@@ -10,12 +10,30 @@ A Ban is a ban on a user specific to a guild. It is also IP based.
 
 ***
 
+## Ban a Member
+Your BOT must have `ban_members` [permission](Permission).
+
+```php
+$member->ban(5, 'bad person')->done(function (Ban $ban) {
+    // ...
+});
+```
+
+## Unban a Member
+Your BOT must have `ban_members` [permission](Permission)
+
+```php
+$guild->unban($user)->done(...);
+// or
+$guild->unban('user_id')->done(...);
+```
+
 ## Get a specific Ban
-Retrieving a ban requires `GUILD_BANS` discord intent and `ban_members` channel permission
+Retrieving a ban requires `GUILD_BANS` [discord intent](Intent) and `ban_members` [permission](Permission)
 
 You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the User ID you want to retrieve.
 
-Cached:
+Cached (i.e `retrieveBans` is set to `true`):
 ```php
 $ban = $guild->bans->get('user_id', '123123123123123123');
 ```
