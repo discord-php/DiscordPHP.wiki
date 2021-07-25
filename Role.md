@@ -10,8 +10,8 @@ A role defines permissions for the guild. Members can be added to the role. The 
 ### getRepositoryAttributes
 
 ## [Events](//discord-php.github.io/DiscordPHP/#events)
-Requires `GUILDS` [discord intent](Intent)
 
+Requires `GUILDS` [discord intent](Intent)
 ### GUILD_ROLE_CREATE
 ### GUILD_ROLE_UPDATE
 ### GUILD_ROLE_DELETE
@@ -19,6 +19,7 @@ Requires `GUILDS` [discord intent](Intent)
 ***
 
 ## Create a Role in the Guild
+
 Your BOT must have `manage_roles` [guild permission](Permission#Role)
 
 You must first get the [Guild](Guild) object to use the code below
@@ -36,6 +37,7 @@ $guild->createRole([
 ```
 
 ## Get a Specific Role
+
 You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the Role ID you want to retrieve
 
 Cached:
@@ -51,6 +53,7 @@ $guild->roles->fetch('123123123123123123')->done(function (Role $role) {
 ```
 
 ## Add a Member to the Role
+
 You must first get the [Member](Member) object to use the code below
 
 Add the `$member` to the `$role`:
@@ -68,6 +71,7 @@ $member->addRole('123123123123123123')->done(function () {
 ```
 
 ## Remove a Member from the Role
+
 You must first get the [Member](Member) object to use the code below
 
 Remove the `$member` from the `$role`:
