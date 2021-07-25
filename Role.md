@@ -21,20 +21,22 @@ Requires `GUILDS` [discord intent](Intent)
 ## Create a Role in the Guild
 Your BOT must have `manage_roles` [guild permission](Permission#Role)
 
+You must first get the [Guild](Guild) object to use the code below
+
 Create a role named "_New Role_" with pink color, hoisted, and mentionable:
 ```php
 $guild->createRole([
     'name' => 'New Role',
     'color' => 0xFF00FF,
     'hoist' => true,
-    'mentionable' => 0xFFFFFF,
+    'mentionable' => true
 ])->done(function (Role $role) {
     echo 'Created a new role - ID:', $role->id;
 });
 ```
 
 ## Get a Specific Role
-You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the Role ID you want to retrieve.
+You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the Role ID you want to retrieve
 
 Cached:
 ```php
@@ -49,7 +51,7 @@ $guild->roles->fetch('123123123123123123')->done(function (Role $role) {
 ```
 
 ## Add a Member to the Role
-You must first get the [Member](Member) object to use the code below. Change `123123123123123123` below with the Role ID.
+You must first get the [Member](Member) object to use the code below
 
 Add the `$member` to the `$role`:
 ```php
@@ -58,7 +60,7 @@ $member->addRole($role)->done(function () {
 });
 ```
 
-Or with role ID:
+Or, change `123123123123123123` below with the Role ID:
 ```php
 $member->addRole('123123123123123123')->done(function () {
     // ...
@@ -66,7 +68,7 @@ $member->addRole('123123123123123123')->done(function () {
 ```
 
 ## Remove a Member from the Role
-You must first get the [Member](Member) object to use the code below. Change `123123123123123123` below with the Role ID.
+You must first get the [Member](Member) object to use the code below
 
 Remove the `$member` from the `$role`:
 ```php
@@ -75,7 +77,7 @@ $member->removeRole($role)->done(function () {
 });
 ```
 
-Or with Role ID:
+Or, change `123123123123123123` below with the Role ID:
 ```php
 $member->removeRole('123123123123123123')->done(function () {
     // ...
