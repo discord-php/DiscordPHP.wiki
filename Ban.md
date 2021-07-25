@@ -9,7 +9,7 @@ A Ban is a ban on a user specific to a guild. It is also IP based.
 ### getRepositoryAttributes
 
 ## [Events](//http://discord-php.github.io/DiscordPHP/#events)
-Requires `GUILDS` [discord intent](Intent)
+Requires `GUILDS` intent
 
 ### GUILD_BAN_ADD
 ### GUILD_BAN_REMOVE
@@ -48,11 +48,11 @@ $guild->unban('123123123123123123')->done(function () {
 ```
 
 ## Get a Specific Ban
-Retrieving a ban requires `GUILD_BANS` [discord intent](Intent) and `ban_members` [guild permission](Permission)
+Retrieving a ban requires `GUILD_BANS` intent and `ban_members` permission
 
 You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the User ID you want to retrieve
 
-Cached (i.e `retrieveBans` intent was set to `true`):
+Cached (i.e `retrieveBans` option is `true`):
 ```php
 $ban = $guild->bans->get('user_id', '123123123123123123');
 ```
