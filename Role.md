@@ -9,7 +9,7 @@ A role defines permissions for the guild. Members can be added to the role. The 
 ### getUpdatableAttributes
 ### getRepositoryAttributes
 
-## [Events](Events)
+## [Events](//discord-php.github.io/DiscordPHP/#events)
 Requires `GUILDS` [discord intent](Intent)
 
 ### GUILD_ROLE_CREATE
