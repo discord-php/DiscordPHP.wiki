@@ -66,7 +66,7 @@ $message->deleteReaction(Message::REACT_DELETE_ME, $emoji)->done(function () {
 });
 ```
 
-Delete reaction by another user (e.g. another user reacted 😀 so [😀2] becomes [😀1]), change `123123123123123123` with User ID:
+Delete reaction by another user (e.g. an user reacted 😀 so [😀2] becomes [😀1]), change `123123123123123123` with User ID:
 ```php
 $message->deleteReaction(Message::REACT_DELETE_ID, $emoji, '123123123123123123')->done(function () {
     // ...
