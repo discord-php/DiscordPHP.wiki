@@ -115,3 +115,20 @@ $channel->moveMember('123123123123123123')->done(function () {
     // ...
 });
 ```
+
+## Set Permissions of a Member in a Channel
+Your BOT must have `manage_channels` [permission](Permission)
+
+You must first get the [Member](Member) object to use the code below
+
+Set `$member` permission in the `$channel` to allow send messages, attach files, but deny add reaction:
+```php
+$channel->setPermissions($member, [
+    'send_messages',
+    'attach_files',
+], [
+    'add_reactions',
+])->done(function () {
+    // ...
+});
+```
