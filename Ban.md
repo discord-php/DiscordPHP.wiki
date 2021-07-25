@@ -50,7 +50,7 @@ $guild->unban('123123123123123123')->done(function () {
 ## Get a Specific Ban
 Retrieving a ban requires `GUILD_BANS` [discord intent](Intent) and `ban_members` [guild permission](Permission)
 
-You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the User ID you want to retrieve.
+You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the User ID you want to retrieve
 
 Cached (i.e `retrieveBans` intent was set to `true`):
 ```php
