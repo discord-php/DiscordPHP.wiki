@@ -43,8 +43,6 @@ Only in Text Channels
 
 > `$channel->overwrites: Overwrite[]`
 
-### [ReactionRepository](Reaction)
-
 ### [ThreadRepository](Thread)
 
 Incoming in v7
