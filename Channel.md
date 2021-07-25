@@ -45,16 +45,28 @@ Incoming in v7
 Only in Voice Channels
 > `$channel->members: Member[]`
 
+## [Events](//discord-php.github.io/DiscordPHP/#events)
+Requires `Guild` [discord intent](Intent)
+
+### CHANNEL_CREATE
+### CHANNEL_DELETE
+### CHANNEL_UPDATE
+### CHANNEL_PINS_UPDATE
+
 ***
 
 ## Create a Text Channel in the Guild
 Your BOT must have `manage_channels` guild permission
 
+You must first get the [Guild](Guild) object to use the code below
+
+Create a text channel _#mychannel_ with topic "_Welcome to my channel!_" with NSFW off
 ```php
 $newchannel = $guild->create([
-    'name' => 'mychannel'
-    'topic' => 'topic of my channel'
-    'nsfw' => false,
+    'name' => 'mychannel',
+    'type' => Channel::TYPE_TEXT,
+    'topic' => 'Welcome to my channel!',
+    'nsfw' => false
 ]);
 
 $guild->save($newchannel)->done(function (Channel $channel) {
@@ -63,7 +75,7 @@ $guild->save($newchannel)->done(function (Channel $channel) {
 ```
 
 ## Get a Specific Channel
-You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the Channel ID you want to retrieve.
+You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the Channel ID you want to retrieve
 
 Cached:
 ```php
@@ -78,6 +90,28 @@ $guild->channels->fetch('123123123123123123')->done(function (Channel $channel) 
 ```
 
 ## Send a Message to a Text Channel
+Your BOT must have `send_messages` channel permission
+
+Send "_Hello world!_" to the `$channel`
 ```php
 $channel->sendMessage('Hello world!');
+```
+
+## Move a Member to a Voice Channel
+Your BOT must have `move_members` channel permission
+
+You must first get the [Member](Member) object to use the code below
+
+Move the `$member` to the `$channel`:
+```php
+$channel->moveMember($member)->done(function () {
+    // ...
+});
+```
+
+Or, change `123123123123123123` below with the Member ID
+```
+$channel->moveMember('123123123123123123')->done(function () {
+    // ...
+});
 ```
