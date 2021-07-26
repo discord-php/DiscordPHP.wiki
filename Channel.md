@@ -32,8 +32,6 @@ A Channel can be either a text or voice channel on a Discord guild.
 
 ## [Repositories](//discord-php.github.io/DiscordPHP/reference/namespaces/discord-repository-channel.html)
 
-### [InviteRepository](Invite)
-
 ### [MessageRepository](Message)
 
 Only in Text Channels
