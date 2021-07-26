@@ -1,0 +1,1 @@
+**Note:** Many wiki pages are currently Work In Progress. Consider reading the [docs](//discord-php.github.io/DiscordPHP) instead.
