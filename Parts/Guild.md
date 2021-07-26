@@ -1,6 +1,6 @@
-Guilds are part of Discord.
+Guilds are part of discord. Guilds are known as 'Discord Servers' in the Discord application.
 
-Guilds are known as 'Discord Servers' in the Discord application.
+A Guild is Discord's equivalent of a server. It contains all the Members, Channels, Roles, Bans etc.
 
 ## [Methods](//discord-php.github.io/DiscordPHP/reference/namespaces/discord-parts-guild.html)
 
@@ -57,28 +57,10 @@ Transfers the ownership of the guild to another member. The bot must be the owne
 
 ## [Events](//discord-php.github.io/DiscordPHP/#events)
 
-Requires `GUILD` intent:
-* GUILD_CREATE
-* GUILD_DELETE
-* GUILD_UPDATE
-* GUILD_ROLE_CREATE
-* GUILD_ROLE_UPDATE
-* GUILD_ROLE_DELETE
-
-Requires `GUILD_MEMBERS` intent:
-* GUILD_MEMBER_ADD
-* GUILD_MEMBER_REMOVE
-* GUILD_MEMBER_UPDATE
-
-Requires `GUILD_BANS` intent:
-* GUILD_BAN_ADD
-* GUILD_BAN_REMOVE
-
-Requires `GUILD_EMOJIS` intent:
-* GUILD_EMOJIS_UPDATE
-
-Requires `GUILD_INTEGRATIONS` intent:
-* GUILD_INTEGRATIONS_UPDATE
+Requires `GUILD` intent
+### GUILD_CREATE
+### GUILD_DELETE
+### GUILD_UPDATE
 
 ***
 
