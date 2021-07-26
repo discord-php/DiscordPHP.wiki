@@ -20,7 +20,7 @@ Change `123123123123123123` below with the User ID you want to retrieve
 
 Cached (i.e. `loadAllMembers` option is `true`):
 ```php
-$member = $discord->users->get('id', '123123123123123123');
+$user = $discord->users->get('id', '123123123123123123');
 ```
 
 If the code above returns `null`, you may need to fetch it first:
