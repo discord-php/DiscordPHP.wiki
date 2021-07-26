@@ -1,4 +1,4 @@
-Client is the [User](User) part of your discord BOT.
+Client is your discord BOT.
 
 The client is the main interface for the client. Most calls on the main class are forwarded here.
 
