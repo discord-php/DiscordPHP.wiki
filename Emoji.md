@@ -1,4 +1,4 @@
-Emoji are part of [Guild](Guild) (Server). See [Reaction](Reaction) for Emoji react on a [Message](Message)
+Emoji are part of [Guild](Guild) (Server). See [Reaction](Reaction) for Emoji react on a [Message](Message).
 
 An emoji object represents a custom emoji.
 
@@ -16,7 +16,7 @@ Requires `GUILD_EMOJIS` intent
 
 ## Get a Specific Emoji
 
-You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the User ID you want to retrieve
+You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the Emoji ID you want to retrieve
 
 Cached:
 ```php
