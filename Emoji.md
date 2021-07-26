@@ -1,4 +1,4 @@
-Emoji are part of [Guild](Guild) (Server). See [Reaction](Reaction) for Emoji react on a [Message](Message).
+Emojis are part of [Guild](Guild) (Server). See [Reaction](Reaction) for Emoji react on a [Message](Message).
 
 An emoji object represents a custom emoji.
 
@@ -7,7 +7,7 @@ An emoji object represents a custom emoji.
 ### toReactionString
 ### getRepositoryAttributes
 
-## [Events](//http://discord-php.github.io/DiscordPHP/#events)
+## [Events](//discord-php.github.io/DiscordPHP/#events)
 
 Requires `GUILD_EMOJIS` intent
 ### GUILD_EMOJIS_UPDATE
