@@ -9,8 +9,6 @@ Overwrites are be part of [Channel](Channel).
 
 ## Get a Specific Overwrite
 
-Your BOT must have `manage_roles` permission
-
 You must first get the [Channel](Channel) object to use the code below. Change `123123123123123123` below with the User ID or Role ID
 
 Cached:
