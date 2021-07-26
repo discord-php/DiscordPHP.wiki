@@ -10,7 +10,7 @@ A user is a general user that is not attached to a guild.
 ### createdTimestamp
 ### getRepositoryAttributes
 
-**
+***
 
 ## Get a Specific User
 
