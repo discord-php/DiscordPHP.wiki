@@ -28,7 +28,7 @@ Requires `GUILD_MEMBERS` intent
 
 Retrieving a Guild Member requires `GUILD_MEMBERS` intent
 
-You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the Message ID you want to retrieve
+You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the User ID you want to retrieve
 
 Cached (i.e. `loadAllMembers` option is `true`):
 ```php
