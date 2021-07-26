@@ -20,7 +20,7 @@ Requires `GUILDS` [discord intent](Intent)
 
 ## Create a Role in the Guild
 
-Your BOT must have `manage_roles` [guild permission](Permission#Role)
+Your BOT must have `manage_roles` permission
 
 You must first get the [Guild](Guild) object to use the code below
 
@@ -54,6 +54,8 @@ $guild->roles->fetch('123123123123123123')->done(function (Role $role) {
 
 ## Add a Member to the Role
 
+Your BOT must have `manage_roles` permission
+
 You must first get the [Member](Member) object to use the code below
 
 Add the `$member` to the `$role`:
@@ -71,6 +73,8 @@ $member->addRole('123123123123123123')->done(function () {
 ```
 
 ## Remove a Member from the Role
+
+Your BOT must have `manage_roles` permission
 
 You must first get the [Member](Member) object to use the code below
 
