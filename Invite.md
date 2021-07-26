@@ -47,16 +47,16 @@ $channel->getInvites()->done(function (Collection $invites) {
 
 ## Get a Specific Invite in a Guild
 
-You must first get the [Guild](Guild) object to use the code below. Change `abcdef` below with the Invite code you want to retrieve
+You must first get the [Guild](Guild) object to use the code below. Change `abc123` below with the Invite code you want to retrieve
 
 Cached:
 ```php
-$invite = $guild->invites->get('code', 'abcdef');
+$invite = $guild->invites->get('code', 'abc123');
 ```
 
 If the code above returns `null`, you may need to fetch it first:
 ```php
-$guild->invites->fetch('abcdef')->done(function (Invite $invite) {
+$guild->invites->fetch('abc123')->done(function (Invite $invite) {
     // ...
 });
 ```
