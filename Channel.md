@@ -1,4 +1,4 @@
-Channels can be either part of [Guild](Guild) (Server), [Group](Group) Channel (Group Direct Message), [User](User) Private Channel (Direct Message).
+Channels can be either part of [Guild](Guild) (Server), Group Channel (Group Direct Message), [User](User) Private Channel (Direct Message).
 
 A Channel can be either a text or voice channel on a Discord guild.
 
