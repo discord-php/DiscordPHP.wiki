@@ -1,0 +1,35 @@
+Overwrites are part of [Channel](Channel).
+
+Webhooks are a low-effort way to post messages to channels in Discord. They do not require a bot user or authentication to use.
+
+## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Webhook.html)
+
+### execute
+### getCreatableAttributes
+### getUpdatableAttributes
+### getRepositoryAttributes
+
+## [Events](//http://discord-php.github.io/DiscordPHP/#events)
+
+Requires `GUILD_WEBHOOKS` intent
+### WEBHOOKS_UPDATE
+
+***
+
+## Get a Specific Webhook
+
+Retrieving a webhook requires `manage_webhooks` permission
+
+You must first get the [Channel](Channel) object to use the code below. Change `123123123123123123` below with the Webhook ID you want to retrieve
+
+Cached (i.e `retrieveBans` option is `true`):
+```php
+$webhook = $channel->webhooks->get('id', '123123123123123123');
+```
+
+If the code above returns `null`, you may need to fetch it first:
+```php
+$channel->webhooks->fetch('123123123123123123')->done(function (Webhook $webhook) {
+    // ...
+});
+```
