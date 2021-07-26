@@ -68,7 +68,7 @@ Requires `GUILD` intent
 
 ## Create a Text Channel in the Guild
 
-Your BOT must have `manage_channels` guild permission
+Your BOT must have `manage_channels` permission
 
 You must first get the [Guild](Guild) object to use the code below
 
@@ -104,7 +104,7 @@ $guild->channels->fetch('123123123123123123')->done(function (Channel $channel) 
 
 ## Send a Message to a Text Channel
 
-Your BOT must have `send_messages` channel permission
+Your BOT must have `send_messages` permission
 
 Send "_Hello world!_" to the `$channel`:
 ```php
@@ -113,7 +113,7 @@ $channel->sendMessage('Hello world!');
 
 ## Move a Member to a Voice Channel
 
-Your BOT must have `move_members` channel permission
+Your BOT must have `move_members` permission
 
 You must first get the [Member](Member) object to use the code below
 
@@ -133,7 +133,7 @@ $channel->moveMember('123123123123123123')->done(function () {
 
 ## Set Permissions of a Member in a Channel
 
-Your BOT must have `manage_channels` [permission](Permission)
+Your BOT must have `manage_roles` permission
 
 You must first get the [Member](Member) object to use the code below
 
