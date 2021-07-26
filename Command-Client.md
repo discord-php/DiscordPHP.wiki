@@ -41,8 +41,6 @@ The command client takes an array of options in the constructor.
 To register a command you must provide a trigger (the command) and a callable or string. If a callable is provided and a string is returned the string will be posted to the channel as a reply to the initial message. If an array is returned, the command client will choose a random value from the array and will post it to the channel as the reply. If it is neither a string or array, it will not post anything. If a string is provided, it will be posted to the channel as a reply. If an array is provided, a random value will be chosen and posted to the channel as a reply.
 
 ```php
-<?php
-
 // Will respond to `ping` with `pong!`.
 $discord->registerCommand('ping', 'pong!');
 
@@ -60,18 +58,16 @@ $discord->registerCommand('cool-command', function ($message, $params) {
 
 The `registerCommand` function also has an `options` parameter which you can pass through any of the following values. None are required.
 
-|          Name        |                          Description                       |           Default        |
-|:--------------------:|:----------------------------------------------------------:|:------------------------:|
-| `description`        | The description of the command. Used for the help command. | No description provided. |
-| `usage`              | The usage of the command. Used for the help command.       | Empty.                   |
-| `aliases`            | An array of aliases that the command will also respond to. | Empty array.             |
+|        Name       |                         Description                        |           Default        |
+|:-----------------:|:----------------------------------------------------------:|:------------------------:|
+| `description`     | The description of the command. Used for the help command. | No description provided. |
+| `usage`           | The usage of the command. Used for the help command.       | Empty.                   |
+| `aliases`         | An array of aliases that the command will also respond to. | Empty array.             |
 
 
 Here is an expanded example from the last section using options.
 
 ```php
-<?php
-
 // Will respond to 'hi', 'hey', 'hello', 'wassup' with 'hey', 'hello' or 'wussup'.
 $discord->registerCommand('hi', ['hey', 'hello', 'wussup'], ['aliases' => ['hey', 'hello', 'wassup']]);
 ```
@@ -83,8 +79,6 @@ Sub-commands are commands that inherit the namespace of the main command. An exa
 Here is an example of these commands.
 
 ```php
-<?php
-
 $users = $discord->registerCommand('users', function () {
   // Form a list of users...
 });
