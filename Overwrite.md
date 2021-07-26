@@ -5,14 +5,6 @@ Overwrites are be part of [Channel](Channel).
 ### getUpdatableAttributes
 ### getRepositoryAttributes
 
-## [Events](//discord-php.github.io/DiscordPHP/#events)
-
-Requires `GUILD` intent
-### CHANNEL_CREATE
-### CHANNEL_DELETE
-### CHANNEL_UPDATE
-### CHANNEL_PINS_UPDATE
-
 ***
 
 ## Get a Specific Overwrite
@@ -35,7 +27,7 @@ $channel->overwrites->fetch('123123123123123123')->done(function (Overwrite $ove
 
 ## Set Overwrite Permissions of a Member in a Channel
 
-Your BOT must have `manage_channels` permission
+Your BOT must have `manage_roles` permission
 
 You must first get the [Channel](Channel) object and the [Member](Member) object to use the code below
 
