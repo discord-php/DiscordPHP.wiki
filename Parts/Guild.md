@@ -75,7 +75,7 @@ Cached:
 $guild = $discord->guilds->get('id', '123123123123123123');
 ```
 
-If the code above returns `null`, you may need to fetch it first:
+If the code above returns `null` (which most likely won't), you may need to fetch it first:
 ```php
 $discord->guilds->fetch('123123123123123123')->done(function (Guild $guild) {
     // ...
