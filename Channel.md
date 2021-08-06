@@ -86,7 +86,14 @@ $guild->save($newchannel)->done(function (Channel $channel) {
 
 ## Get a Specific Channel
 
-You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the Channel ID you want to retrieve
+Change `123123123123123123` below with the Channel ID you want to retrieve
+
+Cached:
+```php
+$channel = $discord->getChannel('123123123123123123');
+```
+
+You must first get the [Guild](Guild) object to use the code below
 
 Cached:
 ```php
