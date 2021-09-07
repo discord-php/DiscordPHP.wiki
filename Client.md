@@ -1,4 +1,4 @@
-Client is your discord BOT.
+Client is your Discord BOT.
 
 The client is the main interface for the client. Most calls on the main class are forwarded here.
 
@@ -7,7 +7,7 @@ Accesing client properties and methods can be done simply with the [$discord](Di
 ## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#methods)
 
 ### [save()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#method_save)
-Used to save the client instance to discord server
+Used to save the client instance to Discord API
 
 API Documentation: https://discord.com/developers/docs/resources/user#modify-current-user
 ```php
@@ -33,7 +33,7 @@ public setAvatar(string $filepath) : bool
 ```php
 $discord->setAvatar('/path/to/file');
 
-// To apply the avatar change in discord server:
+// To apply the avatar change in Discord API:
 $discord->save();
 ```
 **Return**
