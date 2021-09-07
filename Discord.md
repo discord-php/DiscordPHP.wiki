@@ -19,6 +19,13 @@ $discord->close();
 
 ### `factory(string $class[, mixed $data = [] ][, bool $created = false ])`
 Allows access to the part/repository factory.
+The use of factory with part is possible with the `new Part($discord, $data, $created);`
+```php
+// Preferred way
+$channel = new Channel($discord, ['name' = 'newchannel']);
+// Is equivalent to:
+$channel = $discord->factory(Channel::class, ['name' => 'newchannel']);
+```
 **Return**
 * **Part** the bot Part Factory
 * **Repository** the bot Repository Factory
@@ -75,7 +82,12 @@ $voiceClient = $discord->getVoiceClient('012345678910111213');
 ### `joinVoiceChannel(Channel $channel[, bool $mute = false ][, bool $deaf = true ][, LoggerInterface $logger = null ][, bool $check = true ])`
 Joins a voice channel.
 ```php
-$discord->joinVoiceChannel($channel);
+$discord->joinVoiceChannel($channel)->then(function (VoiceClient $vc) {
+    echo "Joined voice channel.\r\n";
+    $vc->playFile('myfile.mp3');
+}, function ($e) {
+    echo "There was an error joining the voice channel: {$e->getMessage()}\r\n"; 
+});
 ```
 **Return**
 * **PromiseInterface** the promise when bot has joined the voice channel
