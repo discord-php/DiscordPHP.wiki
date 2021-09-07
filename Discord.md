@@ -89,6 +89,8 @@ $discord->run();
 
 ### `updatePresence([Activity $activity = null ][, bool $idle = false ][, string $status = 'online' ][, bool $afk = false ])`
 Updates the bot clients presence. See [Activity](Activity)
+
+API Documentation: https://discord.com/developers/docs/topics/gateway#update-presence
 ```php
 $activity = new Activity($discord, [
     'name' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
