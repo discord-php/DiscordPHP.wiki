@@ -30,9 +30,9 @@ $discord->save();
 * **bool** `true` success
 
 ## [Repositories](//discord-php.github.io/DiscordPHP/reference/namespaces/discord-repository.html)
-* [Guild Repository](Guild)
-* [Private Channel Repository](Channel)
-* [User Repository](User)
+* [Guild Repository](Guild) `$discord->guilds`
+* [Private Channel Repository](Channel) `$discord->private_channels`
+* [User Repository](User) `$discord->users`
 
 ## [Updateable attributes](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#method_getUpdatableAttributes)
 ### Change the bot username
