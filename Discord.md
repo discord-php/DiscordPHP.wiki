@@ -72,7 +72,7 @@ $voiceClient = $discord->getVoiceClient('012345678910111213');
 * **VoiceClient** the bot Voice Client
 * `null` the bot has no Voice Client
 
-### `joinVoiceChannel(Channel $channel[, bool $mute = false ][, bool $deaf = true ][, LoggerInterface|null $logger = null ][, bool $check = true ])`
+### `joinVoiceChannel(Channel $channel[, bool $mute = false ][, bool $deaf = true ][, LoggerInterface $logger = null ][, bool $check = true ])`
 Joins a voice channel.
 ```php
 $discord->joinVoiceChannel($channel);
@@ -87,7 +87,7 @@ Starts the bot ReactPHP event loop.
 $discord->run();
 ```
 
-### `updatePresence([Activity|null $activity = null ][, bool $idle = false ][, string $status = 'online' ][, bool $afk = false ])`
+### `updatePresence([Activity $activity = null ][, bool $idle = false ][, string $status = 'online' ][, bool $afk = false ])`
 Updates the bot clients presence. See [Activity](Activity)
 ```php
 $activity = new Activity($discord, [
