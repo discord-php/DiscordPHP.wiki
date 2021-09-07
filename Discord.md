@@ -1,0 +1,1 @@
+Discord is the main object of your Discord BOT Application
