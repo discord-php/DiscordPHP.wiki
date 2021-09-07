@@ -27,7 +27,7 @@ $discord->save();
 **Returns**
 * **bool** `true` success
 
-## Repositories
+## [Repositories](//discord-php.github.io/DiscordPHP/reference/namespaces/discord-repository.html)
 * [Guild Repository](Guild)
 * [Private Channel Repository](Channel)
 * [User Repository](User)
