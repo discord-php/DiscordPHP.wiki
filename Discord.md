@@ -2,7 +2,7 @@ Discord is the main object of your Discord BOT Application
 
 ## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html)
 ### [__construct()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method___construct)
-Construct the DiscordPHP BOT instance
+Creates a Discord client instance.
 ```php
 public __construct([array<string|int, mixed> $options = [] ]) : mixed
 ```
@@ -17,7 +17,7 @@ $discord = new Discord([
 * **Discord** the bot instance
 
 ### [close()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_close)
-Close the DiscordPHP Bot client
+Closes the Discord client.
 ```php
 public close([bool $closeLoop = true ]) : void
 ```
@@ -29,10 +29,11 @@ $discord->close();
 
 ### [factory()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_factory)
 Allows access to the part/repository factory.
-The use of factory with part is possible with the `new Part($discord, $data, $created);`
 ```php
 public factory(string $class[, mixed $data = [] ][, bool $created = false ]) : Part|AbstractRepository
 ```
+
+The use of factory with part is possible with the `new Part($discord, $data, $created);`
 
 **Example**
 ```php
@@ -46,7 +47,7 @@ $channel = $discord->factory(Channel::class, ['name' => 'newchannel']);
 * **Repository** the bot Repository Factory
 
 ### [getChannel()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getChannel)
-Gets a channel by its snowflake ID.
+Gets a channel.
 ```php
 public getChannel(string|int $channel_id) : Channel|null
 ```
@@ -143,7 +144,7 @@ $discord->joinVoiceChannel($channel)->then(function (VoiceClient $vc) {
 * **PromiseInterface** the promise when bot has joined the voice channel
 
 ### [run()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_run)
-Starts the bot ReactPHP event loop.
+Starts the ReactPHP event loop.
 ```php
 public run() : void
 ```
@@ -155,12 +156,13 @@ $discord->run();
 ```
 
 ### [updatePresence()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_updatePresence)
-Updates the bot clients presence. See [Activity](Activity)
-
-API Documentation: https://discord.com/developers/docs/topics/gateway#update-presence
+Updates the clients presence.
 ```php
 public updatePresence([Activity|null $activity = null ][, bool $idle = false ][, string $status = 'online' ][, bool $afk = false ]) : void
 ```
+See [Activity](Activity)
+
+API Documentation: https://discord.com/developers/docs/topics/gateway#update-presence
 
 **Example**
 ```php
