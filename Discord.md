@@ -1,7 +1,7 @@
 Discord is the main object of your Discord BOT Application
 
-## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html)
-### [__construct()](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method___construct)
+## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html)
+### [__construct()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method___construct)
 Construct the DiscordPHP BOT instance
 ```php
 public __construct([array<string|int, mixed> $options = [] ]) : mixed
@@ -16,7 +16,7 @@ $discord = new Discord([
 **Return**
 * **Discord** the bot instance
 
-### [close()](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_close)
+### [close()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_close)
 Close the DiscordPHP Bot client
 ```php
 public close([bool $closeLoop = true ]) : void
