@@ -2,23 +2,27 @@ Client is your discord BOT.
 
 The client is the main interface for the client. Most calls on the main class are forwarded here.
 
+Accesing client properties and methods can be done simply with the `$discord` object.
+
 ## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html)
 
-### afterConstruct
-### setAvatar
 ### save
-### getUpdatableAttributes
-### getRepositoryAttributes
+Used to save the client instance to discord server
+```php
+$discord->save()->done(function () {
+    echo 'Updating bot data is done!';
+});
+```
+**Returns**
+* **ExtendedPromiseInterface**
 
-## Events
+### setAvatar
+Used to change the bot avatar / profile picture
+```php
+$discord->setAvatar('/path/to/file');
 
-* READY
-* RESUMED
-* PRESENCE_UPDATE
-* PRESENCES_REPLACE
-* TYPING_START
-* USER_SETTINGS_UPDATE
-* VOICE_STATE_UPDATE
-* VOICE_SERVER_UPDATE
-* GUILD_MEMBERS_CHUNK
-* INTERACTION_CREATE
+// To apply the avatar in discord server:
+$discord->save();
+```
+**Returns**
+* **bool** `true` success
