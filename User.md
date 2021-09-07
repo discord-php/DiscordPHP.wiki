@@ -28,7 +28,7 @@ $user = $discord->users->get('id', '123123123123123123');
 
 If the code above returns `null`, you may need to fetch it first:
 ```php
-$discord->users->fetch('123123123123123123')->done(function (User $User) {
+$discord->users->fetch('123123123123123123')->done(function (User $user) {
     // ...
 });
 ```
