@@ -175,7 +175,7 @@ $discord->updatePresence($activity);
 ```
 
 ## Events
-To handle various discord events, usually you can use `$discord->on(Event::EVENT_NAME, $callback);`
+To handle various events from Discord, you can use `$discord->on(EVENTNAME, CALLBACK);`
 
 ### [ready](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-WebSockets-Event.html#constant_READY)
 This event is called when the Discord BOT is ready (connected online).
