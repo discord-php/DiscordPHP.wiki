@@ -21,8 +21,18 @@ Used to change the bot avatar / profile picture
 ```php
 $discord->setAvatar('/path/to/file');
 
-// To apply the avatar in discord server:
+// To apply the avatar change in discord server:
 $discord->save();
 ```
 **Returns**
 * **bool** `true` success
+
+
+## [Updateable attributes](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#method_getUpdatableAttributes)
+### Change the bot username
+```php
+$discord->username = 'NewBotName';
+
+// To apply the name change in discord server:
+$discord->save();
+```
