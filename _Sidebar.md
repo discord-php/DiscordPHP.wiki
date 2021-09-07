@@ -1,5 +1,7 @@
 [Discord](Discord)
+
 [Client](Client)
+
 * [Guild](Guild)
   * [Ban](Ban)
   * [Channel](Channel)
