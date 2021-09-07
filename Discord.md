@@ -105,9 +105,22 @@ Updates the bot clients presence. See [Activity](Activity)
 API Documentation: https://discord.com/developers/docs/topics/gateway#update-presence
 ```php
 $activity = new Activity($discord, [
-    'name' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+    'name' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
     'type' => Activity::TYPE_WATCHING
 ]);
 
 $discord->updatePresence($activity);
+```
+
+## Events
+To handle various discord events, usually you can use `$discord->on(Event::EVENT_NAME, $callback);`
+
+### ready
+This event is called when the Discord BOT is ready (connected online).
+
+Gateway events should be registered inside the ready event, which is emitted once when the bot first starts and has connected to the gateway.
+```php
+$discord->on('ready', function ($discord) {
+    echo "Bot is ready.", PHP_EOL;
+});
 ```
