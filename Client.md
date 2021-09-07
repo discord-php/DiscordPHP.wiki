@@ -8,6 +8,8 @@ Accesing client properties and methods can be done simply with the [$discord](Di
 
 ### `save()`
 Used to save the client instance to discord server
+
+API Documentation: https://discord.com/developers/docs/resources/user#modify-current-user
 ```php
 $discord->save()->done(function () {
     echo 'Updating bot data is done!';
