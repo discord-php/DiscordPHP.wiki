@@ -29,7 +29,7 @@ $discord->save();
 
 ## Repositories
 * [Guild Repository](Guild)
-* [Private Channel Repository](Private Channel)
+* [Private Channel Repository](Channel)
 * [User Repository](User)
 
 ## [Updateable attributes](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#method_getUpdatableAttributes)
