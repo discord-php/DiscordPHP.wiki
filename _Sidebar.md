@@ -1,4 +1,5 @@
 [Discord](Discord)
+[Command Client](Command-Client)
 
 [Client](Client)
 
