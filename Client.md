@@ -2,7 +2,7 @@ Client is your discord BOT.
 
 The client is the main interface for the client. Most calls on the main class are forwarded here.
 
-Accesing client properties and methods can be done simply with the `$discord` object.
+Accesing client properties and methods can be done simply with the [$discord](Discord) object.
 
 ## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html)
 
