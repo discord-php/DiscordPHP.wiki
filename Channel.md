@@ -72,14 +72,14 @@ You must first get the [Guild](Guild) object to use the code below
 
 Create a text channel _#mychannel_ with topic "_Welcome to my channel!_" with NSFW off:
 ```php
-$newchannel = $guild->create([
+$newchannel = $guild->channels->create([
     'name' => 'mychannel',
     'type' => Channel::TYPE_TEXT,
     'topic' => 'Welcome to my channel!',
     'nsfw' => false
 ]);
 
-$guild->save($newchannel)->done(function (Channel $channel) {
+$guild->channels->save($newchannel)->done(function (Channel $channel) {
     echo 'Created a new text channel - ID: ', $channel->id;
 });
 ```
