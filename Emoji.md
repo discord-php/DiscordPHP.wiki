@@ -2,12 +2,11 @@ Emojis are part of [Guild](Guild) (Server). See [Reaction](Reaction) for Emoji r
 
 An emoji object represents a custom emoji.
 
-## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Emoji.html)
+## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Emoji.html#methods)
 
-### toReactionString
-### getRepositoryAttributes
+### [toReactionString()]()
 
-## [Events](//discord-php.github.io/DiscordPHP/#events)
+## [Events](https://discord-php.github.io/DiscordPHP/#events)
 
 Requires `GUILD_EMOJIS` intent
 ### GUILD_EMOJIS_UPDATE
@@ -18,12 +17,12 @@ Requires `GUILD_EMOJIS` intent
 
 You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the Emoji ID you want to retrieve
 
-Cached:
+Cached, synchronous:
 ```php
 $emoji = $guild->emojis->get('id', '123123123123123123');
 ```
 
-If the code above returns `null`, you may need to fetch it first:
+If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
 $guild->emojis->fetch('123123123123123123')->done(function (Emoji $emoji) {
     // ...
