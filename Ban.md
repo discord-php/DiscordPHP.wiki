@@ -4,9 +4,6 @@ A Ban is a ban on a user specific to a guild. It is also IP based.
 
 ## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Ban.html)
 
-### getCreatableAttributes
-### getUpdatableAttributes
-### getRepositoryAttributes
 
 ## [Events](//http://discord-php.github.io/DiscordPHP/#events)
 
@@ -33,7 +30,7 @@ $member->ban(5, 'bad person')->done(function (Ban $ban) {
 
 Your BOT must have `ban_members` [permission](Permission)
 
-You must first get the [Guild](Guild) object and the [User](User) object to use the code below
+You must first get the [Guild](Guild) object and the [User](User) object or User ID to use the code below
 
 Unban with `$user` object:
 ```php
