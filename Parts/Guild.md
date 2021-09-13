@@ -9,7 +9,7 @@ A Guild is Discord's equivalent of a server. It contains all the Members, Channe
 ### [createRole()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_createRole)
 
 ```php
-function createRole(array $data): Promise(Role)
+function createRole([array<string|int, mixed> $data = [] ]) : ExtendedPromiseInterface
 ```
 Creates a role in the guild with a given array of attributes. Returns the created role in a promise.
 
@@ -18,32 +18,34 @@ Creates a role in the guild with a given array of attributes. Returns the create
 ### [getInvites()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_getInvites)
 
 ```php
-function getInvites(): Promise(Collection[Invite])
+function getInvites() : ExtendedPromiseInterface
 ```
 Retrieves a list of invites in the guild. Returns a collection of invites in a promise.
 
 ### [getVoiceRegions()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_getVoiceRegions)
 
 ```php
-function getVoiceRegions(): Promise(Collection[object])
+function getVoiceRegions() : ExtendedPromiseInterface
 ```
 Retrieves a list of valid voice regions. Returns a collection of objects describing voice regions in a promise.
 
 ### [transferOwnership()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_transferOwnership)
 
 ```php
-function transferOwnership(Member|snowflake $member): Promise
+function transferOwnership(Member|int $member) : ExtendedPromiseInterface
 ```
 Transfers the ownership of the guild to another member. The bot must be the owner of the guild. Returns a promise with no data.
 
 ### [unban()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_unban)
 
 ```php
-function unban(User|string $user)
+function unban(User|string $user) : ExtendedPromiseInterface
 ```
 Unbans a member. Alias for `$guild->bans->unban($user)`
 
 ### [updateRolePositions()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_updateRolePositions)
+
+### [validateRegion()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_validateRegion)
 
 ## [Repositories](https://discord-php.github.io/DiscordPHP/reference/namespaces/discord-repository-guild.html)
 * [BanRepository](Ban) `$guild->bans`
