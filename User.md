@@ -1,16 +1,12 @@
 Users are part of [Client](Client). See [Member](Member) for Guild Member object.
 
-A user is a general user that is not attached to a guild.
+A user is a general discord user that is not attached to a guild.
 ## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-User.html#methods)
 
 ### [broadcastTyping()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-User.html#method_broadcastTyping)
-
 ### [createdTimestamp()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-User.html#method_createdTimestamp)
-
 ### [getAvatarAttribute()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-User.html#method_getAvatarAttribute)
-
 ### [getPrivateChannel()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-User.html#method_getPrivateChannel)
-
 ### [sendMessage()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-User.html#method_sendMessage)
 
 ***
