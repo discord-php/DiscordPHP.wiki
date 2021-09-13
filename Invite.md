@@ -2,13 +2,11 @@ Invites are part of [Guild](Guild) (Server).
 
 An invite to a Channel and Guild.
 
-## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Invite.html)
+## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Invite.html#methods)
 
-### accept
-### getCreatableAttributes
-### getRepositoryAttributes
+### [accept()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Invite.html#method_accept)
 
-## [Events](//discord-php.github.io/DiscordPHP/#events)
+## [Events](https://discord-php.github.io/DiscordPHP/#events)
 
 Requires `GUILD_INVITES` intent
 ### INVITE_CREATE
@@ -49,12 +47,12 @@ $channel->getInvites()->done(function (Collection $invites) {
 
 You must first get the [Guild](Guild) object to use the code below. Change `abc123` below with the Invite code you want to retrieve
 
-Cached:
+Cached, synchronous:
 ```php
 $invite = $guild->invites->get('code', 'abc123');
 ```
 
-If the code above returns `null`, you may need to fetch it first:
+If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
 $guild->invites->fetch('abc123')->done(function (Invite $invite) {
     // ...
