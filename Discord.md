@@ -6,6 +6,8 @@ Creates a Discord client instance.
 ```php
 function __construct([array<string|int, mixed> $options = [] ]) : mixed
 ```
+**Return**
+* **Discord** the bot instance
 
 **Example**
 ```php
@@ -13,8 +15,6 @@ $discord = new Discord([
     'token' => 'bot-token',
 ]);
 ```
-**Return**
-* **Discord** the bot instance
 
 ### [close()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_close)
 Closes the Discord client.
@@ -34,6 +34,9 @@ function factory(string $class[, mixed $data = [] ][, bool $created = false ]) :
 ```
 
 The use of factory with part is possible with the `new Part($discord, $data, $created);`
+**Return**
+* **Part** the bot Part Factory
+* **Repository** the bot Repository Factory
 
 **Example**
 ```php
@@ -42,94 +45,93 @@ $channel = new Channel($discord, ['name' = 'newchannel']);
 // Is equivalent to:
 $channel = $discord->factory(Channel::class, ['name' => 'newchannel']);
 ```
-**Return**
-* **Part** the bot Part Factory
-* **Repository** the bot Repository Factory
 
 ### [getChannel()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getChannel)
 Gets a channel.
 ```php
 function getChannel(string|int $channel_id) : Channel|null
 ```
+**Return**
+* **Channel** the [channel or private channel](Channel) part
 
 **Example**
 ```php
 $channel = $discord->getChannel('012345678910111213');
 ```
-**Return**
-* **Channel** the [channel or private channel](Channel) part
 
 ### [getFactory()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getFactory)
 Gets the factory.
 ```php
 function getFactory() : Factory
 ```
+**Return**
+* **Factory** the bot Factory object
 
 **Example**
 ```php
 $factory = $discord->getFactory();
 ```
-**Return**
-* **Factory** the bot Factory object
 
 ### [getHttpClient()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getHttpClient)
 Gets the HTTP client.
 ```php
 function getHttpClient() : Http
 ```
+**Return**
+* **Http** the bot Http object
 
 **Example**
 ```php
 $httpClient = $discord->getHttpClient();
 ```
-**Return**
-* **Http** the bot Http object
 
 ### [getLogger()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getLogger)
 Gets the logger being used.
 ```php
 function getLogger() : LoggerInterface
 ```
+**Return**
+* **LoggerInterface** the Logger interface
 
 **Example**
 ```php
 $logger = $discord->getLogger();
 ```
-**Return**
-* **LoggerInterface** the Logger interface
 
 ### [getLoop()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getLoop)
 Gets the loop being used by the bot client.
 ```php
 function getLoop() : LoopInterface
 ```
+**Return**
+* **LoopInterface** the bot Loop interface
 
 **Example**
 ```php
 $loop = $discord->getLoop();
 ```
-**Return**
-* **LoopInterface** the bot Loop interface
 
 ### [getVoiceClient()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getVoiceClient)
 Gets the bot voice client from a guild ID. Returns null if there is no voice client.
 ```php
 function getVoiceClient(string $guild_id) : VoiceClient|null
 ```
+**Return**
+* **VoiceClient** the bot Voice Client
+* `null` the bot has no Voice Client
 
 **Example**
 ```php
 $voiceClient = $discord->getVoiceClient('012345678910111213');
 ```
-**Return**
-* **VoiceClient** the bot Voice Client
-* `null` the bot has no Voice Client
 
 ### [joinVoiceChannel()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_joinVoiceChannel)
 Joins a voice channel.
 ```php
 function joinVoiceChannel(Channel $channel[, bool $mute = false ][, bool $deaf = true ][, LoggerInterface|null $logger = null ][, bool $check = true ]) : PromiseInterface
 ```
+**Return**
+* **PromiseInterface** the promise when bot has joined the voice channel
 
 **Example**
 ```php
@@ -140,8 +142,6 @@ $discord->joinVoiceChannel($channel)->then(function (VoiceClient $vc) {
     echo "There was an error joining the voice channel: {$e->getMessage()}\r\n"; 
 });
 ```
-**Return**
-* **PromiseInterface** the promise when bot has joined the voice channel
 
 ### [run()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_run)
 Starts the ReactPHP event loop.
