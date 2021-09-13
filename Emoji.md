@@ -4,7 +4,7 @@ An emoji object represents a custom emoji.
 
 ## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Emoji.html#methods)
 
-### [toReactionString()]()
+### [toReactionString()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Emoji.html#method_toReactionString)
 
 ## [Events](https://discord-php.github.io/DiscordPHP/#events)
 
