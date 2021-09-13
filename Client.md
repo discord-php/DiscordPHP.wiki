@@ -14,20 +14,24 @@ function save() : ExtendedPromiseInterface
 
 API Documentation: https://discord.com/developers/docs/resources/user#modify-current-user
 
+**Return**
+* **ExtendedPromiseInterface**
+
 **Example**
 ```php
 $discord->save()->done(function () {
     echo 'Updating bot data is done!';
 });
 ```
-**Return**
-* **ExtendedPromiseInterface**
 
 ### [setAvatar()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#method_setAvatar)
 Sets the users avatar.
 ```php
 function setAvatar(string $filepath) : bool
 ```
+
+**Return**
+* **bool** `true` success
 
 **Example**
 ```php
@@ -36,8 +40,6 @@ $discord->setAvatar('/path/to/file');
 // To apply the avatar change in Discord API:
 $discord->save();
 ```
-**Return**
-* **bool** `true` success
 
 ## [Repositories](https://discord-php.github.io/DiscordPHP/reference/namespaces/discord-repository.html)
 * [Guild Repository](Guild) `$discord->guilds`
