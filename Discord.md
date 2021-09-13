@@ -19,7 +19,7 @@ $discord = new Discord([
 ### [close()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_close)
 Closes the Discord client.
 ```php
-funcion close([bool $closeLoop = true ]) : void
+function close([bool $closeLoop = true ]) : void
 ```
 
 **Example**
