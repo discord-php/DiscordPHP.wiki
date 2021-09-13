@@ -1,27 +1,21 @@
 Messages are part of [Channel](Channel) (Text Channel or Direct Message)
 
-## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html)
+## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html)
 
-### getLinkAttribute
-### reply
-### crosspost
-### delayedReply
-### delayedDelete
-### react
-### deleteReaction
-### delete
-### createReactionCollector
-### addEmbed
-### getCreatableAttributes
-### getUpdatableAttributes
-### getRepositoryAttributes
-
+### [addEmbed()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_addEmbed)
+### [createReactionCollector()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_createReactionCollector)
+### [crosspost()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_crosspost)
+### [delayedDelete()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_delayedDelete)
+### [delayedReply()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_delayedReply)
+### [delete()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_delete)
+### [deleteReaction()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_deleteReaction)
+### [react()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_react)
+### [reply()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_reply)
 
 ## Repositories
+* [ReactionRepository](Reaction) `$message->reactions`
 
-### [ReactionRepository](Reaction)
-
-## [Events](//discord-php.github.io/DiscordPHP/#events)
+## [Events](https://discord-php.github.io/DiscordPHP/#events)
 
 Requires `GUILD_MESSAGES` intent for guild, or `DIRECT_MESSAGES` intent for direct message
 ### MESSAGE_CREATE
@@ -35,12 +29,12 @@ Requires `GUILD_MESSAGES` intent for guild, or `DIRECT_MESSAGES` intent for dire
 
 You must first get the [Channel](Channel) object to use the code below. Change `123123123123123123` below with the Message ID you want to retrieve
 
-Cached:
+Cached, synchrounous:
 ```php
 $message = $channel->messages->get('id', '123123123123123123');
 ```
 
-If the code above returns `null`, you may need to fetch it first:
+If the code above returns `null`, you may need to fetch it first (Promise, asynchrounous):
 ```php
 $channel->messages->fetch('123123123123123123')->done(function (Message $message) {
     // ...
