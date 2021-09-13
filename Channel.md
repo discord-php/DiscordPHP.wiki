@@ -2,7 +2,7 @@ Channels can be either part of [Guild](Guild) (Server), Group Channel (Group Dir
 
 A Channel can be either a text or voice channel on a Discord guild.
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html)
+## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#methods)
 
 ### [allowText()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_allowText)
 ### [allowVoice()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_allowVoice)
