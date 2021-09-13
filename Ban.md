@@ -2,7 +2,7 @@ Bans are part of [Guild](Guild) (Server).
 
 A Ban is a ban on a user specific to a guild. It is also IP based.
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Ban.html)
+## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Part.html#methods)
 
 
 ## [Events](https://http://discord-php.github.io/DiscordPHP/#events)
