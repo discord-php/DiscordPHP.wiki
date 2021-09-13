@@ -4,7 +4,7 @@ Discord is the main object of your Discord BOT Application
 ### [__construct()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method___construct)
 Creates a Discord client instance.
 ```php
-public __construct([array<string|int, mixed> $options = [] ]) : mixed
+function __construct([array<string|int, mixed> $options = [] ]) : mixed
 ```
 
 **Example**
@@ -19,7 +19,7 @@ $discord = new Discord([
 ### [close()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_close)
 Closes the Discord client.
 ```php
-public close([bool $closeLoop = true ]) : void
+funcion close([bool $closeLoop = true ]) : void
 ```
 
 **Example**
@@ -30,7 +30,7 @@ $discord->close();
 ### [factory()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_factory)
 Allows access to the part/repository factory.
 ```php
-public factory(string $class[, mixed $data = [] ][, bool $created = false ]) : Part|AbstractRepository
+function factory(string $class[, mixed $data = [] ][, bool $created = false ]) : Part|AbstractRepository
 ```
 
 The use of factory with part is possible with the `new Part($discord, $data, $created);`
@@ -49,7 +49,7 @@ $channel = $discord->factory(Channel::class, ['name' => 'newchannel']);
 ### [getChannel()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getChannel)
 Gets a channel.
 ```php
-public getChannel(string|int $channel_id) : Channel|null
+function getChannel(string|int $channel_id) : Channel|null
 ```
 
 **Example**
@@ -62,7 +62,7 @@ $channel = $discord->getChannel('012345678910111213');
 ### [getFactory()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getFactory)
 Gets the factory.
 ```php
-public getFactory() : Factory
+function getFactory() : Factory
 ```
 
 **Example**
@@ -75,7 +75,7 @@ $factory = $discord->getFactory();
 ### [getHttpClient()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getHttpClient)
 Gets the HTTP client.
 ```php
-public getHttpClient() : Http
+function getHttpClient() : Http
 ```
 
 **Example**
@@ -88,7 +88,7 @@ $httpClient = $discord->getHttpClient();
 ### [getLogger()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getLogger)
 Gets the logger being used.
 ```php
-public getLogger() : LoggerInterface
+function getLogger() : LoggerInterface
 ```
 
 **Example**
@@ -101,7 +101,7 @@ $logger = $discord->getLogger();
 ### [getLoop()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getLoop)
 Gets the loop being used by the bot client.
 ```php
-public getLoop() : LoopInterface
+function getLoop() : LoopInterface
 ```
 
 **Example**
@@ -114,7 +114,7 @@ $loop = $discord->getLoop();
 ### [getVoiceClient()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getVoiceClient)
 Gets the bot voice client from a guild ID. Returns null if there is no voice client.
 ```php
-public getVoiceClient(string $guild_id) : VoiceClient|null
+function getVoiceClient(string $guild_id) : VoiceClient|null
 ```
 
 **Example**
@@ -128,7 +128,7 @@ $voiceClient = $discord->getVoiceClient('012345678910111213');
 ### [joinVoiceChannel()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_joinVoiceChannel)
 Joins a voice channel.
 ```php
-public joinVoiceChannel(Channel $channel[, bool $mute = false ][, bool $deaf = true ][, LoggerInterface|null $logger = null ][, bool $check = true ]) : PromiseInterface
+function joinVoiceChannel(Channel $channel[, bool $mute = false ][, bool $deaf = true ][, LoggerInterface|null $logger = null ][, bool $check = true ]) : PromiseInterface
 ```
 
 **Example**
@@ -146,7 +146,7 @@ $discord->joinVoiceChannel($channel)->then(function (VoiceClient $vc) {
 ### [run()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_run)
 Starts the ReactPHP event loop.
 ```php
-public run() : void
+function run() : void
 ```
 
 **Example**
@@ -158,7 +158,7 @@ $discord->run();
 ### [updatePresence()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_updatePresence)
 Updates the clients presence.
 ```php
-public updatePresence([Activity|null $activity = null ][, bool $idle = false ][, string $status = 'online' ][, bool $afk = false ]) : void
+function updatePresence([Activity|null $activity = null ][, bool $idle = false ][, string $status = 'online' ][, bool $afk = false ]) : void
 ```
 See [Activity](Activity)
 
@@ -180,7 +180,7 @@ To handle various events from Discord, you can use `$discord->on(EVENTNAME, CALL
 ### [ready](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-WebSockets-Event.html#constant_READY)
 This event is called when the Discord BOT is ready (connected online).
 ```php
-public const READY = 'READY' 
+const READY = 'READY' 
 ```
 
 Gateway events should be registered inside the ready event, which is emitted once when the bot first starts and has connected to the gateway.
