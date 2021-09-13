@@ -1,6 +1,6 @@
 Messages are part of [Channel](Channel) (Text Channel or Direct Message)
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html)
+## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#methods)
 
 ### [addEmbed()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_addEmbed)
 ### [createReactionCollector()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_createReactionCollector)
