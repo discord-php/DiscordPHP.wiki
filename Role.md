@@ -2,14 +2,11 @@ Roles are part of [Guild](Guild) (Server). See [Overwrite](overwrite) for specif
 
 A role defines permissions for the guild. Members can be added to the role. The role belongs to a guild.
 
-## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Role.html)
+## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Role.html#methods)
 
-### setColor
-### getCreatableAttributes
-### getUpdatableAttributes
-### getRepositoryAttributes
+### [setColor()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Role.html#method_setColor)
 
-## [Events](//discord-php.github.io/DiscordPHP/#events)
+## [Events](https://discord-php.github.io/DiscordPHP/#events)
 
 Requires `GUILDS` [discord intent](Intent)
 ### GUILD_ROLE_CREATE
@@ -40,12 +37,12 @@ $guild->createRole([
 
 You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the Role ID you want to retrieve
 
-Cached:
+Cached, synchronous:
 ```php
 $role = $guild->roles->get('id', '123123123123123123');
 ```
 
-If the code above returns `null`, you may need to fetch it first:
+If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
 $guild->roles->fetch('123123123123123123')->done(function (Role $role) {
     // ...
