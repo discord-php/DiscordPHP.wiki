@@ -2,14 +2,13 @@ Reactions are part of [Message](Message).
 
 Represents a reaction to a message by members(s).
 
-## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Reaction.html)
+## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Reaction.html#methods)
 
-### isPartial
-### fetch
-### getUsers
-### getAllUsers
+### [getAllUsers()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Reaction.html#method_getAllUsers)
+### [getUsers()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Reaction.html#method_getUsers)
+### [isPartial()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Reaction.html#method_isPartial)
 
-## [Events](//discord-php.github.io/DiscordPHP/#events)
+## [Events](https://discord-php.github.io/DiscordPHP/#events)
 
 Requires `GUILD_MESSAGE_REACTIONS` intent for guild, or `DIRECT_MESSAGE_REACTIONS` intent for direct message
 ### MESSAGE_REACTION_ADD
@@ -84,12 +83,12 @@ $message->deleteReaction(Message::REACT_DELETE_EMOJI, $emoji)->done(function () 
 
 You must first get the [Message](Message) object to use the code below. Change `😀` below with the emoji you want to retrieve
 
-Cached:
+Cached, synchronous:
 ```php
 $reaction = $message->reactions->get('id', '😀');
 ```
 
-If the code above returns `null`, you may need to fetch it first:
+If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
 $message->reactions->fetch('😀')->done(function (Reaction $reactions) {
     // ...
