@@ -2,40 +2,48 @@ Guilds are part of discord. Guilds are known as 'Discord Servers' in the Discord
 
 A Guild is Discord's equivalent of a server. It contains all the Members, Channels, Roles, Bans etc.
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/namespaces/discord-parts-guild.html)
+## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#methods)
 
-### getInvites
+### [createdTimestamp()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_createdTimestamp)
 
-```php
-function getInvites(): Promise(Collection[Invite])
-```
-Retrieves a list of invites in the guild. Returns a collection of invites in a promise.
-
-### unban
-
-```php
-function unban(User|string $user)`
-Unbans a member. Alias for `$guild->bans->unban($user)`
-
-### getVoiceRegions
-
-```php
-function getVoiceRegions(): Promise(Collection[object])
-Retrieves a list of valid voice regions. Returns a collection of objects describing voice regions in a promise.
-
-### createRole
+### [createRole()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_createRole)
 
 ```php
 function createRole(array $data): Promise(Role)
 ```
 Creates a role in the guild with a given array of attributes. Returns the created role in a promise.
 
-### transferOwnership
+### [getAuditLog()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_getAuditLog)
+
+### [getInvites()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_getInvites)
+
+```php
+function getInvites(): Promise(Collection[Invite])
+```
+Retrieves a list of invites in the guild. Returns a collection of invites in a promise.
+
+### [getVoiceRegions()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_getVoiceRegions)
+
+```php
+function getVoiceRegions(): Promise(Collection[object])
+```
+Retrieves a list of valid voice regions. Returns a collection of objects describing voice regions in a promise.
+
+### [transferOwnership()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_transferOwnership)
 
 ```php
 function transferOwnership(Member|snowflake $member): Promise
 ```
 Transfers the ownership of the guild to another member. The bot must be the owner of the guild. Returns a promise with no data.
+
+### [unban()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_unban)
+
+```php
+function unban(User|string $user)
+```
+Unbans a member. Alias for `$guild->bans->unban($user)`
+
+### [updateRolePositions()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_updateRolePositions)
 
 ## [Repositories](https://discord-php.github.io/DiscordPHP/reference/namespaces/discord-repository-guild.html)
 * [BanRepository](Ban) `$guild->bans`
