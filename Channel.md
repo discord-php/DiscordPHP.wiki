@@ -69,19 +69,19 @@ $guild->channels->save($newchannel)->done(function (Channel $channel) {
 
 Change `123123123123123123` below with the Channel ID you want to retrieve
 
-Cached:
+Cached, synchronous:
 ```php
 $channel = $discord->getChannel('123123123123123123');
 ```
 
 You must first get the [Guild](Guild) object to use the code below
 
-Cached:
+Cached, synchronous:
 ```php
 $channel = $guild->channels->get('id', '123123123123123123');
 ```
 
-If the code above returns `null`, you may need to fetch it first:
+If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
 $guild->channels->fetch('123123123123123123')->done(function (Channel $channel) {
     // ...
