@@ -52,12 +52,12 @@ Retrieving a ban requires `GUILD_BANS` intent and `ban_members` permission
 
 You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the User ID you want to retrieve
 
-Cached (i.e `retrieveBans` option is `true`):
+Cached, synchronous (i.e `retrieveBans` option is `true`):
 ```php
 $ban = $guild->bans->get('user_id', '123123123123123123');
 ```
 
-If the code above returns `null`, you may need to fetch it first:
+If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
 $guild->bans->fetch('123123123123123123')->done(function (Ban $ban) {
     // ...
