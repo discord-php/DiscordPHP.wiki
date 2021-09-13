@@ -2,59 +2,40 @@ Channels can be either part of [Guild](Guild) (Server), Group Channel (Group Dir
 
 A Channel can be either a text or voice channel on a Discord guild.
 
-## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html)
+## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html)
 
-### getPinnedMessages
-### setPermissions
-### setOverwrite
-### getMessage
-### moveMember
-### muteMember
-### unmuteMember
-### createInvite
-### deleteMessages
-### limitDelete
-### getMessageHistory
-### pinMessage
-### unpinMessage
-### getInvites
-### sendMessage
-### editMessage
-### sendEmbed
-### sendFile
-### broadcastTyping
-### createMessageCollector
-### allowText
-### allowVoice
-### getCreatableAttributes
-### getUpdatableAttributes
-### getRepositoryAttributes
+### [allowText()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_allowText)
+### [allowVoice()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_allowVoice)
+### [broadcastTyping()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_broadcastTyping)
+### [createInvite()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_createInvite)
+### [createMessageCollector()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_createMessageCollector)
+### [deleteMessages()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_deleteMessages)
+### [editMessage()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_editMessage)
+### [getInvites()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_getInvites)
+### [getMessage()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_getMessage)
+### [getMessageHistory()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_getMessageHistory)
+### [getPinnedMessages()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_getPinnedMessages)
+### [limitDelete()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_limitDelete)
+### [moveMember()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_moveMember)
+### [muteMember()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_muteMember)
+### [pinMessage()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_pinMessage)
+### [sendEmbed()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_sendEmbed)
+### [sendFile()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_sendFile)
+### [sendMessage()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_sendMessage)
+### [setOverwrite()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_setOverwrite)
+### [setPermissions()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_setPermissions)
+### [unmuteMember()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_unmuteMember)
+### [unpinMessage()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#method_unpinMessage)
 
-## [Repositories](//discord-php.github.io/DiscordPHP/reference/namespaces/discord-repository-channel.html)
+## [Repositories](https://discord-php.github.io/DiscordPHP/reference/namespaces/discord-repository-channel.html)
 
-### [MessageRepository](Message)
+* [MessageRepository](Message) Only in Text Channels `$channel->messages`
+* [OverwriteRepository](Overwrite) `$channel->overwrites`
+* [ThreadRepository](Thread) _Incoming in v7_
+* [WebhookRepository](Webhook) `$channel->webhooks`
+* [VoiceMemberRepository as MemberRepository](Member) Only in Voice Channels `$channel->members`
 
-Only in Text Channels
-> `$channel->messages: Message[]`
-
-### [OverwriteRepository](Overwrite)
-
-> `$channel->overwrites: Overwrite[]`
-
-### [ThreadRepository](Thread)
-
-Incoming in v7
-
-### [WebhookRepository](Webhook)
-
-> `$channel->webhooks: Webhook[]`
-
-### [VoiceMemberRepository as MemberRepository](Member)
-
-Only in Voice Channels
-> `$channel->members: Member[]`
-
-## [Events](//discord-php.github.io/DiscordPHP/#events)
+## [Events](https://discord-php.github.io/DiscordPHP/#events)
 
 Requires `GUILD` intent
 ### CHANNEL_CREATE
