@@ -8,12 +8,12 @@ Overwrites are part of [Channel](Channel). Also known as "Channel Permissions" i
 
 You must first get the [Channel](Channel) object to use the code below. Change `123123123123123123` below with the User ID or Role ID
 
-Cached:
+Cached, synchronous:
 ```php
 $overwrite = $channel->overwrites->get('id', '123123123123123123');
 ```
 
-If the code above returns `null`, you may need to fetch it first:
+If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
 $channel->overwrites->fetch('123123123123123123')->done(function (Overwrite $overwrite) {
     // ...
