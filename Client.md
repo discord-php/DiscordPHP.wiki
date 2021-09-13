@@ -9,7 +9,7 @@ Accesing client properties and methods can be done simply with the [$discord](Di
 ### [save()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#method_save)
 Saves the client instance.
 ```php
-public save() : ExtendedPromiseInterface
+function save() : ExtendedPromiseInterface
 ```
 
 API Documentation: https://discord.com/developers/docs/resources/user#modify-current-user
@@ -26,7 +26,7 @@ $discord->save()->done(function () {
 ### [setAvatar()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#method_setAvatar)
 Sets the users avatar.
 ```php
-public setAvatar(string $filepath) : bool
+function setAvatar(string $filepath) : bool
 ```
 
 **Example**
