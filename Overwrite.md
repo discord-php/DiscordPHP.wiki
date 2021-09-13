@@ -1,9 +1,6 @@
-Overwrites are be part of [Channel](Channel).
+Overwrites are part of [Channel](Channel). Also known as "Channel Permissions" in Discord.
 
-## [Methods](//discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Overwrite.html)
-
-### getUpdatableAttributes
-### getRepositoryAttributes
+## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Overwrite.html)
 
 ***
 
