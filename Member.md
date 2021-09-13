@@ -2,7 +2,7 @@ Members can be either part of [Guild](Guild) or Voice [Channel](Channel). See [U
 
 A member is a relationship between a user and a guild. It contains user-to-guild specific data like roles.
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Member.html)
+## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Member.html#methods)
 
 ### [addRole()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Member.html#method_addRole)
 ```php
