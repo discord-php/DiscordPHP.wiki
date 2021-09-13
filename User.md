@@ -21,12 +21,12 @@ Your BOT must share Guild with the User
 
 Change `123123123123123123` below with the User ID you want to retrieve
 
-Cached (i.e. `loadAllMembers` option is `true`):
+Cached, synchronous (i.e. `loadAllMembers` option is `true`):
 ```php
 $user = $discord->users->get('id', '123123123123123123');
 ```
 
-If the code above returns `null`, you may need to fetch it first:
+If the code above returns `null`, you may need to fetch it first (Promise, synchronous):
 ```php
 $discord->users->fetch('123123123123123123')->done(function (User $user) {
     // ...
