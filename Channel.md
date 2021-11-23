@@ -140,15 +140,26 @@ You can update channel properties like the name, topic, nsfw, slowmode, etc
 
 Your BOT must have `manage_channels` permission
 
-You must first get the [Guild](Guild) and the [Channel](#get-specific-channel) object to use the code below
+You must first get the [Guild](Guild) and the [Channel](#get-a-specific-channel) object to use the code below
 
 Rename a text channel to __#mycoolchannel__:
 ```php
-$channel = $guild->channels->get('123123123123123123');
+$myChannel = $guild->channels->get('123123123123123123');
 
-$channel->name = 'mycoolchannel';
+$myChannel->name = 'mycoolchannel';
 
-$guild->channels->save($newchannel)->done(function (Channel $channel) {
-    echo 'Renamed text channel - ID: ', $channel->id;
+$guild->channels->save($myChannel)->done(function (Channel $channel) {
+    echo 'Renamed my channel to: ', $channel->name;
+});
+```
+
+## Delete a Channel
+Your BOT must have `manage_channels` permission
+
+You must first get the [Guild](Guild) object to use the code below. You can either use the (Channel)[Channel] object or the snowflake ID
+
+```php
+$guild->channels->delete('123123123123123123')->done(function (Channel $channel) {
+    echo 'Deleted channel: ', $channel->name;
 });
 ```
