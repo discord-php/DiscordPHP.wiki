@@ -134,3 +134,21 @@ $channel->setPermissions($member, [
     // ...
 });
 ```
+
+## Update a Channel
+You can update channel properties like the name, topic, nsfw, slowmode, etc
+
+Your BOT must have `manage_channels` permission
+
+You must first get the [Guild](Guild) and the [Channel](#get-specific-channel) object to use the code below
+
+Rename a text channel to __#mycoolchannel__:
+```php
+$channel = $guild->channels->get('123123123123123123');
+
+$channel->name = 'mycoolchannel';
+
+$guild->channels->save($newchannel)->done(function (Channel $channel) {
+    echo 'Renamed text channel - ID: ', $channel->id;
+});
+```
