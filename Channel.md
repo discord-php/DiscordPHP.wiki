@@ -156,7 +156,7 @@ $guild->channels->save($myChannel)->done(function (Channel $channel) {
 ## Delete a Channel
 Your BOT must have `manage_channels` permission
 
-You must first get the [Guild](Guild) object to use the code below. You can either use the (Channel)[Channel] object or the snowflake ID
+You must first get the [Guild](Guild) object to use the code below. You can either use the [Channel](Channel) object or the snowflake ID
 
 ```php
 $guild->channels->delete('123123123123123123')->done(function (Channel $channel) {
