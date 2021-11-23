@@ -49,3 +49,21 @@ Repositories contain many parts. An example is a channel repository:
 Creating and modifying parts must be done through the respective channel. An example is if you are modifying a channel:
 1. The channel part is modified.
 2. The channel part is saved through the repository, which sends an HTTP request to the Discord servers to update the object remotely, and stores the part in the local repository.
+
+Depending on the repository, you may use:
+* `create()` to create a Part (just in your script)
+* `fetch()` to fetch a Part (from Discord server)
+* `save()` to save a Part (submit & apply into Discord server)
+* `delete()` to delete a Part (delete from Discord server if exist)
+
+Additionally you may:
+* `fresh()` load or refresh a part from the Discord server
+* `freshen()` load or refresh all parts from the Discord server
+
+An example of a message part life cycle in a Channel:
+1. a Member sends "hello" Message
+2. Your BOT triggers Event::MESSAGE_CREATE then `create()` the [Message](Message) Part
+   1. Additionally store it to your $[channel](Channel)->[messages](Message) Repository if you enabled `saveMessages` option (a.k.a Cached)
+3. If your BOT has the appropriate permission, you may for instance `delete()` the [Message](Message) Part
+4. Your BOT sends a HTTP request to Discord server to DELETE that message
+5. When `done()` your BOT removes the Message Part from the $[channel](Channel)->[messages](Message) Repository
