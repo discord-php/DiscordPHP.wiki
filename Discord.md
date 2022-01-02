@@ -34,6 +34,7 @@ function factory(string $class[, mixed $data = [] ][, bool $created = false ]) :
 ```
 
 The use of factory with part is possible with the `new Part($discord, $data, $created);`
+
 **Return**
 * **Part** the bot Part Factory
 * **Repository** the bot Repository Factory
@@ -41,7 +42,7 @@ The use of factory with part is possible with the `new Part($discord, $data, $cr
 **Example**
 ```php
 // Preferred way
-$channel = new Channel($discord, ['name' = 'newchannel']);
+$channel = new Channel($discord, ['name' => 'newchannel']);
 // Is equivalent to:
 $channel = $discord->factory(Channel::class, ['name' => 'newchannel']);
 ```
@@ -73,7 +74,7 @@ $factory = $discord->getFactory();
 ```
 
 ### [getHttpClient()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getHttpClient)
-Gets the HTTP client.
+Gets the [HTTP client](https://github.com/discord-php/DiscordPHP-Http).
 ```php
 function getHttpClient() : Http
 ```
@@ -86,7 +87,7 @@ $httpClient = $discord->getHttpClient();
 ```
 
 ### [getLogger()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getLogger)
-Gets the logger being used.
+Gets the PSR-3 logger being used.
 ```php
 function getLogger() : LoggerInterface
 ```
@@ -99,7 +100,7 @@ $logger = $discord->getLogger();
 ```
 
 ### [getLoop()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getLoop)
-Gets the loop being used by the bot client.
+Gets the [ReactPHP event loop](https://github.com/reactphp/event-loop) loop being used by the bot client.
 ```php
 function getLoop() : LoopInterface
 ```
