@@ -64,15 +64,13 @@ An example of a message part life cycle in a Channel:
 1. a Member sends a "hello" Message remotely
 2. Your BOT received Event::MESSAGE_CREATE then `create()` the [Message](Message) Part
    1. Additionally store it locally to your $[channel](Channel)->[messages](Message) Repository if you enabled `saveMessages` option (i.e. Cached)
-3. If your BOT has the appropriate permission, you may for intance `delete()` the [Message](Message) Part
-4. Your BOT sends a HTTP DELETE request for that message to Discord remotely
+3. If your BOT has the appropriate permission, you may for intance `delete()` the [Message](Message) Part. Your BOT sends a HTTP DELETE request for that message to Discord remotely
 5. When `done()` your BOT deletes the Message Part locally from the $[channel](Channel)->[messages](Message) Repository
 ```php
 $discord->on(Event::MESSAGE_CREATE, function (Message $message, Discord $discord) { // 2
     if ($message->content == 'hello') { // 1
-        $message->delete() // 3
-        ->done(function ($deletedMessage) { // 4
-            // 5
+        $message->delete() // 4
+        ->done(function ($deletedMessage) { // 5
         });
     }
 });
