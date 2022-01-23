@@ -25,6 +25,7 @@ $member->ban(5, 'bad person')->done(function (Ban $ban) {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/guild#create-guild-ban
 
 ## Unban an User
 
@@ -45,6 +46,7 @@ $guild->unban('123123123123123123')->done(function () {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/guild#remove-guild-ban
 
 ## Get a Specific Ban
 
@@ -63,3 +65,4 @@ $guild->bans->fetch('123123123123123123')->done(function (Ban $ban) {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/guild#get-guild-ban
