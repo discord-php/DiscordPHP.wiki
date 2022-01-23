@@ -40,3 +40,4 @@ $channel->messages->fetch('123123123123123123')->done(function (Message $message
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/channel#get-channel-message
