@@ -44,7 +44,9 @@ Retrieves a list of valid voice regions. Returns a collection of objects describ
 
 ### [leave()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_leave)
 
-Leaves the guild.
+Leaves the guild. Alias for `$discord->guilds->leave($guild->id)`.
+
+https://discord.com/developers/docs/resources/user#leave-guild
 
 ### [transferOwnership()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_transferOwnership)
 
@@ -57,12 +59,15 @@ Transfers the ownership of the guild to another member. The bot must be the owne
 
 Unbans a member. Alias for `$guild->bans->unban($user)`.
 
+https://discord.com/developers/docs/resources/guild#remove-guild-ban
+
 ```php
 function unban(User|string $user) : ExtendedPromiseInterface
 ```
-Unbans a member. Alias for `$guild->bans->unban($user)`
 
 ### [updateRolePositions()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_updateRolePositions)
+
+https://discord.com/developers/docs/resources/guild#modify-guild-role-positions
 
 ### [validateRegion()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_validateRegion)
 
