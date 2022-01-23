@@ -186,7 +186,7 @@ const READY = 'READY'
 
 **Example**
 ```php
-$discord->on(Event::READY, function ($discord) {
+$discord->on(Event::READY, function ($data, $discord) {
     echo "Bot is connected.", PHP_EOL;
 });
 ```
