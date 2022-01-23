@@ -32,3 +32,4 @@ $channel->webhooks->fetch('123123123123123123')->done(function (Webhook $webhook
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/webhook#get-channel-webhooks
