@@ -13,13 +13,6 @@ Cached, synchronous:
 $overwrite = $channel->overwrites->get('id', '123123123123123123');
 ```
 
-If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
-```php
-$channel->overwrites->fetch('123123123123123123')->done(function (Overwrite $overwrite) {
-    // ...
-});
-```
-
 ## Set Overwrite Permissions of a Member in a Channel
 
 Your BOT must have `manage_roles` permission
@@ -48,3 +41,4 @@ $channel->setOverwrite($member, $overwrite)->done(function () {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/channel#edit-channel-permissions
