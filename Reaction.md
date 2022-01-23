@@ -30,6 +30,7 @@ $message->react($emoji)->done(function () {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/channel#create-reaction
 
 Or with Unicode Emoji:
 ```php
@@ -51,33 +52,44 @@ Your BOT must have `manage_messages` permission (except `REACT_DELETE_ME`)
 
 You must first get the [Message](Message) object to use the code below
 
-Delete all reactions (e.g. delete all [😀1][❤️2])
+### Delete all reactions
+(e.g. delete all [😀1][❤️2])
 ```php
 $message->deleteReaction(Message::REACT_DELETE_ALL)->done(function () {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/channel#delete-all-reactions
 
-Delete reaction by current user (e.g. the bot reacted 😀 so **[😀4]** becomes [😀3]):
+
+### Delete reaction by current user
+(e.g. the bot reacted 😀 so **[😀4]** becomes [😀3]):
 ```php
 $message->deleteReaction(Message::REACT_DELETE_ME, $emoji)->done(function () {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/channel#delete-own-reaction
 
-Delete reaction by another user (e.g. an user reacted 😀 so [😀2] becomes [😀1]), change `123123123123123123` with User ID:
+
+### Delete reaction by another user
+(e.g. an user reacted 😀 so [😀2] becomes [😀1]), change `123123123123123123` with User ID:
 ```php
 $message->deleteReaction(Message::REACT_DELETE_ID, $emoji, '123123123123123123')->done(function () {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/channel#delete-user-reaction
 
-Delete all reactions of one emoji (e.g. deleting 😂 from [😀1][😂4][❤️2] becomes [😀1][❤️2])
+
+### Delete all reactions of one emoji
+(e.g. deleting 😂 from [😀1][😂4][❤️2] becomes [😀1][❤️2])
 ```php
 $message->deleteReaction(Message::REACT_DELETE_EMOJI, $emoji)->done(function () {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/channel#delete-all-reactions-for-emoji
 
 ## Get a Specific Reaction
 
@@ -94,3 +106,4 @@ $message->reactions->fetch('😀')->done(function (Reaction $reactions) {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/channel#get-reactions
