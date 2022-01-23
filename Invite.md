@@ -1,4 +1,4 @@
-Invites are part of [Channel](Channel) and [Guild](Guild) (Server).
+Invites are part of [Guild](Guild) (Server).
 
 An invite to a Channel and Guild.
 
