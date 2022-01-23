@@ -1,4 +1,4 @@
-The command client is an easy way to build your own bot without all the hassle of processing the users command and separating parameters.
+The command client is an easy way to build your own bot without all the hassle of processing the users command (by message) and separating parameters.
 
 ## Basics
 The command client is built into the DiscordPHP package and can be imported and used without any extra requirements. The command client is built off the default client so all of the functions and variables you used on the main client can be used in the command client.
@@ -34,7 +34,7 @@ The command client takes an array of options in the constructor.
 | `name`                | The name of the bot. Used for help menus etc.                        | The username of the bot user.   |
 | `description`         | The description of the bot. Used for help menus etc.                 | `A bot made with DiscordPHP.`   |
 | `defaultHelpCommand`  | Whether the command client should register the default help command. | `true`                          |
-| `discordOptions`      | An array of options that will be passed to the main Discord client.  | Empty array.                    |
+| `discordOptions`      | An array of options that will be passed to the main [Discord](Discord) client.  | Empty array.                    |
 
 ## Registering Commands
 
