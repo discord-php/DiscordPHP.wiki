@@ -214,7 +214,7 @@ $discord->on('reconnected', function ($discord) {
 ```
 
 ### closed
-This event is called after `$discord->close()`
+This event is called after `$discord->close()`.
 
 **Example**
 ```php
