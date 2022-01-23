@@ -2,12 +2,12 @@ Client is your Discord BOT.
 
 The client is the main interface for the client. Most calls on the main class are forwarded here.
 
-Accesing client properties and methods can be done simply with the [$discord](Discord) object.
+Accessing client properties and methods can be done simply with the [$discord](Discord) object.
 
 ## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#methods)
 
 ### [save()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#method_save)
-Saves the client instance.
+Saves the client Part. Call this function after you are modifying the client attributes to apply the change.
 ```php
 function save() : ExtendedPromiseInterface
 ```
@@ -20,24 +20,24 @@ API Documentation: https://discord.com/developers/docs/resources/user#modify-cur
 **Example**
 ```php
 $discord->save()->done(function () {
-    echo 'Updating bot data is done!';
+    echo 'Bot data updated!';
 });
 ```
 
 ### [setAvatar()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#method_setAvatar)
-Sets the users avatar.
+Sets the Bot avatar.
 ```php
 function setAvatar(string $filepath) : bool
 ```
 
 **Return**
-* **bool** `true` success
+* **bool** `true` on success
 
 **Example**
 ```php
 $discord->setAvatar('/path/to/file');
 
-// To apply the avatar change in Discord API:
+// To apply the avatar change in Discord:
 $discord->save();
 ```
 
