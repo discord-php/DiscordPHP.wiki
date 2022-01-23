@@ -64,6 +64,7 @@ $guild->members->fetch('123123123123123123')->done(function (Member $member) {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/guild#get-guild-member
 
 ## Set a Nickname of a Member
 
@@ -75,3 +76,4 @@ $member->setNickname('newnick')->done(function () {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/guild#modify-guild-member
