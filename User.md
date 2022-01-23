@@ -1,4 +1,4 @@
-Users are part of [Client](Client). See [Member](Member) for Guild Member object.
+Users are part of [Bot client](Client). See [Member](Member) for [Guild](Guild) Member object.
 
 A user is a general discord user that is not attached to a guild.
 ## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-User.html#methods)
