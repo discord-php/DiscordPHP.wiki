@@ -27,3 +27,5 @@ If the code above returns `null`, you may need to fetch it first (Promise, async
 $guild->emojis->fetch('123123123123123123')->done(function (Emoji $emoji) {
     // ...
 });
+```
+https://discord.com/developers/docs/resources/emoji#get-guild-emoji
