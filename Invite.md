@@ -26,7 +26,7 @@ $channel->createInvite([
     'max_age' => 60, // 1 minute
     'max_uses' => 5, // 5 uses
 ])->done(function (Invite $invite) {
-    // ...
+    echo "Here is the invite link: {$invite->invite_url}";
 });
 ```
 
@@ -42,6 +42,7 @@ $channel->getInvites()->done(function (Collection $invites) {
     }
 });
 ```
+https://discord.com/developers/docs/resources/channel#get-channel-invites
 
 ## Get a Specific Invite in a Guild
 
@@ -58,3 +59,4 @@ $guild->invites->fetch('abc123')->done(function (Invite $invite) {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/invite#get-invite
