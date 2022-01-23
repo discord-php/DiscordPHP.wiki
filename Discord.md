@@ -203,6 +203,16 @@ $discord->on('ready', function ($discord) {
 });
 ```
 
+### reconnected
+This event is called when the websocket has sucessfully reconnected
+
+**Example**
+```php
+$discord->on('reconnected', function ($discord) {
+    echo "Bot is reconnected.", PHP_EOL;
+});
+```
+
 ### raw
 **This is only for advanced users.**
 
