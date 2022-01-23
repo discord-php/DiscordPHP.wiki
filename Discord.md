@@ -179,7 +179,7 @@ $discord->updatePresence($activity);
 To handle various events from Discord, you can use `$discord->on(EVENTNAME, CALLBACK);`
 
 ### [READY](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-WebSockets-Event.html#constant_READY)
-This event is called when the [Discord `Ready` gateway](https://discord.com/developers/docs/topics/gateway#ready) is dispatched
+This event is called when [Discord `Ready` gateway](https://discord.com/developers/docs/topics/gateway#ready) is dispatched (connected online).
 ```php
 const READY = 'READY' 
 ```
@@ -192,9 +192,9 @@ $discord->on(Event::READY, function ($data, $discord) {
 ```
 
 ### ready
-Unlike "READY", this This event is called when the Discord BOT is ready (e.g. after start-up tasks like loadAllMembers is done)
+Unlike "READY", this event is emitted once when the Discord BOT is ready (e.g. after start-up tasks like loadAllMembers is done).
 
-Gateway events should be registered inside this event, which is emitted once.
+Gateway event listeners should be registered inside this event.
 
 **Example**
 ```php
@@ -204,7 +204,7 @@ $discord->on('ready', function ($discord) {
 ```
 
 ### reconnected
-This event is called when the websocket has sucessfully reconnected
+This event is called when the web socket has successfully reconnected.
 
 **Example**
 ```php
@@ -213,14 +213,36 @@ $discord->on('reconnected', function ($discord) {
 });
 ```
 
+### closed
+This event is called after `$discord->close()`
+
+**Example**
+```php
+$discord->on('closed', function ($discord) {
+    // do something, e.g. clean up
+});
+```
+
 ### raw
 **This is only for advanced users.**
 
-This event is called when any enabled events from gateway is dispatched containing the raw data, before the respective `Repository` and `Part` is formed.
+This event is called when any enabled events from gateway is dispatched from the web socket containing the raw data, before the respective `Repository` and `Part` is formed.
 
 **Example**
 ```php
 $discord->on('raw', function ($data, $discord) {
     // $data is json_decode'd payload
+});
+```
+
+### error
+**This is only for advanced users.**
+
+This event is called the web socket error occurred. The web socket connection is immediately closed so you cannot interrupt this event.
+
+**Example**
+```php
+$discord->on('error', function ($error, $discord) {
+    // do something e.g. log the error or do clean up
 });
 ```
