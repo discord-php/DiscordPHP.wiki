@@ -64,6 +64,7 @@ $guild->channels->save($newchannel)->done(function (Channel $channel) {
     echo 'Created a new text channel - ID: ', $channel->id;
 });
 ```
+https://discord.com/developers/docs/resources/guild#create-guild-channel
 
 ## Get a Specific Channel
 
@@ -87,6 +88,7 @@ $guild->channels->fetch('123123123123123123')->done(function (Channel $channel) 
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/channel#get-channel
 
 ## Send a Message to a Text Channel
 
@@ -96,6 +98,7 @@ Send "_Hello world!_" to the `$channel`:
 ```php
 $channel->sendMessage('Hello world!');
 ```
+https://discord.com/developers/docs/resources/channel#create-message
 
 ## Move a Member to a Voice Channel
 
@@ -116,6 +119,7 @@ $channel->moveMember('123123123123123123')->done(function () {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/guild#modify-guild-member
 
 ## Set Permissions of a Member in a Channel
 
@@ -134,6 +138,7 @@ $channel->setPermissions($member, [
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/channel#edit-channel-permissions
 
 ## Update a Channel
 You can update channel properties like the name, topic, nsfw, slowmode, etc
@@ -152,6 +157,7 @@ $guild->channels->save($myChannel)->done(function (Channel $channel) {
     echo 'Renamed my channel to: ', $channel->name;
 });
 ```
+https://discord.com/developers/docs/resources/channel#modify-channel
 
 ## Delete a Channel
 Your BOT must have `manage_channels` permission
@@ -163,3 +169,4 @@ $guild->channels->delete('123123123123123123')->done(function (Channel $channel)
     echo 'Deleted channel: ', $channel->name;
 });
 ```
+https://discord.com/developers/docs/resources/channel#deleteclose-channel
