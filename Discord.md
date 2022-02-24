@@ -179,20 +179,6 @@ $discord->updatePresence($activity);
 ## Events
 To handle various events from Discord, you can use `$discord->on(string EVENTNAME, callable CALLBACK);`
 
-### [READY](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-WebSockets-Event.html#constant_READY)
-This event is called when [Discord `Ready` gateway](https://discord.com/developers/docs/topics/gateway#ready) is dispatched (connected online).
-```php
-const READY = 'READY' 
-```
-
-**Example**
-```php
-$discord->on(Event::READY, function ($data, $discord) {
-    echo "Bot is connected.", PHP_EOL;
-    // use the $data for example $data->session_ids and $data->shard (check out Discord API docs)
-});
-```
-
 ### ready
 Unlike "READY", this event is emitted once when the Discord BOT is ready (e.g. after start-up tasks like loadAllMembers is done).
 
