@@ -69,7 +69,7 @@ An example of a `Message` Part life cycle in a `Channel`:
 ```php
 $discord->on(Event::MESSAGE_CREATE, function (Message $message, Discord $discord) { // 2
     if ($message->content == 'hello') { // 1
-        $message->delete(); // 4
+        $message->delete() // 4
         ->done(function ($deletedMessage) { // 5
             // Message is deleted, $deletedMessage is the data of cached Message
         });
