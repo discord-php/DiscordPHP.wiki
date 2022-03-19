@@ -43,8 +43,8 @@ Parts represent Discord objects such as messages, guilds and channels.
 #### Repositories
 
 Repositories act as data containers consisting of parts. An example is a channel repository:
-- A `Guild` has **one** `ChannelRepository`.
-- The `ChannelRepository` has **many** `Channel` parts.
+- A [`Guild`](Guild) has **one** `ChannelRepository`.
+- The `ChannelRepository` has **many** [`Channel`](Channel) parts.
 
 Creating and modifying parts must be done through the respective repository. An example is if you are modifying a channel:
 1. The channel part is modified.
@@ -60,7 +60,7 @@ Additionally you may:
 * `fresh()` load or refresh a local Part from the Discord
 * `freshen()` refresh all Parts from the Discord
 
-An example of a `Message` Part life cycle in a `Channel`:
+An example of a [`Message`](Message) Part life cycle in a [`Channel`](Channel):
 1. a `Member` sends a "hello" `Message`
 2. BOT received `Event::MESSAGE_CREATE` then `create()` the [`$message`](Message) Part
    1. Additionally if `saveMessages` option is enabled, cache locally into [`$channel`](Channel)`->messages` Repository
