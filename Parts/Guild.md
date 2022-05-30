@@ -9,6 +9,11 @@ A Guild is Discord's equivalent of a server. It contains all the Members, Channe
 **Return**
 * **float** the timestamp of when the guild was created.
 
+**Example**
+```php
+echo $guild->createdTimestamp();
+```
+
 ### [createRole()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_createRole)
 
 ```php
@@ -107,3 +112,7 @@ $discord->guilds->fetch('123123123123123123')->done(function (Guild $guild) {
     // ...
 });
 ```
+
+Guild can be also retrieved from relative objects:
+* [Channel](Channel) `$guild = $channel->guild;` returns the guild where the channel belongs to
+* [Message](Message) `$guild = $message->guild;` returns the guild where the message is on
