@@ -1,4 +1,4 @@
-Overwrites are part of [Channel](Channel).
+Webhooks are part of [Channel](Channel).
 
 Webhooks are a low-effort way to post messages to channels in Discord. They do not require a bot user or authentication to use.
 
