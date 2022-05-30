@@ -23,11 +23,32 @@ Creates a role in the guild with a given array of attributes. Returns the create
 
 https://discord.com/developers/docs/resources/guild#create-guild-role
 
+**Example**
+```php
+$guild->createRole([
+    'name' => 'PHP',
+    'hoist' => true,
+    'mentionable' => false
+])->done(function (Role $role) {
+    echo "Created role {$role->name}";
+});
+```
+
 ### [getAuditLog()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_getAuditLog)
 
 Returns an audit log object for the query.
 
 https://discord.com/developers/docs/resources/audit-log#get-guild-audit-log
+
+**Example**
+```php
+$guild->getAuditLog([
+    'user_id' => '123123123123123123'
+    'action_type' => Entry::MEMBER_KICK
+])->done(function (AuditLog $auditLog) {
+    var_dump($auditLog);
+});
+```
 
 ### [getInvites()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_getInvites)
 
@@ -39,6 +60,15 @@ https://discord.com/developers/docs/resources/guild#get-guild-invites
 function getInvites() : ExtendedPromiseInterface
 ```
 Retrieves a list of invites in the guild. Returns a collection of invites in a promise.
+
+**Example**
+```php
+$guild->getInvites()->done(function (Collection $invites) {
+    foreach ($invites as $invite) {
+        echo "Invite code {$invite->code} on {$invite->channel->name}";
+    }
+});
+```
 
 ### [getVoiceRegions()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_getVoiceRegions)
 
@@ -52,6 +82,11 @@ Retrieves a list of valid voice regions. Returns a collection of objects describ
 Leaves the guild. Alias for `$discord->guilds->leave($guild->id)`.
 
 https://discord.com/developers/docs/resources/user#leave-guild
+
+**Example**
+```php
+$guild->leave();
+```
 
 ### [transferOwnership()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_transferOwnership)
 
@@ -68,6 +103,11 @@ https://discord.com/developers/docs/resources/guild#remove-guild-ban
 
 ```php
 function unban(User|string $user) : ExtendedPromiseInterface
+```
+
+**Example**
+```php
+$guild->unban('123123123123123123');
 ```
 
 ### [updateRolePositions()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_updateRolePositions)
@@ -114,5 +154,8 @@ $discord->guilds->fetch('123123123123123123')->done(function (Guild $guild) {
 ```
 
 Guild can be also retrieved from related objects:
+* [Member](Member) `$guild = $member->guild;` returns the guild where the member is part of
 * [Channel](Channel) `$guild = $channel->guild;` returns the guild where the channel belongs to
 * [Message](Message) `$guild = $message->guild;` returns the guild where the message is on
+* [Webhook](Webhook) `$guild = $webhook->guild;` returns the guild where the webhook belongs to
+* [Invite](Invite) `$guild = $invite->guild;` returns the guild where the invite belongs to
