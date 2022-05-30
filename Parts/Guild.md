@@ -113,6 +113,6 @@ $discord->guilds->fetch('123123123123123123')->done(function (Guild $guild) {
 });
 ```
 
-Guild can be also retrieved from relative objects:
+Guild can be also retrieved from related objects:
 * [Channel](Channel) `$guild = $channel->guild;` returns the guild where the channel belongs to
 * [Message](Message) `$guild = $message->guild;` returns the guild where the message is on
