@@ -82,6 +82,12 @@ Cached, synchronous:
 $channel = $guild->channels->get('id', '123123123123123123');
 ```
 
+Channel can be also retrieved from related objects:
+* [Message](Message) `$channel = $message->channel;` returns the channel where the message is on
+* [Webhook](Webhook) `$channel = $webhook->channel;` returns the channel where the webhook belongs to
+* [Invite](Invite) `$channel = $invite->channel;` returns the channel where the invite is made for
+
+
 If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
 $guild->channels->fetch('123123123123123123')->done(function (Channel $channel) {
