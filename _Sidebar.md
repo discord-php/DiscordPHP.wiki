@@ -2,7 +2,7 @@
 
 [Command Client](Command-Client) (Message based)
 
-[Slash Command](Application-Command) (Slash based)
+[Application Command](Slash-Command) (Slash based)
 
 [Client](Client)
 
