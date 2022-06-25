@@ -2,7 +2,7 @@ Formerly known as slash commands, DiscordPHP v7+ supports all types of [Discord 
 
 Here is the example of `/ping` command:
 ```php
-use Discord\Parts\Interactions\Command\Command; // Notice to use this correct namespace!
+use Discord\Parts\Interactions\Command\Command; // Please note to use this correct namespace!
 
 $discord->on('ready', function (Discord $discord) {
     // When bot is ready, attempt to create a global slash command
@@ -16,15 +16,25 @@ $discord->listenCommand('ping', function (Interaction $interaction) {
     $interaction->respondWithMessage(MessageBuilder::new()->setContent('pong!'));
 });
 ```
+Command is registered:
+
 ![discordslashcommandping](https://user-images.githubusercontent.com/87897282/175756310-9cf49100-a243-4f65-b692-7b640c9877bd.png)
+
+Handle response:
+
+![discordslashcommandpingresponse](https://user-images.githubusercontent.com/87897282/175756626-2b26dec6-84fe-43c6-8fe5-68a5667983cb.png)
 
 
 For more information about `Interaction`, see [the documentation](https://discord-php.github.io/DiscordPHP/#interactions).
 
-Note: In order for your global application command to show up in a guild, you must authorize the Bot using `applications.commands` scope, the URL can be generated from Discord Developers Portal
+In order for your global application command to show up in a guild, you must authorize the Bot using `applications.commands` scope, the URL can be generated from Discord Developers Portal
 ![discordapplicationcommandsscope](https://user-images.githubusercontent.com/87897282/175756207-43c05426-9adf-4e1a-a71b-cd64b1f87c0b.png)
 
 And then you can double check the command in **Server Settings** > **Integrations**
 
 ![discordapplicationcommandintegration](https://user-images.githubusercontent.com/87897282/175756392-47050fa2-8403-42e3-8f52-2c3d068db7d3.png)
 
+## Old slash library
+
+> If you are previously using DiscordPHP v6.x and [DiscordPHP-Slash](https://github.com/discord-php/DiscordPHP-Slash), slash commands are now integrated into the main library. **You no longer need the DiscordPHP-Slash library anymore**!
+> Read how to upgrade here: https://github.com/discord-php/DiscordPHP/blob/master/V7_CONVERSION.md#slash-commands
