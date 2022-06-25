@@ -59,5 +59,6 @@ $guild->commands->save($guildCommand);
 
 ## Old Slash Library
 
-> If you are previously using DiscordPHP v6.x and [DiscordPHP-Slash](https://github.com/discord-php/DiscordPHP-Slash), slash commands are now integrated into the main library. **You no longer need the DiscordPHP-Slash library anymore**!
+> If you are previously using DiscordPHP v6.x linked with [DiscordPHP-Slash](https://github.com/discord-php/DiscordPHP-Slash), slash commands are now integrated into the main library. **You no longer need the DiscordPHP-Slash library anymore**!
+>
 > Read how to upgrade here: https://github.com/discord-php/DiscordPHP/blob/master/V7_CONVERSION.md#slash-commands
