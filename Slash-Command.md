@@ -16,7 +16,7 @@ $discord = new Discord(['token'=> 'your bot token']);
 ```php
 $discord->on('ready', function (Discord $discord) {
     // When bot is ready, attempt to create a global slash command "/ping"
-    $command = new Command($discord, ['name' => 'ping', 'description' => 'Pong!']);
+    $command = new Command($discord, ['name' => 'ping', 'description' => 'pong']);
     $discord->application->commands->save($command);
 });
 
