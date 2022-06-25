@@ -23,7 +23,7 @@ $discord->on('ready', function (Discord $discord) {
 // Handle the command
 $discord->listenCommand('ping', function (Interaction $interaction) {
     // Respond the /ping command with interaction message "pong!"
-    $interaction->respondWithMessage(MessageBuilder::new()->setContent('pong!'));
+    $interaction->respondWithMessage(MessageBuilder::new()->setContent('Pong!'));
 });
 ```
 Command is registered:
