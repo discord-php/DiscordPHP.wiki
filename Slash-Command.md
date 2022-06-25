@@ -2,10 +2,20 @@ Formerly known as slash commands, DiscordPHP v7+ supports all types of [Discord 
 
 Here is the example of `/ping` command:
 ```php
-use Discord\Parts\Interactions\Command\Command; // Please note to use this correct namespace!
+<?php
 
+include __DIR__.'/vendor/autoload.php';
+
+use Discord\Builders\MessageBuilder;
+use Discord\Discord;
+use Discord\Parts\Interactions\Command\Command; // Please note to use this correct namespace!
+use Discord\Parts\Interactions\Interaction;
+
+$discord = new Discord(['token'=> 'your bot token']);
+```
+```php
 $discord->on('ready', function (Discord $discord) {
-    // When bot is ready, attempt to create a global slash command
+    // When bot is ready, attempt to create a global slash command "/ping"
     $command = new Command($discord, ['name' => 'ping', 'description' => 'Pong!']);
     $discord->application->commands->save($command);
 });
@@ -20,12 +30,16 @@ Command is registered:
 
 ![discordslashcommandping](https://user-images.githubusercontent.com/87897282/175756310-9cf49100-a243-4f65-b692-7b640c9877bd.png)
 
-Handle response:
+Handle reply:
 
 ![discordslashcommandpingresponse](https://user-images.githubusercontent.com/87897282/175756626-2b26dec6-84fe-43c6-8fe5-68a5667983cb.png)
 
 
 For more information about `Interaction`, see [the documentation](https://discord-php.github.io/DiscordPHP/#interactions).
+
+## Application Command scope
+
+You may notice that your command does not show up in the guild even if it's already registered or showing in the Bot's Direct Message.
 
 In order for your global application command to show up in a guild, you must authorize the Bot using `applications.commands` scope, the URL can be generated from Discord Developers Portal
 ![discordapplicationcommandsscope](https://user-images.githubusercontent.com/87897282/175756207-43c05426-9adf-4e1a-a71b-cd64b1f87c0b.png)
@@ -33,6 +47,15 @@ In order for your global application command to show up in a guild, you must aut
 And then you can double check the command in **Server Settings** > **Integrations**
 
 ![discordapplicationcommandintegration](https://user-images.githubusercontent.com/87897282/175756392-47050fa2-8403-42e3-8f52-2c3d068db7d3.png)
+
+## Guild Command
+
+Just like global application commands, you need to save it in the [Guild](Guild) repository instead.
+
+```php
+$guildCommand = new Command($discord, ['name' => 'ping', 'description' => 'Pong!']);
+$guild->commands->save($guildCommand);
+```
 
 ## Old slash library
 
