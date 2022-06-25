@@ -50,14 +50,14 @@ And then you can double check the command in **Server Settings** > **Integration
 
 ## Guild Command
 
-Just like global application commands, you need to save it in the [Guild](Guild) repository instead.
+Just like global application commands, but you need to save it in the [Guild](Guild) commands repository instead.
 
 ```php
 $guildCommand = new Command($discord, ['name' => 'ping', 'description' => 'Pong!']);
 $guild->commands->save($guildCommand);
 ```
 
-## Old slash library
+## Old Slash Library
 
 > If you are previously using DiscordPHP v6.x and [DiscordPHP-Slash](https://github.com/discord-php/DiscordPHP-Slash), slash commands are now integrated into the main library. **You no longer need the DiscordPHP-Slash library anymore**!
 > Read how to upgrade here: https://github.com/discord-php/DiscordPHP/blob/master/V7_CONVERSION.md#slash-commands
