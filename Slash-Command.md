@@ -42,7 +42,7 @@ For more information about `Interaction`, see [the documentation](https://discor
 
 You may notice that your command does not show up in the guild even if it's already registered or showing in the Bot's Direct Message.
 
-In order for your global application command to show up in a guild, you must authorize the Bot using `applications.commands` scope, the URL can be generated from Discord Developers Portal
+In order for your global application command to show up in a guild, you must authorize the Bot using `applications.commands` scope, the URL can be generated from [Discord Developers Portal](https://discord.com/developers/applications)
 ![discordapplicationcommandsscope](https://user-images.githubusercontent.com/87897282/175756207-43c05426-9adf-4e1a-a71b-cd64b1f87c0b.png)
 
 And then you can double check the command in **Server Settings** > **Integrations**
