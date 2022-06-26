@@ -50,7 +50,7 @@ Creating and modifying parts must be done through the respective repository. An 
 1. The channel part is modified.
 2. The channel part is saved through the repository, which sends an HTTP request to the Discord to update the object remotely, and stores the part in the local repository.
 
-Depending on the repository endpoints, you may use:
+Depending on the repository endpoints, you may use the factory methods:
 * `create()` or `new Part($discord, ...)` to create a Part locally
 * `fetch()` to fetch a Part from Discord (`GET` request to Discord API)
 * `save()` to save a Part into Discord (`POST` request to Discord API)
