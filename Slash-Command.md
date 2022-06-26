@@ -11,7 +11,7 @@ use Discord\Discord;
 use Discord\Parts\Interactions\Command\Command; // Please note to use this correct namespace!
 use Discord\Parts\Interactions\Interaction;
 
-$discord = new Discord(['token'=> 'your bot token']);
+$discord = new Discord(['token'=> 'your bot token']); // DiscordCommandClient works too
 ```
 ```php
 $discord->on('ready', function (Discord $discord) {
