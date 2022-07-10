@@ -12,6 +12,10 @@ use Discord\DiscordCommandClient;
 
 $discord = new DiscordCommandClient([
   'token' => 'your-token',
+  //'discordOptions' => [ // other options from Discord() here, example:
+    //'intents' => Intents::getDefaultIntents(),
+    //'loadAllMembers' => true,
+  //],
 ]);
 
 $discord->registerCommand('ping', function ($message) {
