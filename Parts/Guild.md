@@ -147,8 +147,10 @@ $guild = $discord->guilds['123123123123123123'];
 ```
 
 Guild can be also retrieved from related objects:
+* [AuditLog](AuditLog) `$guild = $auditLog->guild;` guild where the Audit Log is part of
 * [Ban](Ban) `$guild = $ban->guild;` guild where the ban is part of
 * [Channel](Channel) `$guild = $channel->guild;` guild where the channel is part of
+* [Emoji](Emoji) `$guild = $emoji->guild;` guild where the emoji is part of
 * [Invite](Invite) `$guild = $invite->guild;` guild where the invite is for
 * [Member](Member) `$guild = $member->guild;` guild where the member is part of
 * [Message](Message) `$guild = $message->guild;` guild where the message is on
