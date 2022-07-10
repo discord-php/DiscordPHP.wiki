@@ -146,7 +146,7 @@ $guild = $discord->guilds->get('id', '123123123123123123');
 $guild = $discord->guilds['123123123123123123'];
 ```
 
-Guild can be also retrieved from related objects:
+Cached Guild can be also retrieved from related objects:
 * [AuditLog](AuditLog) `$guild = $auditLog->guild;` guild where the Audit Log is part of
 * [Ban](Ban) `$guild = $ban->guild;` guild where the ban is part of
 * [Channel](Channel) `$guild = $channel->guild;` guild where the channel is part of
