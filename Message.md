@@ -34,6 +34,11 @@ Cached, synchrounous:
 $message = $channel->messages->get('id', '123123123123123123');
 ```
 
+Message can be also retrieved from related objects:
+* [Message](Message) `$reply = $message->referenced_message;` reply referenced to the message
+* [Reaction](Reaction) `$message = $reaction->message;` message where the reaction is part of
+
+
 If the code above returns `null`, you may need to fetch it first (Promise, asynchrounous):
 ```php
 $channel->messages->fetch('123123123123123123')->done(function (Message $message) {
