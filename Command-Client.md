@@ -14,7 +14,7 @@ $discord = new DiscordCommandClient([
   'token' => 'your-token',
   //'discordOptions' => [ // other options from Discord() here, example:
     //'intents' => Intents::getDefaultIntents(),
-    //'loadAllMembers' => true,
+    //'loadAllMembers' => false,
   //],
 ]);
 
