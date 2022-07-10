@@ -22,7 +22,7 @@ Cached, synchronous:
 $emoji = $guild->emojis->get('id', '123123123123123123');
 ```
 
-Channel can be also retrieved from related objects:
+Emoji can be also retrieved from related objects:
 * [Activity](Activity) `$emoji = $activity->emoji;` emoji of the activity
 * [Reaction](Reaction) `$emoji = $reaction->emoji;` emoji of the reaction
 
