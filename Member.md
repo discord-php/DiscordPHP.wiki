@@ -58,6 +58,10 @@ Cached, synchrounous (i.e. `loadAllMembers` option is `true`):
 $member = $guild->members->get('id', '123123123123123123');
 ```
 
+Cached Member can be also retrieved from related objects:
+* [Message](Message) `$member = $message->member;` member who sent the message (only in a guild)
+
+
 If the code above returns `null`, you may need to fetch it first (Promise, asynchrounous):
 ```php
 $guild->members->fetch('123123123123123123')->done(function (Member $member) {
