@@ -24,8 +24,16 @@ function close([bool $closeLoop = true ]) : void
 
 **Example**
 ```php
+// Regular close
 $discord->close();
 ```
+```php
+// Graceful close (invalidate session & turn Bot offline)
+$discord->close(false);
+$loop = $discord->getLoop();
+$loop->futureTick([$loop, 'stop']);
+```
+Note: If you are on development and doing regular restarts, it is preferably to use the first example, as the second example will need you to re-authenticate the session to Discord and may get you rate limit quicker if you frequently do that.
 
 ### [factory()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_factory)
 Creates a Part or Repository inside the Bot client.
