@@ -23,8 +23,8 @@ $user = $discord->users->get('id', '123123123123123123');
 ```
 
 Cached User can be also retrieved from related objects:
+* [Application](Application) `$user = $application->user;` the application owner
 * [Ban](Ban) `$user = $ban->user;` the banned user
-* [Emoji](Emoji) `$user = $emoji->user;` user who created the emoji
 * [Audit Log Entry](Entry) `$user = $entry->user;` user who made the changes
 * [Guild](Guild) `$user = $guild->owner;` the guild owner
 * [Invite](Invite) `$user = $invite->inviter;` user who created the invite
