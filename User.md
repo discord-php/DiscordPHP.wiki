@@ -22,6 +22,17 @@ Cached, synchronous (i.e. `loadAllMembers` option is `true`):
 $user = $discord->users->get('id', '123123123123123123');
 ```
 
+Cached User can be also retrieved from related objects:
+* [Ban](Ban) `$user = $ban->user;` the banned user
+* [Emoji](Emoji) `$user = $emoji->user;` user who created the emoji
+* [Audit Log Entry](Entry) `$user = $entry->user;` user who made the changes
+* [Guild](Guild) `$user = $guild->owner;` the guild owner
+* [Invite](Invite) `$user = $invite->inviter;` user who created the invite
+* [Member](Member) `$user = $member->user;` user of the member
+* [Message](Message) `$user = $message->author;` author of the message
+* [Webhook](Webhook) `$user = $webhook->user;` user who created the webhook
+
+
 If the code above returns `null`, you may need to fetch it first (Promise, synchronous):
 ```php
 $discord->users->fetch('123123123123123123')->done(function (User $user) {
