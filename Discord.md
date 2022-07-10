@@ -223,6 +223,30 @@ $discord->on('raw', function ($data, $discord) {
 });
 ```
 
+### heartbeat
+**This is only for advanced users.**
+
+This event is called frequently when the heartbeat packet is being sent. You should not run a heavy code here as it might prevent the heartbeat being sent and would interrupt connection to Discord.
+
+**Example**
+```php
+$discord->on('heartbeat', function ($sequence, $discord) {
+
+});
+```
+
+### heartbeat-ack
+**This is only for advanced users.**
+
+This event is called frequently when the heartbeat packet is acknowledged. Around 60 seconds periodically, useful if you want to run regular tasks.
+
+**Example**
+```php
+$discord->on('heartbeat-ack', function ($time, $discord) {
+    // $time contains the duration between previous heartbeat
+});
+```
+
 ### error
 **This is only for advanced users.**
 
@@ -233,5 +257,17 @@ The web socket connection is immediately closed so you cannot interrupt this eve
 ```php
 $discord->on('error', function ($error, $discord) {
     // do something e.g. log the error or do clean up
+});
+```
+
+### raw
+**This is only for advanced users.**
+
+This event is called when any enabled events from gateway is dispatched from the Bot client's web socket containing the raw data, before the respective `Repository` and `Part` is formed.
+
+**Example**
+```php
+$discord->on('raw', function ($data, $discord) {
+    // $data contains the payload after json_decode()
 });
 ```
