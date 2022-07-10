@@ -18,5 +18,6 @@
   * [Invite](Invite)
   * [Member](Member)
   * [Role](Role)
+  * [Sticker](Sticker)
 * [Private Channel](Channel)
 * [User](User)
