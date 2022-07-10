@@ -6,7 +6,12 @@
 
 [Client](Client)
 
+* Activity
+* Application
 * [Guild](Guild)
+  * AuditLog
+    * Entry
+      * Options
   * [Ban](Ban)
   * [Channel](Channel)
     * [Message](Message)
@@ -18,6 +23,6 @@
   * [Invite](Invite)
   * [Member](Member)
   * [Role](Role)
-  * [Sticker](Sticker)
+  * Sticker
 * [Private Channel](Channel)
 * [User](User)
