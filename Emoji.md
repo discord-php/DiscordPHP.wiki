@@ -22,6 +22,11 @@ Cached, synchronous:
 $emoji = $guild->emojis->get('id', '123123123123123123');
 ```
 
+Channel can be also retrieved from related objects:
+* [Activity](Activity) `$emoji = $activity->emoji;` emoji of the activity
+* [Reaction](Reaction) `$emoji = $reaction->emoji;` emoji of the reaction
+
+
 If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
 $guild->emojis->fetch('123123123123123123')->done(function (Emoji $emoji) {
