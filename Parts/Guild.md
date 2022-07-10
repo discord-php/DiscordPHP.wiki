@@ -147,11 +147,13 @@ $guild = $discord->guilds['123123123123123123'];
 ```
 
 Guild can be also retrieved from related objects:
-* [Channel](Channel) `$guild = $channel->guild;` guild where the channel belongs to
+* [Ban](Ban) `$guild = $ban->guild;` guild where the ban is part of
+* [Channel](Channel) `$guild = $channel->guild;` guild where the channel is part of
 * [Invite](Invite) `$guild = $invite->guild;` guild where the invite is for
 * [Member](Member) `$guild = $member->guild;` guild where the member is part of
 * [Message](Message) `$guild = $message->guild;` guild where the message is on
-* [Webhook](Webhook) `$guild = $webhook->guild;` guild where the webhook belongs to
+* [Role](Role) `$guild = $role->guild;` guild where the role is part of
+* [Webhook](Webhook) `$guild = $webhook->guild;` guild where the webhook is part of
 
 
 If the code above returns `null` (which most likely won't since guilds are always cached), you may need to fetch it first (Promise, asynchronous):
