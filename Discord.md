@@ -1,5 +1,9 @@
 Discord is the main object of your Discord BOT Application
 
+```php
+use Discord\Discord;
+```
+
 ## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#methods)
 ### [__construct()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method___construct)
 Creates a Discord Bot client instance.
