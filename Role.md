@@ -33,7 +33,7 @@ $guild->createRole([
     'color' => 0xFF00FF,
     'hoist' => true,
     'mentionable' => true,
-    // More options in Docs
+    // more options in Docs
 ])->done(function (Role $role) {
     echo 'Created a new role - ID:', $role->id;
 });
