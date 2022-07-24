@@ -68,7 +68,7 @@ function getChannel(string|int $channel_id) : Channel|null
 
 **Example**
 ```php
-$channel = $discord->getChannel('012345678910111213');
+$channel = $discord->getChannel('192180797392814081');
 ```
 
 ### [getFactory()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getFactory)
@@ -147,7 +147,7 @@ function joinVoiceChannel(Channel $channel[, bool $mute = false ][, bool $deaf =
 
 **Example**
 ```php
-$channel = $discord->getChannel('0123456789'); // Get the voice channel by ID
+$channel = $discord->getChannel('192180797392814081'); // Get the voice channel by ID
 
 $discord->joinVoiceChannel($channel)->done(function (VoiceClient $vc) {
     echo "Joined voice channel.\r\n";
