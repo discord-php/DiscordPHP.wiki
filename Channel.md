@@ -1,5 +1,9 @@
 Channels can be either part of [Guild](Guild) (Server), Group Channel (Group Direct Message), [User](User) Private Channel (Direct Message).
 
+```php
+use Discord\Parts\Channel\Channel;
+```
+
 A Channel can be either a text or voice channel on a Discord guild.
 
 ## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Channel.html#methods)
