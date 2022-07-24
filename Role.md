@@ -1,5 +1,9 @@
 Roles are part of [Guild](Guild) (Server). See [Overwrite](overwrite) for specific channel role permission.
 
+```php
+use Discord\Parts\Guild\Role;
+```
+
 A role defines permissions for the guild. Members can be added to the role. The role belongs to a guild.
 
 ## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Role.html#methods)
