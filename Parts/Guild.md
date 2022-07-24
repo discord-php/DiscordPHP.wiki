@@ -1,5 +1,9 @@
 Guilds are part of discord. Guilds are known as 'Discord Servers' in the Discord application.
 
+```php
+use Discord\Parts\Guild\Guild;
+```
+
 A Guild is Discord's equivalent of a server. It contains all the Members, Channels, Roles, Bans etc.
 
 ## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#methods)
