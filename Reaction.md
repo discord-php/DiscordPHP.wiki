@@ -1,5 +1,9 @@
 Reactions are part of [Message](Message).
 
+```php
+use Discord\Parts\Channel\Reaction;
+```
+
 Represents a reaction to a message by members(s).
 
 ## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Reaction.html#methods)
