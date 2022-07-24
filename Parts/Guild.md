@@ -121,6 +121,8 @@ $guild->unban('123123123123123123');
 
 ### [updateRolePositions()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_updateRolePositions)
 
+Updates the positions of a list of given roles.
+
 https://discord.com/developers/docs/resources/guild#modify-guild-role-positions
 
 ### [validateRegion()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_validateRegion)
