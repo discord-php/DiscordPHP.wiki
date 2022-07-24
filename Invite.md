@@ -1,4 +1,4 @@
-Invites are part of [Guild](Guild) (Server).
+Invites are part of [Channel](Channel).
 
 ```php
 use Discord\Parts\Channel\Invite;
