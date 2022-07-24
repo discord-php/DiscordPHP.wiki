@@ -18,7 +18,7 @@ Requires `GUILD_INVITES` intent
 
 ***
 
-## Create a Text Channel in the Guild
+## Create an Invite in the Channel
 
 Your BOT must have `create_instant_invite` permission
 
@@ -27,12 +27,16 @@ You must first get the [Channel](Channel) object to use the code below
 Create an `$invite` to `$channel` with topic 60 seconds expiry and 5 limits:
 ```php
 $channel->createInvite([
+    // All options are optional
     'max_age' => 60, // 1 minute
     'max_uses' => 5, // 5 uses
+    // more options in Docs
 ])->done(function (Invite $invite) {
     echo "Here is the invite link: {$invite->invite_url}";
 });
 ```
+
+https://discord.com/developers/docs/resources/channel#create-channel-invite
 
 ## Get Invites of a Channel
 
@@ -46,6 +50,7 @@ $channel->getInvites()->done(function (Collection $invites) {
     }
 });
 ```
+
 https://discord.com/developers/docs/resources/channel#get-channel-invites
 
 ## Get a Specific Invite in a Guild
