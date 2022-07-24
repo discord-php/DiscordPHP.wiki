@@ -57,7 +57,7 @@ Your BOT must have `manage_messages` permission (except `REACT_DELETE_ME`)
 You must first get the [Message](Message) object to use the code below
 
 ### Delete all reactions
-(e.g. delete all [😀1][❤️2])
+(e.g. delete all ~~[😀1][❤️2]~~)
 ```php
 $message->deleteReaction(Message::REACT_DELETE_ALL)->done(function () {
     // ...
@@ -87,7 +87,7 @@ https://discord.com/developers/docs/resources/channel#delete-user-reaction
 
 
 ### Delete all reactions of one emoji
-(e.g. deleting 😂 from [😀1][😂4][❤️2] becomes [😀1][❤️2])
+(e.g. deleting 😂 from [😀1]~~[😂4]~~[❤️2] becomes [😀1][❤️2])
 ```php
 $message->deleteReaction(Message::REACT_DELETE_EMOJI, $emoji)->done(function () {
     // ...
