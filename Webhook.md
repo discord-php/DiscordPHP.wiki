@@ -1,5 +1,9 @@
 Webhooks are part of [Channel](Channel).
 
+```php
+use Discord\Parts\Channel\Webhook;
+```
+
 Webhooks are a low-effort way to post messages to channels in Discord. They do not require a bot user or authentication to use.
 
 ## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Webhook.html#methods)
