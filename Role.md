@@ -28,14 +28,18 @@ You must first get the [Guild](Guild) object to use the code below
 Create a role named "_New Role_" with pink color, hoisted, and mentionable:
 ```php
 $guild->createRole([
+    // All options are optional
     'name' => 'New Role',
     'color' => 0xFF00FF,
     'hoist' => true,
-    'mentionable' => true
+    'mentionable' => true,
+    // More options in Docs
 ])->done(function (Role $role) {
     echo 'Created a new role - ID:', $role->id;
 });
 ```
+
+https://discord.com/developers/docs/resources/guild#create-guild-role
 
 ## Get a Specific Role
 
@@ -46,10 +50,10 @@ Cached, synchronous:
 $role = $guild->roles->get('id', '123123123123123123');
 ```
 
-If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
+If the code above returns `null`, you may need to freshen the `RoleRepository` first (Promise, asynchronous):
 ```php
-$guild->roles->fetch('123123123123123123')->done(function (Role $role) {
-    // ...
+$guild->roles->freshen()->done(function (RoleRepository $role) {
+    $role = $guild->roles->get('id', '123123123123123123');
 });
 ```
 
@@ -73,6 +77,8 @@ $member->addRole('123123123123123123')->done(function () {
 });
 ```
 
+https://discord.com/developers/docs/resources/guild#add-guild-member-role
+
 ## Remove a Member from the Role
 
 Your BOT must have `manage_roles` permission
@@ -92,3 +98,5 @@ $member->removeRole('123123123123123123')->done(function () {
     // ...
 });
 ```
+
+https://discord.com/developers/docs/resources/guild#remove-guild-member-role
