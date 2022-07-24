@@ -198,8 +198,10 @@ Gateway event listeners should be registered inside this event.
 
 **Example**
 ```php
-$discord->on('ready', function ($discord) {
+$discord->on('ready', function (Discord $discord) {
     echo "Bot is ready.", PHP_EOL;
+
+    // place any $discord->on(Event::x, function () {}) here
 });
 ```
 
@@ -208,7 +210,7 @@ This event is called when the Bot client's web socket has successfully reconnect
 
 **Example**
 ```php
-$discord->on('reconnected', function ($discord) {
+$discord->on('reconnected', function (Discord $discord) {
     echo "Bot is reconnected.", PHP_EOL;
 });
 ```
@@ -218,7 +220,7 @@ This event is called when `$discord->close()` is called.
 
 **Example**
 ```php
-$discord->on('closed', function ($discord) {
+$discord->on('closed', function (Discord $discord) {
     // do something, e.g. clean up
 });
 ```
@@ -230,7 +232,7 @@ This event is called when any enabled events from gateway is dispatched from the
 
 **Example**
 ```php
-$discord->on('raw', function ($data, $discord) {
+$discord->on('raw', function ($data, Discord $discord) {
     // $data contains the payload after json_decode()
 });
 ```
@@ -242,8 +244,8 @@ This event is called frequently when the heartbeat packet is being sent. You sho
 
 **Example**
 ```php
-$discord->on('heartbeat', function ($sequence, $discord) {
-
+$discord->on('heartbeat', function (int $sequence, Discord $discord) {
+    // $sequence is the heart beat sequence since connected
 });
 ```
 
@@ -254,7 +256,7 @@ This event is called frequently when the heartbeat packet is acknowledged. Aroun
 
 **Example**
 ```php
-$discord->on('heartbeat-ack', function ($time, $discord) {
+$discord->on('heartbeat-ack', function ($time, Discord $discord) {
     // $time contains the duration between previous heartbeat
 });
 ```
@@ -267,19 +269,7 @@ The web socket connection is immediately closed so you cannot interrupt this eve
 
 **Example**
 ```php
-$discord->on('error', function ($error, $discord) {
+$discord->on('error', function ($error, Discord $discord) {
     // do something e.g. log the error or do clean up
-});
-```
-
-### raw
-**This is only for advanced users.**
-
-This event is called when any enabled events from gateway is dispatched from the Bot client's web socket containing the raw data, before the respective `Repository` and `Part` is formed.
-
-**Example**
-```php
-$discord->on('raw', function ($data, $discord) {
-    // $data contains the payload after json_decode()
 });
 ```
