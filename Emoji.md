@@ -1,5 +1,9 @@
 Emojis are part of [Guild](Guild) (Server). See [Reaction](Reaction) for Emoji react on a [Message](Message).
 
+```php
+use Discord\Parts\Guild\Emoji;
+```
+
 An emoji object represents a custom emoji.
 
 ## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Emoji.html#methods)
