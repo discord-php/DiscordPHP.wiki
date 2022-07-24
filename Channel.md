@@ -63,7 +63,7 @@ $newchannel = $guild->channels->create([
     'type' => Channel::TYPE_TEXT,
     'topic' => 'Welcome to my channel!',
     'nsfw' => false,
-    // more in Docs
+    // more options in Docs
 ]);
 
 $guild->channels->save($newchannel)->done(function (Channel $channel) {
