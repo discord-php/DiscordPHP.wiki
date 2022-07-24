@@ -1,8 +1,8 @@
 [Discord](Discord)
 
-[Command Client](Command-Client) (Message based)
+* [Application Command](Slash-Command) (Slash based)
 
-[Application Command](Slash-Command) (Slash based)
+[Command Client](Command-Client) (Message based)
 
 [Client](Client)
 
