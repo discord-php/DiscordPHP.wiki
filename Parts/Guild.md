@@ -30,9 +30,11 @@ https://discord.com/developers/docs/resources/guild#create-guild-role
 **Example**
 ```php
 $guild->createRole([
+    // All options are optional
     'name' => 'PHP',
     'hoist' => true,
-    'mentionable' => false
+    'mentionable' => false,
+    // more options from Docs
 ])->done(function (Role $role) {
     echo "Created role {$role->name}";
 });
@@ -48,7 +50,8 @@ https://discord.com/developers/docs/resources/audit-log#get-guild-audit-log
 ```php
 $guild->getAuditLog([
     'user_id' => '123123123123123123'
-    'action_type' => Entry::MEMBER_KICK
+    'action_type' => Entry::MEMBER_KICK,
+    // more options from Docs
 ])->done(function (AuditLog $auditLog) {
     var_dump($auditLog);
 });
@@ -80,6 +83,8 @@ $guild->getInvites()->done(function (Collection $invites) {
 function getVoiceRegions() : ExtendedPromiseInterface
 ```
 Retrieves a list of valid voice regions. Returns a collection of objects describing voice regions in a promise.
+
+https://discord.com/developers/docs/resources/voice#list-voice-regions
 
 ### [leave()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_leave)
 
@@ -119,6 +124,8 @@ $guild->unban('123123123123123123');
 https://discord.com/developers/docs/resources/guild#modify-guild-role-positions
 
 ### [validateRegion()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_validateRegion)
+
+Validates the specified region.
 
 ## [Repositories](https://discord-php.github.io/DiscordPHP/reference/namespaces/discord-repository-guild.html)
 * [BanRepository](Ban) `$guild->bans`
