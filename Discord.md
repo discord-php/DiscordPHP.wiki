@@ -134,7 +134,7 @@ function getVoiceClient(string $guild_id) : VoiceClient|null
 
 **Example**
 ```php
-$voiceClient = $discord->getVoiceClient('012345678910111213');
+$voiceClient = $discord->getVoiceClient('115233111977099271');
 ```
 
 ### [joinVoiceChannel()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_joinVoiceChannel)
