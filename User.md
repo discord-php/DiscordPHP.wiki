@@ -43,3 +43,5 @@ $discord->users->fetch('123123123123123123')->done(function (User $user) {
     // ...
 });
 ```
+
+https://discord.com/developers/docs/resources/user#get-user
