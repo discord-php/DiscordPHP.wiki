@@ -34,7 +34,7 @@ $guild->createRole([
     'name' => 'PHP',
     'hoist' => true,
     'mentionable' => false,
-    // more options from Docs
+    // more options in Docs
 ])->done(function (Role $role) {
     echo "Created role {$role->name}";
 });
