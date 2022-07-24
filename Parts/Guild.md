@@ -51,7 +51,7 @@ https://discord.com/developers/docs/resources/audit-log#get-guild-audit-log
 $guild->getAuditLog([
     'user_id' => '123123123123123123'
     'action_type' => Entry::MEMBER_KICK,
-    // more options from Docs
+    // more options in Docs
 ])->done(function (AuditLog $auditLog) {
     var_dump($auditLog);
 });
