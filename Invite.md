@@ -1,5 +1,9 @@
 Invites are part of [Guild](Guild) (Server).
 
+```php
+use Discord\Parts\Channel\Invite;
+```
+
 An invite to a Channel and Guild.
 
 ## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Invite.html#methods)
