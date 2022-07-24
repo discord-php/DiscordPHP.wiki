@@ -52,8 +52,8 @@ $role = $guild->roles->get('id', '123123123123123123');
 
 If the code above returns `null`, you may need to freshen the `RoleRepository` first (Promise, asynchronous):
 ```php
-$guild->roles->freshen()->done(function (RoleRepository $role) {
-    $role = $guild->roles->get('id', '123123123123123123');
+$guild->roles->freshen()->done(function (RoleRepository $roles) {
+    $role = $roles->get('id', '123123123123123123');
 });
 ```
 
