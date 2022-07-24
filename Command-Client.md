@@ -1,5 +1,9 @@
 The command client is an easy way to build your own bot without all the hassle of processing the users command (by message) and separating parameters.
 
+```php
+use Discord\DiscordCommandClient;
+```
+
 ## Basics
 The command client is built into the DiscordPHP package and can be imported and used without any extra requirements. The command client is built off the default client so all of the functions and variables you used on the main client can be used in the command client.
 
