@@ -59,9 +59,11 @@ Create a text channel _#mychannel_ with topic "_Welcome to my channel!_" with NS
 ```php
 $newchannel = $guild->channels->create([
     'name' => 'mychannel',
+    // All other options are optional
     'type' => Channel::TYPE_TEXT,
     'topic' => 'Welcome to my channel!',
-    'nsfw' => false
+    'nsfw' => false,
+    // more in Docs
 ]);
 
 $guild->channels->save($newchannel)->done(function (Channel $channel) {
