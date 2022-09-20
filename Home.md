@@ -155,7 +155,7 @@ $discord->on('ready', function (Discord $discord) use ($myVar) { // note the $my
 
 Variable Function
 ```php
-$myVar = 'ABC';
+$myVar = 'World';
 
 $myFunc = function (Discord $discord) use ($myVar) { // note the $myVar is being imported to the function scope with use()
     echo 'Hello ', $myVar; // prints 'Hello World'
