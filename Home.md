@@ -128,7 +128,7 @@ $discord->on(Event::MESSAGE_CREATE, function (Message $message, Discord $discord
 Not commonly found in PHP web development, the `callable` is mostly used in DiscordPHP for easier code flow.
 It is important to understand how it works: https://www.php.net/manual/en/functions.anonymous.php
 
-#### Example
+#### Callable Example
 
 Function
 ```php
