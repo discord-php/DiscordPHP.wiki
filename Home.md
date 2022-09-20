@@ -131,7 +131,7 @@ $myVar = 'World';
 
 function MyFunc($timer)
 {
-    global $myVar; // We use global to import the global variable to this function scope
+    global $myVar; // Import the global variable to this function scope
 
     echo 'Hello ', $myVar; // prints 'Hello World'
 }
@@ -153,7 +153,6 @@ Variable Function
 $myVar = 'ABC';
 
 $myFunc = function (Discord $discord) use ($myVar) { // note the $myVar is being imported to the function scope with use()
-{
     echo 'Hello ', $myVar; // prints 'Hello World'
 };
 
@@ -165,7 +164,7 @@ Method
 class MyClass {
     public $myVar = 'World';
 
-    public function MyMethod(Discord $discord)
+    public function myMethod(Discord $discord)
     {
         echo 'Hello ', $this->myVar; // prints 'Hello World'
     }
@@ -173,7 +172,7 @@ class MyClass {
 
 $myObject = new MyClass;
 
-$discord->on('ready', [$myObject, 'MyMethod']); // use array of the object and the method name
+$discord->on('ready', [$myObject, 'myMethod']); // use array of the object and the method name
 ```
 
 Static Method
@@ -181,11 +180,11 @@ Static Method
 class MyClass {
     public static $myVar = 'World';
 
-    public static function MyFunction(Discord $discord)
+    public static function myFunction(Discord $discord)
     {
         echo 'Hello ', self::$myVar; // prints 'Hello World'
     }
 }
 
-$discord->on('ready', 'MyClass::MyFunction'); // use string of class and the method name
+$discord->on('ready', 'MyClass::myFunction'); // use string of class and the function name
 ```
