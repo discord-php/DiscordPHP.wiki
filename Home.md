@@ -26,14 +26,14 @@ $discord->run(); // This blocks here
 echo 'Bot stopped!';
 ```
 
-Many methods from event loop are useful for the Bot operation such as the `addTimer()` and `addPeriodicTimer()`
+Many methods from event loop are useful for the Bot operation such as the `addTimer()` and `addPeriodicTimer()`:
 
 ```php
 $discord->on('ready', function (Discord $discord) {
     // get the event loop
     $loop = $discord->getLoop();
     // start a 5 seconds timer to run the function
-    $loop->addTimer(5, function ($timer) {
+    $loop->addTimer(5, function () {
         echo 'Printed after 5 seconds!';
     });
 });
@@ -74,6 +74,79 @@ after message
 Message sent!
 ```
 
+
+### Anonymous Functions/Closures
+
+Not commonly found during PHP web development, the `callable`s are mostly used in DiscordPHP for easier code flow.
+It is important to understand how it works: https://www.php.net/manual/en/functions.anonymous.php
+
+#### Example with Timers
+
+Anonymous Function
+```php
+$myVar = 'ABC';
+
+$discord->getLoop()->addPeriodicTimer(5, function ($timer) use ($myVar) { // note the $myVar is copied to the function scope with use()
+    echo 'called every 5 seconds: ', $myVar; // prints 'called every 5 seconds: ABC'
+});
+```
+
+Function
+```php
+$myVar = 'ABC';
+
+function MyFunc($timer)
+{
+    global $myVar; // We use global to import the global variable to this function scope
+
+    echo 'called every 5 seconds: ', $myVar; // prints 'called every 5 seconds: ABC'
+}
+
+$discord->getLoop()->addPeriodicTimer(5, 'MyFunc');
+```
+
+Variable Function
+```php
+$myVar = 'ABC';
+
+$myFunc = function ($timer) use ($myVar) { // note the $myVar is being imported to the function scope with use()
+{
+    echo 'called every 5 seconds ', $myVar; // prints 'called every 5 seconds: ABC'
+};
+
+$discord->getLoop()->addPeriodicTimer(5, $myFunc);
+```
+
+Method
+```php
+class MyClass {
+    public $myVar = 'ABC';
+
+    public function MyMethod($timer)
+    {
+        echo 'called every 5 seconds ', $this->myVar; // prints 'called every 5 seconds: ABC'
+    }
+}
+
+$myObject = new MyClass;
+
+$discord->getLoop()->addPeriodicTimer(5, [$myObject, 'MyMethod']);
+```
+
+Static method
+```php
+class MyClass {
+    public static $myVar = 'ABC';
+
+    public static function MyFunction($timer)
+    {
+        echo 'called every 5 seconds ', self::$myVar; // prints 'called every 5 seconds: ABC'
+    }
+}
+
+$discord->getLoop()->addPeriodicTimer(5, 'MyClass::MyFunction');
+```
+
 ### Parts
 
 Parts represent Discord objects such as messages, guilds and channels. 
@@ -105,14 +178,13 @@ An example of a [`Message`](Message) Part life cycle in a [`Channel`](Channel):
    1. Additionally if `storeMessages` option is enabled, cache locally into [`$channel`](Channel)`->messages` Repository
 2. a `Member` sends a "hello" `Message`
 3. If BOT is instructed to `$message->delete()` or `$channel->messages->delete($message)`, BOT will send a `DELETE` HTTP request to Discord API
-5. Once the HTTP request is `done()`, the `$message` is `unset()` from [`$channel`](Channel)`->messages` Repository
+4. Once the HTTP request is `done()`, the `$message` is `unset()` from [`$channel`](Channel)`->messages` Repository
 
 ```php
 $discord->on(Event::MESSAGE_CREATE, function (Message $message, Discord $discord) { // 1
     if ($message->content == 'hello') { // 2
-        $message
-            ->delete() // 4
-            ->done(function ($deletedMessage) { // 5
+        $message->delete() // 3
+            ->done(function ($deletedMessage) { // 4
                 // Message is deleted, $deletedMessage is the data of cached Message
             });
     }
