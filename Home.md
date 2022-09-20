@@ -138,7 +138,7 @@ Function
 ```php
 $myVar = 'World';
 
-function MyFunc($timer)
+function MyFunc(Discord $discord)
 {
     global $myVar; // import the global variable to this function scope
 
