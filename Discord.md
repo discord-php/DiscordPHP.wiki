@@ -39,25 +39,6 @@ $loop->futureTick([$loop, 'stop']);
 ```
 Note: If you are on development and doing regular restarts, it is preferably to use the first example, as the second example will need you to re-authenticate the session to Discord and may get you rate limit quicker if you frequently do that.
 
-### [factory()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_factory)
-Creates a Part or Repository inside the Bot client.
-```php
-function factory(string $class[, mixed $data = [] ][, bool $created = false ]) : Part|AbstractRepository
-```
-
-The use of factory with part is possible with the `new Part($discord, $data, $created);`
-
-**Return**
-* **Part** or **AbstractRepository**
-
-**Example**
-```php
-// Preferred way
-$channel = new Channel($discord, ['name' => 'newchannel']);
-// Is equivalent to:
-$channel = $discord->factory(Channel::class, ['name' => 'newchannel']);
-```
-
 ### [getChannel()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getChannel)
 Gets a channel from the Bot cache by Snowflake ID.
 ```php
@@ -72,7 +53,7 @@ $channel = $discord->getChannel('192180797392814081');
 ```
 
 ### [getFactory()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getFactory)
-Gets the factory being used by the Bot client.
+Gets the factory being used by the Bot client to create Part or Repository.
 ```php
 function getFactory() : Factory
 ```
@@ -95,6 +76,8 @@ function getHttpClient() : Http
 **Example**
 ```php
 $httpClient = $discord->getHttpClient();
+
+$httpClient->get(Endpoint::STICKERS); // GET discord nitro stickers https://discord.com/developers/docs/resources/sticker#list-nitro-sticker-packs
 ```
 
 ### [getLogger()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getLogger)
@@ -108,6 +91,8 @@ function getLogger() : LoggerInterface
 **Example**
 ```php
 $logger = $discord->getLogger();
+
+$logger->info('This information goes to log!');
 ```
 
 ### [getLoop()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getLoop)
@@ -228,7 +213,7 @@ $discord->on('closed', function (Discord $discord) {
 ### raw
 **This is only for advanced users.**
 
-This event is called when any enabled events from gateway is dispatched from the Bot client's web socket containing the raw data, before the respective `Repository` and `Part` is formed.
+This event is called when any enabled events from gateway is dispatched from the Bot client's web socket containing the raw data, before the respective `Part` is formed.
 
 **Example**
 ```php
