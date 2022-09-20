@@ -193,3 +193,5 @@ class MyClass {
 
 $discord->on('ready', 'MyClass::myFunction'); // use string of class and the function name
 ```
+
+> Note: The `Discord $discord` argument in this case is passed by the 'ready' event emitter, another callables will have its own defined parameters.
