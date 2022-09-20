@@ -2,11 +2,11 @@
 
 [![PHP Discorders](https://img.shields.io/badge/chat-PHP%20Discord-blue.svg)](https://discord.gg/0duG4FF1ElFGUFVq)
 
+To get started, check out the documentation page: https://discord-php.github.io/DiscordPHP
+
 This wiki is currently Work In Progress. Content may be missing or inaccurate. Feel free to join our Discord server to get additional help.
 
 Improvements are welcome! The wiki pages can be edited by anyone with a GitHub account. Thank you for your contribution!
-
-To get started, check out the Documentation page: https://discord-php.github.io/DiscordPHP
 
 ## Library Architecture
 
@@ -130,7 +130,9 @@ $discord->on(Event::MESSAGE_CREATE, function (Message $message, Discord $discord
 Not commonly encountered in PHP web development, the `callable` is mostly useful in DiscordPHP especially for event loops and promises.
 It is important to understand how it works: https://www.php.net/manual/en/functions.anonymous.php
 
-#### Callable Example
+#### Callable Examples
+
+> Note: The `Discord $discord` argument in this case is passed by the 'ready' event emitter, another callables will have its own defined parameters based on how it is called.
 
 Function
 ```php
@@ -195,5 +197,3 @@ class MyClass {
 
 $discord->on('ready', 'MyClass::myFunction'); // use string of class and the function name
 ```
-
-> Note: The `Discord $discord` argument in this case is passed by the 'ready' event emitter, another callables will have its own defined parameters based on how it is called.
