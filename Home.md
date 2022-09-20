@@ -2,8 +2,6 @@
 
 [![PHP Discorders](https://img.shields.io/badge/chat-PHP%20Discord-blue.svg)](https://discord.gg/0duG4FF1ElFGUFVq)
 
-This wiki is currently a work in progress. Content may be missing or inaccurate. Feel free to join our Discord server to get additional help.
-
 ### Library Architecture
 
 ### Promises
