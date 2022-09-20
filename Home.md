@@ -125,9 +125,9 @@ $discord->on(Event::MESSAGE_CREATE, function (Message $message, Discord $discord
 });
 ```
 
-### Closures/Anonymous Functions
+### Closures
 
-Not commonly encountered in PHP web development, the `callable` is mostly used in DiscordPHP for easier code flow especially in event loops and promises.
+Not commonly encountered in PHP web development, the `callable` is mostly useful in DiscordPHP especially for event loops and promises.
 It is important to understand how it works: https://www.php.net/manual/en/functions.anonymous.php
 
 #### Callable Example
@@ -138,7 +138,7 @@ $myVar = 'World';
 
 function MyFunc($timer)
 {
-    global $myVar; // Import the global variable to this function scope
+    global $myVar; // import the global variable to this function scope
 
     echo 'Hello ', $myVar; // prints 'Hello World'
 }
@@ -196,4 +196,4 @@ class MyClass {
 $discord->on('ready', 'MyClass::myFunction'); // use string of class and the function name
 ```
 
-> Note: The `Discord $discord` argument in this case is passed by the 'ready' event emitter, another callables will have its own defined parameters.
+> Note: The `Discord $discord` argument in this case is passed by the 'ready' event emitter, another callables will have its own defined parameters based on how it is called.
