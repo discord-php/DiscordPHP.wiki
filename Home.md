@@ -74,79 +74,6 @@ after message
 Message sent!
 ```
 
-
-### Anonymous Functions/Closures
-
-Not commonly found during PHP web development, the `callable`s are mostly used in DiscordPHP for easier code flow.
-It is important to understand how it works: https://www.php.net/manual/en/functions.anonymous.php
-
-#### Example with Timers
-
-Anonymous Function
-```php
-$myVar = 'ABC';
-
-$discord->getLoop()->addPeriodicTimer(5, function ($timer) use ($myVar) { // note the $myVar is copied to the function scope with use()
-    echo 'called every 5 seconds: ', $myVar; // prints 'called every 5 seconds: ABC'
-});
-```
-
-Function
-```php
-$myVar = 'ABC';
-
-function MyFunc($timer)
-{
-    global $myVar; // We use global to import the global variable to this function scope
-
-    echo 'called every 5 seconds: ', $myVar; // prints 'called every 5 seconds: ABC'
-}
-
-$discord->getLoop()->addPeriodicTimer(5, 'MyFunc');
-```
-
-Variable Function
-```php
-$myVar = 'ABC';
-
-$myFunc = function ($timer) use ($myVar) { // note the $myVar is being imported to the function scope with use()
-{
-    echo 'called every 5 seconds ', $myVar; // prints 'called every 5 seconds: ABC'
-};
-
-$discord->getLoop()->addPeriodicTimer(5, $myFunc);
-```
-
-Method
-```php
-class MyClass {
-    public $myVar = 'ABC';
-
-    public function MyMethod($timer)
-    {
-        echo 'called every 5 seconds ', $this->myVar; // prints 'called every 5 seconds: ABC'
-    }
-}
-
-$myObject = new MyClass;
-
-$discord->getLoop()->addPeriodicTimer(5, [$myObject, 'MyMethod']);
-```
-
-Static method
-```php
-class MyClass {
-    public static $myVar = 'ABC';
-
-    public static function MyFunction($timer)
-    {
-        echo 'called every 5 seconds ', self::$myVar; // prints 'called every 5 seconds: ABC'
-    }
-}
-
-$discord->getLoop()->addPeriodicTimer(5, 'MyClass::MyFunction');
-```
-
 ### Parts
 
 Parts represent Discord objects such as messages, guilds and channels. 
@@ -189,4 +116,76 @@ $discord->on(Event::MESSAGE_CREATE, function (Message $message, Discord $discord
             });
     }
 });
+```
+
+### Closures/Anonymous Functions
+
+Not commonly found in PHP web development, the `callable` is mostly used in DiscordPHP for easier code flow.
+It is important to understand how it works: https://www.php.net/manual/en/functions.anonymous.php
+
+#### Example
+
+Function
+```php
+$myVar = 'World';
+
+function MyFunc($timer)
+{
+    global $myVar; // We use global to import the global variable to this function scope
+
+    echo 'Hello ', $myVar; // prints 'Hello World'
+}
+
+$discord->on('ready', 'MyFunc'); // use the function name
+```
+
+Anonymous Function
+```php
+$myVar = 'World';
+
+$discord->on('ready', function (Discord $discord) use ($myVar) { // note the $myVar is copied to the function scope with use()
+    echo 'Hello ', $myVar; // prints 'Hello World'
+});
+```
+
+Variable Function
+```php
+$myVar = 'ABC';
+
+$myFunc = function (Discord $discord) use ($myVar) { // note the $myVar is being imported to the function scope with use()
+{
+    echo 'Hello ', $myVar; // prints 'Hello World'
+};
+
+$discord->on('ready', $myFunc); // use the variable
+```
+
+Method
+```php
+class MyClass {
+    public $myVar = 'World';
+
+    public function MyMethod(Discord $discord)
+    {
+        echo 'Hello ', $this->myVar; // prints 'Hello World'
+    }
+}
+
+$myObject = new MyClass;
+
+$discord->on('ready', [$myObject, 'MyMethod']); // use array of the object and the method name
+```
+
+Static Method
+```php
+class MyClass {
+    public static $myVar = 'World';
+
+    public static function MyFunction(Discord $discord)
+    {
+        echo 'Hello ', self::$myVar; // prints 'Hello World'
+    }
+}
+
+$discord->on('ready', 'MyClass::MyFunction'); // use string of class and the method name
 ```
