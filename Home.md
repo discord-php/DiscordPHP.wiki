@@ -45,7 +45,7 @@ $discord->on('ready', function (Discord $discord) {
 
 ### Promises
 
-As a stateful library there is mass data that needs to be processed. This requires asynchronous execution to prevent data loss and slow downs. This means that promises are required to be used for most methods that would require contact with the Discord servers. Methods are indicated if they return promises. It is usually found along with the `then()` and `done()` method chain.
+As a stateful library there is mass data that needs to be processed. This requires asynchronous execution to prevent data loss and slow downs. This means that promises are required to be used for most methods that would require contact with the Discord servers. Methods are indicated if they return promises. It is usually found with the `then()` and `done()` method chain.
 
 Read up on the usage of promises [here](https://web.dev/promises/), albeit in a JavaScript context, but the concepts carry over to PHP. DiscordPHP is powered by [ReactPHP/Promise](https://github.com/reactphp/promise).
 
@@ -107,14 +107,15 @@ Additionally you may:
 An example of a [`Message`](Message) Part life cycle in a [`Channel`](Channel):
 1. BOT received `Event::MESSAGE_CREATE` then the Part is created with `$message = new `[`Message`](Message)`($discord, ...)`
    1. Additionally if `storeMessages` option is enabled, cache locally into [`$channel`](Channel)`->messages` Repository
-2. a `Member` sends a "hello" `Message`
-3. If BOT is instructed to `$message->delete()` or `$channel->messages->delete($message)`, BOT will send a `DELETE` HTTP request to Discord API
+2. A `Member` sends a "delete this" `Message`
+3. If BOT is instructed to `$message->reply()` or `$channel->messages->delete($message)`, BOT will send a `DELETE` HTTP request to Discord API
 4. Once the HTTP request is `done()`, the `$message` is `unset()` from [`$channel`](Channel)`->messages` Repository
 
 ```php
 $discord->on(Event::MESSAGE_CREATE, function (Message $message, Discord $discord) { // 1
-    if ($message->content == 'hello') { // 2
-        $message->delete() // 3
+    if ($message->content == 'delete this') { // 2
+        $message
+            ->delete() // 3
             ->done(function ($deletedMessage) { // 4
                 // Message is deleted, $deletedMessage is the data of cached Message
             });
