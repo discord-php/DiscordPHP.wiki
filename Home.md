@@ -2,6 +2,9 @@
 
 [![PHP Discorders](https://img.shields.io/badge/chat-PHP%20Discord-blue.svg)](https://discord.gg/0duG4FF1ElFGUFVq)
 
+This wiki is currently Work In Progress. Content may be missing or inaccurate. Feel free to join our Discord server to get additional help.
+The wiki pages can be edited by anyone with a GitHub account. Thank you for your contribution!
+
 ## Library Architecture
 
 ### Event Loop
