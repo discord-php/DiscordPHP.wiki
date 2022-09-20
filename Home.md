@@ -6,6 +6,8 @@ This wiki is currently Work In Progress. Content may be missing or inaccurate. F
 
 Improvements are welcome! The wiki pages can be edited by anyone with a GitHub account. Thank you for your contribution!
 
+To get started, check out the Documentation page: https://discord-php.github.io/DiscordPHP
+
 ## Library Architecture
 
 ### Event Loop
@@ -18,9 +20,9 @@ $discord = new Discord([
     'loop' => Loop::get() // set the Event Loop
 ]);
 
-// Make sure to place event listeners before the run()
+// Register event listeners before the run()
 $discord->on('ready', function (Discord $discord) {
-    // ...
+    // Code run during event loops
 });
 
 echo 'Bot started!';
@@ -125,7 +127,7 @@ $discord->on(Event::MESSAGE_CREATE, function (Message $message, Discord $discord
 
 ### Closures/Anonymous Functions
 
-Not commonly found in PHP web development, the `callable` is mostly used in DiscordPHP for easier code flow.
+Not commonly encountered in PHP web development, the `callable` is mostly used in DiscordPHP for easier code flow especially in event loops and promises.
 It is important to understand how it works: https://www.php.net/manual/en/functions.anonymous.php
 
 #### Callable Example
