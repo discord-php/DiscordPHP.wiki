@@ -1,12 +1,49 @@
-## Welcome to the DiscordPHP wiki!
+# Welcome to the DiscordPHP wiki!
 
 [![PHP Discorders](https://img.shields.io/badge/chat-PHP%20Discord-blue.svg)](https://discord.gg/0duG4FF1ElFGUFVq)
 
-### Library Architecture
+## Library Architecture
+
+### Event Loop
+
+DiscordPHP is powered by [ReactPHP/Event-Loop](https://github.com/reactphp/event-loop). It is important to know that exucting `$discord->start()` starts the event loop and blocks the execution until the loop is stopped.
+
+```php
+$discord = new Discord([
+    'token' => '...'
+    'loop' => Loop::get() // set the Event Loop
+]);
+
+// Make sure to place event listeners before the run()
+$discord->on('ready', function (Discord $discord) {
+    // ...
+});
+
+echo 'Bot started!';
+// Must be placed at the bottom
+$discord->run(); // This blocks here
+// Any code below here will NOT be executed until the loop is stopped.
+echo 'Bot stopped!';
+```
+
+Many methods from event loop are useful for the Bot operation such as the `addTimer()` and `addPeriodicTimer()`
+
+```php
+$discord->on('ready', function (Discord $discord) {
+    // get the event loop
+    $loop = $discord->getLoop();
+    // start a 5 seconds timer to run the function
+    $loop->addTimer(5, function ($timer) {
+        echo 'Printed after 5 seconds!';
+    });
+});
+```
 
 ### Promises
 
-As a stateful library there is mass data that needs to be processed. This requires asynchronous execution to prevent data loss and slow downs. This means that promises are required to be used for most methods that would require contact with the Discord servers. Methods are indicated if they return promises. Read up on the usage of promises [here](https://web.dev/promises/), albeit in a JavaScript context, but the concepts carry over to PHP. DiscordPHP uses the [ReactPHP/Promise](https://github.com/reactphp/promise).
+As a stateful library there is mass data that needs to be processed. This requires asynchronous execution to prevent data loss and slow downs. This means that promises are required to be used for most methods that would require contact with the Discord servers. Methods are indicated if they return promises. It is usually found along with the `then()` and `done()` method chain.
+
+Read up on the usage of promises [here](https://web.dev/promises/), albeit in a JavaScript context, but the concepts carry over to PHP. DiscordPHP is powered by [ReactPHP/Promise](https://github.com/reactphp/promise).
 
 #### Promise Usage
 
@@ -15,13 +52,16 @@ Here is an example of sending a message in a channel, which will return a promis
 ```php
 echo 'before message'.PHP_EOL;
 
-$channel->sendMessage('my message')->then(function (Message $message) {
-    echo 'Message sent!'.PHP_EOL;
-    // Message was successfully sent, continue with execution.
-})->otherwise(function (\Exception $e) {
-    echo 'Error sending message: '.$e->getMessage().PHP_EOL;
-    // Message was not sent and an error occured.
-});
+$channel->sendMessage('my message')->then(
+    function (Message $message) {
+        echo 'Message sent!'.PHP_EOL;
+        // Message was successfully sent, continue with execution.
+    },
+    function (\Exception $e) {
+        echo 'Error sending message: '.$e->getMessage().PHP_EOL;
+        // Message was not sent and an error occured.
+    }
+);
 
 echo 'after message'.PHP_EOL;
 ```
@@ -34,11 +74,11 @@ after message
 Message sent!
 ```
 
-#### Parts
+### Parts
 
 Parts represent Discord objects such as messages, guilds and channels. 
 
-#### Repositories
+### Repositories
 
 Repositories act as data containers consisting of parts. An example is a channel repository:
 - A [`Guild`](Guild) has **one** `ChannelRepository`.
@@ -49,28 +89,32 @@ Creating and modifying parts must be done through the respective repository. An 
 2. The channel part is saved through the repository, which sends an HTTP request to the Discord to update the object remotely, and stores the part in the local repository.
 
 Depending on the repository endpoints, you may use the factory methods:
-* `create()` or `new Part($discord, ...)` to create a Part locally
-* `fetch()` to fetch a Part from Discord (`GET` request to Discord API)
-* `save()` to save a Part into Discord (`POST` request to Discord API)
-* `delete()` to delete a Part locally & on Discord if exists (`DELETE` request to Discord API)
+* `create(Part::class, ...)` or `$part = new Part($discord, ...)` to create a Part locally
+* `fetch('PART ID')` to fetch a Part from Discord (`GET` request to Discord API)
+* `save($part)` to save a Part into Discord (`POST` or `PATCH` request to Discord API)
+* `delete($part)` or `delete('PART ID')` to delete a Part locally & from Discord (`DELETE` request to Discord API)
 
 Additionally you may:
-* `fresh()` load or refresh a local Part from the Discord
+* `fresh($part)` load or refresh a local Part from the Discord
 * `freshen()` refresh all Parts from the Discord
 
+### Part & Repository Life Cycle
+
 An example of a [`Message`](Message) Part life cycle in a [`Channel`](Channel):
-1. a `Member` sends a "hello" `Message`
-2. BOT received `Event::MESSAGE_CREATE` then `create()` the [`$message`](Message) Part
-   1. Additionally if `saveMessages` option is enabled, cache locally into [`$channel`](Channel)`->messages` Repository
-3. If BOT has the appropriate permission, for instance `delete($message)`, BOT will send a `DELETE` HTTP request
-5. Once `done()`, the `$message` is `unset()` from [`$channel`](Channel)`->messages` Repository
+1. BOT received `Event::MESSAGE_CREATE` then the Part is created with `$message = new `[`Message`](Message)`($discord, ...)`
+   1. Additionally if `storeMessages` option is enabled, cache locally into [`$channel`](Channel)`->messages` Repository
+2. a `Member` sends a "hello" `Message`
+3. If BOT is instructed to `$message->delete()` or `$channel->messages->delete($message)`, BOT will send a `DELETE` HTTP request to Discord API
+5. Once the HTTP request is `done()`, the `$message` is `unset()` from [`$channel`](Channel)`->messages` Repository
+
 ```php
-$discord->on(Event::MESSAGE_CREATE, function (Message $message, Discord $discord) { // 2
-    if ($message->content == 'hello') { // 1
-        $message->delete() // 4
-        ->done(function ($deletedMessage) { // 5
-            // Message is deleted, $deletedMessage is the data of cached Message
-        });
+$discord->on(Event::MESSAGE_CREATE, function (Message $message, Discord $discord) { // 1
+    if ($message->content == 'hello') { // 2
+        $message
+            ->delete() // 4
+            ->done(function ($deletedMessage) { // 5
+                // Message is deleted, $deletedMessage is the data of cached Message
+            });
     }
 });
 ```
