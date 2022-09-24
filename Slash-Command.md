@@ -39,7 +39,7 @@ Handle reply:
 
 For more information about `Interaction`, see [the documentation](https://discord-php.github.io/DiscordPHP/#interactions).
 
-> Note: Command is part of data tied to your Bot Application and Guild, NOT your code. Therefore registering command should be only done once or when the command definition needs to be updated. NOT everytime your bot starts & ready.
+> **Note:** Command is part of data tied to your Bot Application and Guild, NOT your code. Therefore registering command should be only done once or when the command definition needs to be updated. NOT everytime your bot starts & ready.
 
 ## Application Command scope
 
