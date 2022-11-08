@@ -12,7 +12,7 @@ $discord = new Discord([
 	'loadAllMembers' => true
 ]);
 ```
-https://discord.com/developers/applications/1039252384523755580/bot
+https://discord.com/developers/applications/yourapp/bot
 
 A member is a relationship between a user and a guild. It contains user-to-guild specific data like roles.
 
