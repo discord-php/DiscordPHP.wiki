@@ -9,7 +9,6 @@ This requires SERVER MEMBERS INTENT && configure in Discord call.
 $discord = new Discord([
         'token' => 'YOURTOKEN',
 	'intents' => Intents::getDefaultIntents() | Intents::GUILD_MEMBERS,
-	'loadAllMembers' => true
 ]);
 ```
 https://discord.com/developers/applications/yourapp/bot
