@@ -2,7 +2,7 @@
 
 [![PHP Discorders](https://img.shields.io/badge/chat-PHP%20Discord-blue.svg)](https://discord.gg/0duG4FF1ElFGUFVq)
 
-To get started, check out the documentation page: https://discord-php.github.io/DiscordPHP
+To get started, check out the documentation page: https://discord-php.github.io/DiscordPHP/guide
 
 This wiki is currently Work In Progress. Content may be missing or inaccurate. Feel free to join our Discord server to get additional help.
 
