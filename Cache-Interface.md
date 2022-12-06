@@ -83,25 +83,6 @@ $discord = new Discord([
 
 By default the cache key is prefixed `reach:cache:`, in example above the prefix is set to `dphp:` so you can get the data as: `dphp:User:115233618997149700`.
 
-#### [~~Memcached~~](https://github.com/seregazhuk/php-react-cache-memcached)
-
-*Current version is broken when getting a cache*
-
-```php
-use React\EventLoop\Factory;
-use seregazhuk\React\Cache\Memcached\Memcached;
-
-$loop = Factory::create();
-$cache = new Memcached($loop, 'localhost:11211', 'dphp:'); // prefix is "dphp:"
-
-$discord = new Discord([
-    'token' => 'bot token',
-    'loop' => $loop, // note the same loop
-    'cache' => $cache,
-]);
-```
-
-By default the cache key is prefixed `react:cache:`, in example above the prefix is set to `dphp:` so you can get the data as: `dphp:User:115233618997149700`.
 
 ### [Symfony Cache](https://github.com/symfony/cache)
 
