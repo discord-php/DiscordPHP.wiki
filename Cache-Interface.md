@@ -18,20 +18,17 @@ The cache interfaces are handled in [Promise](https://github.com/reactphp/promis
 All methods deriving from `AbstractRepository` (no more `Collection`) handles the cache implementation already.
 
 Note: Caching libraries containing namespace "Redis" or "Memcached" will have the `:` colon separator instead of `.` dot.
-If you found implementation without the name containing "Redis" or "Memcached", create an extended class named with it, e.g.
+If you found implementation without the name containing "Redis" or "Memcached", please specify the separator manually with `CacheConfig`
 
 ```php
-// Before:
 $psr6Cache = new RedisAdapter($redis, 'dphp', 0); // "Redis" in "RedisAdapter" here will not be detected
-$cache = new Psr16Cache($psr6Cache); // Since the wrapper class name does not have "Redis", it will use dot
-
-// After:
-$psr6Cache = new RedisAdapter($redis, 'dphp', 0);
-class RedisPsr16 extends Psr16Cache {} // Just create a new class that extends the wrapper class
-$cache = new RedisPsr16($psr6Cache); // The class name now contains "Redis", it will use colon
+$cache = new Psr16Cache($psr6Cache); // Since the wrapper class name does not have "Redis", it will use dot '.', e.g. User.115233618997149700
+```
+```
+'cache' => new CacheConfig(interface: $cache, $separator = ':'); // set separator to colon, e.g. User:115233618997149700
 ```
 
-You do not need to write the prefix if accessing from the Bot code, just `User.115233618997149700`. The repository prefix can be retrieved from the repository which in the case above `$discord->users->cache->getPrefix()` would return `User.`, where `User` is the name of the `Part` class.
+The repository prefix can be retrieved from the repository which in the case above `$discord->users->cache->getPrefix()` would return `User:`, where `User` is the name of the `Part` class.
 
 Known available implementation:
 
@@ -61,7 +58,7 @@ $cache = new Filesystem($filesystem, '/tmp/cache/dphp/');
 $discord = new Discord([
     'token' => 'bot token',
     'loop' => $loop, // note the same loop
-    'cacheInterface' => $cache,
+    'cache' => $cache,
 ]);
 ```
 
@@ -80,7 +77,7 @@ $cache = new Redis($redis, 'dphp:'); // prefix is "dphp:"
 $discord = new Discord([
     'token' => 'bot token',
     'loop' => $loop, // note the same loop
-    'cacheInterface' => $cache,
+    'cache' => $cache,
 ]);
 ```
 
@@ -100,7 +97,7 @@ $cache = new Memcached($loop, 'localhost:11211', 'dphp:'); // prefix is "dphp:"
 $discord = new Discord([
     'token' => 'bot token',
     'loop' => $loop, // note the same loop
-    'cacheInterface' => $cache,
+    'cache' => $cache,
 ]);
 ```
 
@@ -124,7 +121,7 @@ $cache = new \Symfony\Component\Cache\Psr16Cache($psr6Cache);
 
 $discord = new Discord([
     'token' => 'bot token',
-    'cacheInterface' => $cache,
+    'cache' => $cache,
 ]);
 ```
 
@@ -142,7 +139,7 @@ $cache = new \Symfony\Component\Cache\Psr16Cache($psr6Cache);
 
 $discord = new Discord([
     'token' => 'bot token',
-    'cacheInterface' => $cache,
+    'cache' => $cache,
 ]);
 ```
 
@@ -160,6 +157,6 @@ $cache = new \Symfony\Component\Cache\Psr16Cache($psr6Cache);
 
 $discord = new Discord([
     'token' => 'bot token',
-    'cacheInterface' => $cache,
+    'cache' => $cache,
 ]);
 ```
