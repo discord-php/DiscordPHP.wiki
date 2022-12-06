@@ -1,6 +1,7 @@
-DiscordPHP caching is powered by [react/cache](https://github.com/reactphp/cache) or any compatible [psr/simple-cache](https://github.com/php-fig/simple-cache). The Interface can be retrieved from any repositories `$repository->cache`, e.g.
+DiscordPHP caching is powered by [react/cache](https://github.com/reactphp/cache) or any compatible [psr/simple-cache](https://github.com/php-fig/simple-cache). The Interface can be accessed from any repositories, e.g. `$repository->cache`
 
 ```php
+// 115233618997149700 is User ID for D.PHP#6809 Bot
 $discord->users->cache->get('115233618997149700')->then(function ($user) {
     // $user is a cached Part
 });
@@ -13,22 +14,23 @@ $discord->users->fetch('115233618997149700', true)->then(function ($user) {
 });
 ```
 
-The cache interfaces are handled in [Promise](https://github.com/reactphp/promise) manner, while it may speed up when combined with [async](https://github.com/reactphp/async), it is worth to note that is not as fast as previous in-memory caching existed since DiscordPHP v5.x. The caching interface suits for those who wants to scale up their Bot and not bound to PHP memory limit nor process, at cost of the speed.
+The cache interfaces are handled in [Promise](https://github.com/reactphp/promise) manner, while it may speed up when combined with [async](https://github.com/reactphp/async), it is not as fast as previous in-memory caching existed since DiscordPHP v5.x. The caching interface suits for those who wants to scale up their Bot and not bound to PHP memory limit & process, at cost of the speed.
 
 All methods deriving from `AbstractRepository` (no more `Collection`) handles the cache implementation already.
 
+The cache prefix can be retrieved from the repository which in the case above `$discord->users->cache->getPrefix()` would return `User.`, where `User` is the name of the `Part` class.
+
 Note: Caching libraries containing namespace "Redis" or "Memcached" will have the `:` colon separator instead of `.` dot.
-If you found implementation without the name containing "Redis" or "Memcached", please specify the separator manually with `CacheConfig`
+If you found implementation without the name containing "Redis" or "Memcached", please specify the `$separator` manually with `CacheConfig` class.
 
 ```php
-$psr6Cache = new RedisAdapter($redis, 'dphp', 0); // "Redis" in "RedisAdapter" here will not be detected
-$cache = new Psr16Cache($psr6Cache); // Since the wrapper class name does not have "Redis", it will use dot '.', e.g. User.115233618997149700
+$psr6Cache = new RedisAdapter($redis, 'dphp', 0); // "Redis" in "RedisAdapter" here can not be detected
+$cache = new Psr16Cache($psr6Cache); // Since the wrapper class name does not have "Redis", it will not use colon
 ```
 ```
-'cache' => new CacheConfig(interface: $cache, $separator = ':'); // set separator to colon, e.g. User:115233618997149700
+'cache' => new CacheConfig(interface: $cache, $separator = ':'); // set separator to colon
 ```
 
-The repository prefix can be retrieved from the repository which in the case above `$discord->users->cache->getPrefix()` would return `User:`, where `User` is the name of the `Part` class.
 
 Known available implementation:
 
@@ -81,7 +83,7 @@ $discord = new Discord([
 ]);
 ```
 
-By default the cache key is prefixed `reach:cache:`, in example above the prefix is set to `dphp:` so you can get the data as: `dphp:User:115233618997149700`.
+By default the cache key is prefixed `reach:cache:`, in example above the prefix is changed to `dphp:` so you can get the data as: `dphp:User:115233618997149700`.
 
 
 ### [Symfony Cache](https://github.com/symfony/cache)
