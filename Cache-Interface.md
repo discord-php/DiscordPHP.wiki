@@ -20,7 +20,7 @@ All methods deriving from `AbstractRepository` (no more `Collection`) handles th
 
 The cache prefix can be retrieved from the repository which in the case above `$discord->users->cache->getPrefix()` would return `User.`, where `User` is the name of the `Part` class.
 
-Note: Caching libraries containing namespace "Redis" or "Memcached" will have the `:` colon separator instead of `.` dot.
+Note: Caching libraries containing namespace "Redis" or "Memcached" will by default use the `:` colon instead of `.` dot for separator.
 If you found implementation without the name containing "Redis" or "Memcached", please specify the `$separator` manually with `CacheConfig` class.
 
 ```php
@@ -28,7 +28,7 @@ $psr6Cache = new RedisAdapter($redis, 'dphp', 0); // "Redis" in "RedisAdapter" h
 $cache = new Psr16Cache($psr6Cache); // Since the wrapper class name does not have "Redis", it will not use colon
 ```
 ```
-'cache' => new CacheConfig(interface: $cache, $separator = ':'); // set separator to colon
+'cache' => new CacheConfig(interface: $cache, separator = ':'); // set separator to colon
 ```
 
 
