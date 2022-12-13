@@ -8,9 +8,9 @@ The client is the main interface for the client. Most calls on the main class ar
 
 Accessing client properties and methods can be done simply with the [$discord](Discord) object.
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#methods)
+## [Methods](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Client.html#methods)
 
-### [save()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#method_save)
+### [save()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Client.html#method_save)
 Saves the client Part. Call this function after you are modifying the client attributes to apply the change.
 ```php
 function save() : ExtendedPromiseInterface
@@ -28,7 +28,7 @@ $discord->save()->done(function () {
 });
 ```
 
-### [setAvatar()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#method_setAvatar)
+### [setAvatar()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Client.html#method_setAvatar)
 Sets the Bot avatar.
 ```php
 function setAvatar(string $filepath) : bool
@@ -45,12 +45,12 @@ $discord->setAvatar('/path/to/file');
 $discord->save();
 ```
 
-## [Repositories](https://discord-php.github.io/DiscordPHP/reference/namespaces/discord-repository.html)
+## [Repositories](https://discord-php.github.io/DiscordPHP/namespaces/discord-repository.html)
 * [Guild Repository](Guild) `$discord->guilds`
 * [Private Channel Repository](Channel) `$discord->private_channels`
 * [User Repository](User) `$discord->users`
 
-## [Updateable attributes](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Client.html#method_getUpdatableAttributes)
+## [Updateable attributes](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Client.html#method_getUpdatableAttributes)
 ### Set a new username for the bot
 ```php
 $discord->username = 'NewBotName';

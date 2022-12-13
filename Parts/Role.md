@@ -6,9 +6,9 @@ use Discord\Parts\Guild\Role;
 
 A role defines permissions for the guild. Members can be added to the role. The role belongs to a guild.
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Role.html#methods)
+## [Methods](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Role.html#methods)
 
-### [setColor()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Role.html#method_setColor)
+### [setColor()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Role.html#method_setColor)
 
 ## [Events](https://discord-php.github.io/DiscordPHP/#events)
 

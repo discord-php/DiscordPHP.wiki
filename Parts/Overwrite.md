@@ -4,7 +4,7 @@ Overwrites are part of [Channel](Channel). Also known as "Channel Permissions" i
 use Discord\Parts\Channel\Overwrite;
 ```
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Overwrite.html#methods)
+## [Methods](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Overwrite.html#methods)
 
 ***
 

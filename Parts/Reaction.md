@@ -6,11 +6,11 @@ use Discord\Parts\Channel\Reaction;
 
 Represents a reaction to a message by members(s).
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Reaction.html#methods)
+## [Methods](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Reaction.html#methods)
 
-### [getAllUsers()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Reaction.html#method_getAllUsers)
-### [getUsers()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Reaction.html#method_getUsers)
-### [isPartial()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Reaction.html#method_isPartial)
+### [getAllUsers()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Reaction.html#method_getAllUsers)
+### [getUsers()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Reaction.html#method_getUsers)
+### [isPartial()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Reaction.html#method_isPartial)
 
 ## [Events](https://discord-php.github.io/DiscordPHP/#events)
 

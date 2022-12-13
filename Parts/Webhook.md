@@ -6,11 +6,11 @@ use Discord\Parts\Channel\Webhook;
 
 Webhooks are a low-effort way to post messages to channels in Discord. They do not require a bot user or authentication to use.
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Webhook.html#methods)
+## [Methods](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Webhook.html#methods)
 
-### [execute()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Webhook.html#method_execute)
+### [execute()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Webhook.html#method_execute)
 
-### [isPartial()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Part.html#method_isPartial)
+### [isPartial()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Part.html#method_isPartial)
 
 ## [Events](https://http://discord-php.github.io/DiscordPHP/#events)
 

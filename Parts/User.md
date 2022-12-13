@@ -5,13 +5,13 @@ use Discord\Parts\User\User;
 ```
 
 A user is a general discord user that is not attached to a guild.
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-User.html#methods)
+## [Methods](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-User.html#methods)
 
-### [broadcastTyping()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-User.html#method_broadcastTyping)
-### [createdTimestamp()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-User.html#method_createdTimestamp)
-### [getAvatarAttribute()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-User.html#method_getAvatarAttribute)
-### [getPrivateChannel()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-User.html#method_getPrivateChannel)
-### [sendMessage()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-User.html#method_sendMessage)
+### [broadcastTyping()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-User.html#method_broadcastTyping)
+### [createdTimestamp()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-User.html#method_createdTimestamp)
+### [getAvatarAttribute()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-User.html#method_getAvatarAttribute)
+### [getPrivateChannel()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-User.html#method_getPrivateChannel)
+### [sendMessage()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-User.html#method_sendMessage)
 
 ***
 

@@ -4,17 +4,17 @@ Messages are part of [Channel](Channel) (Text Channel or Direct Message)
 use Discord\Parts\Channel\Message;
 ```
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#methods)
+## [Methods](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#methods)
 
-### [addEmbed()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_addEmbed)
-### [createReactionCollector()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_createReactionCollector)
-### [crosspost()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_crosspost)
-### [delayedDelete()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_delayedDelete)
-### [delayedReply()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_delayedReply)
-### [delete()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_delete)
-### [deleteReaction()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_deleteReaction)
-### [react()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_react)
-### [reply()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Channel-Message.html#method_reply)
+### [addEmbed()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_addEmbed)
+### [createReactionCollector()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_createReactionCollector)
+### [crosspost()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_crosspost)
+### [delayedDelete()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_delayedDelete)
+### [delayedReply()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_delayedReply)
+### [delete()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_delete)
+### [deleteReaction()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_deleteReaction)
+### [react()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_react)
+### [reply()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_reply)
 
 ## Repositories
 * [ReactionRepository](Reaction) `$message->reactions`

@@ -15,38 +15,38 @@ https://discord.com/developers/applications/yourapp/bot
 
 A member is a relationship between a user and a guild. It contains user-to-guild specific data like roles.
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Member.html#methods)
+## [Methods](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#methods)
 
-### [addRole()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Member.html#method_addRole)
+### [addRole()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#method_addRole)
 ```php
 function addRole(Role|string $role) : ExtendedPromiseInterface
 ```
-### [ban()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Member.html#method_ban)
+### [ban()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#method_ban)
 ```php
 function ban([int|null $daysToDeleteMessages = null ][, string|null $reason = null ]) : ExtendedPromiseInterface
 ```
 
-### [getPermissions()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Member.html#method_getPermissions)
+### [getPermissions()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#method_getPermissions)
 ```php
 function getPermissions([Channel|null $channel = null ]) : RolePermission
 ```
 
-### [moveMember()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Member.html#method_moveMember)
+### [moveMember()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#method_moveMember)
 ```php
 function moveMember(Channel|string $channel) : ExtendedPromiseInterface
 ```
 
-### [removeRole()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Member.html#method_removeRole)
+### [removeRole()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#method_removeRole)
 ```php
 function removeRole(Role|string $role) : ExtendedPromiseInterface
 ```
 
-### [setNickname()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Member.html#method_setNickname)
+### [setNickname()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#method_setNickname)
 ```php
 function setNickname([string|null $nick = null ]) : ExtendedPromiseInterface
 ```
 
-### [sendMessage()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-User-Member.html#method_sendMessage)
+### [sendMessage()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#method_sendMessage)
 ```php
 function sendMessage(MessageBuilder $message) : ExtendedPromiseInterface
 ```

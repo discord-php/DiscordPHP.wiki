@@ -6,7 +6,7 @@ use Discord\Parts\Guild\Ban;
 
 A Ban is a ban on a user specific to a guild. It is also IP based.
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Part.html#methods)
+## [Methods](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Part.html#methods)
 
 
 ## [Events](https://discord-php.github.io/DiscordPHP/#events)

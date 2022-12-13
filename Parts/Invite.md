@@ -6,9 +6,9 @@ use Discord\Parts\Channel\Invite;
 
 An invite to a Channel and Guild.
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Invite.html#methods)
+## [Methods](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Invite.html#methods)
 
-### [accept()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Invite.html#method_accept)
+### [accept()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Invite.html#method_accept)
 
 ## [Events](https://discord-php.github.io/DiscordPHP/#events)
 

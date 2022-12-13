@@ -6,9 +6,9 @@ use Discord\Parts\Guild\Guild;
 
 A Guild is Discord's equivalent of a server. It contains all the Members, Channels, Roles, Bans etc.
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#methods)
+## [Methods](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#methods)
 
-### [createdTimestamp()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_createdTimestamp)
+### [createdTimestamp()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_createdTimestamp)
 
 **Return**
 * **float** the timestamp of when the guild was created.
@@ -18,7 +18,7 @@ A Guild is Discord's equivalent of a server. It contains all the Members, Channe
 echo $guild->createdTimestamp();
 ```
 
-### [createRole()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_createRole)
+### [createRole()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_createRole)
 
 ```php
 function createRole([array<string|int, mixed> $data = [] ]) : ExtendedPromiseInterface
@@ -40,7 +40,7 @@ $guild->createRole([
 });
 ```
 
-### [getAuditLog()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_getAuditLog)
+### [getAuditLog()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_getAuditLog)
 
 Returns an audit log object for the query.
 
@@ -57,7 +57,7 @@ $guild->getAuditLog([
 });
 ```
 
-### [getInvites()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_getInvites)
+### [getInvites()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_getInvites)
 
 Returns the channels invites.
 
@@ -77,7 +77,7 @@ $guild->getInvites()->done(function (Collection $invites) {
 });
 ```
 
-### [getVoiceRegions()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_getVoiceRegions)
+### [getVoiceRegions()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_getVoiceRegions)
 
 ```php
 function getVoiceRegions() : ExtendedPromiseInterface
@@ -86,7 +86,7 @@ Retrieves a list of valid voice regions. Returns a collection of objects describ
 
 https://discord.com/developers/docs/resources/voice#list-voice-regions
 
-### [leave()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_leave)
+### [leave()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_leave)
 
 Leaves the guild. Alias for `$discord->guilds->leave($guild->id)`.
 
@@ -97,14 +97,14 @@ https://discord.com/developers/docs/resources/user#leave-guild
 $guild->leave();
 ```
 
-### [transferOwnership()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_transferOwnership)
+### [transferOwnership()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_transferOwnership)
 
 ```php
 function transferOwnership(Member|int $member) : ExtendedPromiseInterface
 ```
 Transfers the ownership of the guild to another member. The bot must be the owner of the guild. Returns a promise with no data.
 
-### [unban()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_unban)
+### [unban()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_unban)
 
 Unbans a member. Alias for `$guild->bans->unban($user)`.
 
@@ -119,17 +119,17 @@ function unban(User|string $user) : ExtendedPromiseInterface
 $guild->unban('123123123123123123');
 ```
 
-### [updateRolePositions()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_updateRolePositions)
+### [updateRolePositions()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_updateRolePositions)
 
 Updates the positions of a list of given roles.
 
 https://discord.com/developers/docs/resources/guild#modify-guild-role-positions
 
-### [validateRegion()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Parts-Guild-Guild.html#method_validateRegion)
+### [validateRegion()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_validateRegion)
 
 Validates the specified region.
 
-## [Repositories](https://discord-php.github.io/DiscordPHP/reference/namespaces/discord-repository-guild.html)
+## [Repositories](https://discord-php.github.io/DiscordPHP/namespaces/discord-repository-guild.html)
 * [BanRepository](Ban) `$guild->bans`
 * [ChannelRepository](Channel) `$guild->channels`
 * [EmojiRepository](Emoji) `$guild->emojis`

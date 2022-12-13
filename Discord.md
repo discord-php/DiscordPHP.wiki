@@ -4,8 +4,8 @@ Discord is the main object of your Discord BOT Application
 use Discord\Discord;
 ```
 
-## [Methods](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#methods)
-### [__construct()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method___construct)
+## [Methods](https://discord-php.github.io/DiscordPHP/classes/Discord-Discord.html#methods)
+### [__construct()](https://discord-php.github.io/DiscordPHP/classes/Discord-Discord.html#method___construct)
 Creates a Discord Bot client instance.
 ```php
 function __construct([array<string|int, mixed> $options = [] ]) : mixed
@@ -20,7 +20,7 @@ $discord = new Discord([
 ]);
 ```
 
-### [close()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_close)
+### [close()](https://discord-php.github.io/DiscordPHP/classes/Discord-Discord.html#method_close)
 Closes the Discord Bot client.
 ```php
 function close([bool $closeLoop = true ]) : void
@@ -39,7 +39,7 @@ $loop->futureTick([$loop, 'stop']);
 ```
 Note: If you are on development and doing regular restarts, it is preferably to use the first example, as the second example will need you to re-authenticate the session to Discord and may get you rate limit quicker if you frequently do that.
 
-### [getChannel()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getChannel)
+### [getChannel()](https://discord-php.github.io/DiscordPHP/classes/Discord-Discord.html#method_getChannel)
 Gets a channel from the Bot cache by Snowflake ID.
 ```php
 function getChannel(string|int $channel_id) : Channel|null
@@ -52,7 +52,7 @@ function getChannel(string|int $channel_id) : Channel|null
 $channel = $discord->getChannel('192180797392814081');
 ```
 
-### [getFactory()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getFactory)
+### [getFactory()](https://discord-php.github.io/DiscordPHP/classes/Discord-Discord.html#method_getFactory)
 Gets the factory being used by the Bot client to create Part or Repository.
 ```php
 function getFactory() : Factory
@@ -65,7 +65,7 @@ function getFactory() : Factory
 $factory = $discord->getFactory();
 ```
 
-### [getHttpClient()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getHttpClient)
+### [getHttpClient()](https://discord-php.github.io/DiscordPHP/classes/Discord-Discord.html#method_getHttpClient)
 Gets the [Discord HTTP client](https://github.com/discord-php/DiscordPHP-Http) being used by the Bot client.
 ```php
 function getHttpClient() : Http
@@ -80,7 +80,7 @@ $httpClient = $discord->getHttpClient();
 $httpClient->get(Endpoint::STICKERS); // GET discord nitro stickers https://discord.com/developers/docs/resources/sticker#list-nitro-sticker-packs
 ```
 
-### [getLogger()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getLogger)
+### [getLogger()](https://discord-php.github.io/DiscordPHP/classes/Discord-Discord.html#method_getLogger)
 Gets the PSR-3 logger being used by the Bot client.
 ```php
 function getLogger() : LoggerInterface
@@ -95,7 +95,7 @@ $logger = $discord->getLogger();
 $logger->info('This information goes to log!');
 ```
 
-### [getLoop()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getLoop)
+### [getLoop()](https://discord-php.github.io/DiscordPHP/classes/Discord-Discord.html#method_getLoop)
 Gets the [ReactPHP event loop](https://github.com/reactphp/event-loop) loop being used by the Bot client.
 ```php
 function getLoop() : LoopInterface
@@ -108,7 +108,7 @@ function getLoop() : LoopInterface
 $loop = $discord->getLoop();
 ```
 
-### [getVoiceClient()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_getVoiceClient)
+### [getVoiceClient()](https://discord-php.github.io/DiscordPHP/classes/Discord-Discord.html#method_getVoiceClient)
 Gets the bot voice client from a guild ID. Returns null if there is no voice client.
 ```php
 function getVoiceClient(string $guild_id) : VoiceClient|null
@@ -122,7 +122,7 @@ function getVoiceClient(string $guild_id) : VoiceClient|null
 $voiceClient = $discord->getVoiceClient('115233111977099271');
 ```
 
-### [joinVoiceChannel()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_joinVoiceChannel)
+### [joinVoiceChannel()](https://discord-php.github.io/DiscordPHP/classes/Discord-Discord.html#method_joinVoiceChannel)
 Joins a voice channel.
 ```php
 function joinVoiceChannel(Channel $channel[, bool $mute = false ][, bool $deaf = true ][, LoggerInterface|null $logger = null ][, bool $check = true ]) : PromiseInterface
@@ -142,7 +142,7 @@ $discord->joinVoiceChannel($channel)->done(function (VoiceClient $vc) {
 });
 ```
 
-### [run()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_run)
+### [run()](https://discord-php.github.io/DiscordPHP/classes/Discord-Discord.html#method_run)
 Run the Bot client, starts the ReactPHP event loop.
 ```php
 function run() : void
@@ -154,7 +154,7 @@ function run() : void
 $discord->run();
 ```
 
-### [updatePresence()](https://discord-php.github.io/DiscordPHP/reference/classes/Discord-Discord.html#method_updatePresence)
+### [updatePresence()](https://discord-php.github.io/DiscordPHP/classes/Discord-Discord.html#method_updatePresence)
 Updates the Bot client's presence and status.
 ```php
 function updatePresence([Activity|null $activity = null ][, bool $idle = false ][, string $status = 'online' ][, bool $afk = false ]) : void
