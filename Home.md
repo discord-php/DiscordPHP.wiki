@@ -16,7 +16,7 @@ DiscordPHP is powered by [ReactPHP/Event-Loop](https://github.com/reactphp/event
 
 ```php
 $discord = new Discord([
-    'token' => '...'
+    'token' => '...',
     'loop' => Loop::get() // set the Event Loop
 ]);
 
