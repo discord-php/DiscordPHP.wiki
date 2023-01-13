@@ -21,6 +21,24 @@ $discord->on('ready', function (Discord $discord) {
     $discord->application->commands->save($command);
 });
 ```
+
+Alternatively, you can register a command using the `Discord\Builders\CommandBuilder` class:
+```php
+use Discord\Builders\CommandBuilder;
+
+$discord->on('ready', function (Discord $discord) {
+    // When bot is ready, attempt to create a global slash command "/ping"
+    // After the command created successfully in your bot, please remove this code
+    $discord->application->commands->save(
+        $discord->application->commands->create(CommandBuilder::new()
+            ->setName('ping')
+            ->setDescription('pong')
+        )->toArray()
+    );
+});
+```
+
+Then:
 ```php
 // Handle the command
 $discord->listenCommand('ping', function (Interaction $interaction) {
