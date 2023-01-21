@@ -28,7 +28,7 @@
 * [Private Channel](Channel)
 * [User](User)
 
-* Components
-  * [Buttons](Button)
-  * [ActionRow](ActionRow)
-  * [Option (commands)](Option_commands)
+Components
+* [Buttons](Button)
+* [ActionRow](ActionRow)
+* [Option (commands)](Option_commands)
