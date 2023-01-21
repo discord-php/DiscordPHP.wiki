@@ -27,6 +27,7 @@
   * Sticker
 * [Private Channel](Channel)
 * [User](User)
+
 * Components
   * [Buttons](Button)
   * [ActionRow](ActionRow)
