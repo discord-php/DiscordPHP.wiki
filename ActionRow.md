@@ -14,6 +14,6 @@ use Discord\Builders\Components\ActionRow
 ## Add a component
 Attention! To use this method you must have the Component object!
 
-```
+```php
 $action = ActionRow::new()->addComponent($component);
 ```
