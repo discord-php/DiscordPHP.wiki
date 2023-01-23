@@ -13,6 +13,7 @@ use Discord\Parts\Channel\Message;
 ### [delayedReply()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_delayedReply)
 ### [delete()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_delete)
 ### [deleteReaction()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_deleteReaction)
+### [edit()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_edit)
 ### [react()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_react)
 ### [reply()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_reply)
 
