@@ -51,3 +51,23 @@ $channel->messages->fetch('123123123123123123')->done(function (Message $message
 });
 ```
 https://discord.com/developers/docs/resources/channel#get-channel-message
+
+## Delete a message
+
+You must first get the [Message](Message) object to use the code below.
+```php
+$message->delete()->done(function (Message $message) {
+  // ...
+});
+```
+
+## Edit a message
+
+You must first get the [Message](Message) object to use the code below.
+You also need the [MessageBuilder](https://discord-php.github.io/DiscordPHP/classes/Discord-Builders-MessageBuilder.html) to create a message.
+
+```php
+$message->edit(MessageBuilder::new()->setContent('new message content!'))->done(function (Message $message) {
+  // ...
+});
+```
