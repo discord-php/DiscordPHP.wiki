@@ -14,7 +14,6 @@ A Channel can be either a text or voice channel on a Discord guild.
 ### [createInvite()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Channel.html#method_createInvite)
 ### [createMessageCollector()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Channel.html#method_createMessageCollector)
 ### [deleteMessages()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Channel.html#method_deleteMessages)
-### [editMessage()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Channel.html#method_editMessage)
 ### [getInvites()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Channel.html#method_getInvites)
 ### [getMessage()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Channel.html#method_getMessage)
 ### [getMessageHistory()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Channel.html#method_getMessageHistory)
