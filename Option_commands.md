@@ -90,7 +90,6 @@ $discord->application->commands->save($discord->application->commands->create(Co
 and then for manage the command when executed:
 ```php
 $discord->listenCommand('greet', function (Interaction $interaction) {
-  $args = $interaction->data->options->toArray();
   $content = $interaction->data->options->offsetGet('text')->value;
   $interaction->respondWithMessage(MessageBuilder::new()->setContent($content));
 });
