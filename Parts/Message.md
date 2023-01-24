@@ -14,8 +14,11 @@ use Discord\Parts\Channel\Message;
 ### [delete()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_delete)
 ### [deleteReaction()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_deleteReaction)
 ### [edit()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_edit)
+### [fetch()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Part.html#method_fetch)
+### [fill()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Part.html#method_fill)
 ### [react()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_react)
 ### [reply()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_reply)
+### [startThread()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Channel-Message.html#method_startThread)
 
 ## Repositories
 * [ReactionRepository](Reaction) `$message->reactions`
