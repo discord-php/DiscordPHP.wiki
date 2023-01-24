@@ -61,7 +61,18 @@ Then:
 ```php
 // Handle
 $discord->listenCommand('greet', function (Interaction $interaction) {
-  $args = json_decode(json_encode($interaction->data->options));
-  $interaction->respondWithMessage(MessageBuilder::new()->setContent("Hello, <@{$args->user->value}>!"));
+  $args = $interaction->data->options->toArray();
+  $interaction->respondWithMessage(MessageBuilder::new()->setContent('Hello, <@[' . $args['user']['value'] . '>!'));
 });
 ```
+If you want an Object:
+```php
+// ...
+  $args = (object)$interaction->data->options->toArray();
+// ..
+```
+> **ⓘ Note**<br>
+> If you need to easily recover the data instead of using the Collector you can do it like this BUT is not recommended, rather it is better to use the above method:
+> ```php
+>   $args = json_decode(json_encode($interaction->data->options));
+> ```
