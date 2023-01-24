@@ -17,6 +17,7 @@
   * [Channel](Channel)
     * [Message](Message)
       * [Reaction](Reaction)
+      * [Embed](Embed)
     * [Overwrite](Overwrite)
     * [VoiceMember](Member)
     * [Webhook](Webhook)
@@ -32,3 +33,7 @@ Components
 * [Buttons](Button)
 * [ActionRow](ActionRow)
 * [Option (commands)](Option_commands)
+
+Builders
+* [MessageBuilder](MessageBuilder)
+* [CommandBuilde](CommandBuilder)
