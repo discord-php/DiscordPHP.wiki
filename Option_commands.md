@@ -56,8 +56,6 @@ $discord->application->commands->save($discord->application->commands->create(Co
   ->toArray()
 ));
 ```
-> **:warning: Warning!**<br>
-> Defining commands with the CommandBuilder no longer appears to be supported in `PHP 8.2` as `Creation of dynamic property is deprecated`
 
 Then:
 ```php
