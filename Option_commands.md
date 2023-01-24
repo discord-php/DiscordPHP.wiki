@@ -109,7 +109,6 @@ $discord->listenCommand('mycommand', function (Interaction $interaction) {
 
 ***
 
-```php
 > **ⓘ Note**<br>
 > To retrieve the associative array directly from the command and turn it into an object without having to retrieve each argument first, you can do this. It turns out, however, that it is not recommended to use.
 > ```php
