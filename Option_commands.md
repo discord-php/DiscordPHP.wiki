@@ -64,17 +64,54 @@ Then:
 // Handle
 $discord->listenCommand('greet', function (Interaction $interaction) {
   $args = $interaction->data->options->toArray();
-  $interaction->respondWithMessage(MessageBuilder::new()->setContent('Hello, <@[' . $args['user']['value'] . '>!'));
+  $user = $interaction->data->resolved->users->first();
+  $interaction->respondWithMessage(MessageBuilder::new()->setContent('Hello, {$user}));
 });
 ```
-If you want an Object:
+
+## Send a custom message
+In this case, the example proposed in the link above is used.
+
 ```php
-// ...
-  $args = (object)$interaction->data->options->toArray();
-// ..
+use Discord\Builders\CommandBuilder;
+
+//...
+
+$discord->application->commands->save($discord->application->commands->create(CommandBuilder::new()
+  ->setName('say') 
+  ->setDescriptions('Say a phrase')
+  ->addOption((new Option($discord))
+    ->setName('text')
+    ->setDescription('Phrase')
+    ->setType(Option::STRING)
+    ->setRequired(true)
+  )
+  ->toArray()
+));
 ```
+
+and then for manage the command when executed:
+```php
+$discord->listenCommand('greet', function (Interaction $interaction) {
+  $args = $interaction->data->options->toArray();
+  $content = $interaction->data->options->offsetGet('text')->value;
+  $interaction->respondWithMessage(MessageBuilder::new()->setContent($content));
+});
+```
+
+## Ephemeral messages with Interaction response
+```php
+$discord->listenCommand('mycommand', function (Interaction $interaction) {
+  // ...
+  $interaction->respondWithMessage(MessageBuilder::new()->setContent($content), true);
+});
+```
+
+***
+
+```php
 > **ⓘ Note**<br>
-> If you need to easily recover the data instead of using the Collector you can do it like this BUT is not recommended, rather it is better to use the above method:
+> To retrieve the associative array directly from the command and turn it into an object without having to retrieve each argument first, you can do this. It turns out, however, that it is not recommended to use.
 > ```php
->   $args = json_decode(json_encode($interaction->data->options));
+>   $args = (object)$interaction->data->options->toArray();
 > ```
