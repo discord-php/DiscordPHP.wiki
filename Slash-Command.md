@@ -33,7 +33,8 @@ $discord->on('ready', function (Discord $discord) {
         $discord->application->commands->create(CommandBuilder::new()
             ->setName('ping')
             ->setDescription('pong')
-        )->toArray()
+            ->toArray()
+        )
     );
 });
 ```
