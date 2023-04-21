@@ -32,7 +32,7 @@
 Components
 * [ActionRow](ActionRow)
   * [Buttons](Button)
-  * [Option (commands)](Option_commands)
+  * [Option](Option_commands) (commands)
   * [SelectMenu](select_menu)
   * [TextInput](text_input)
 
