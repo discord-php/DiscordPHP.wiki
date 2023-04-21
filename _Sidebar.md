@@ -36,4 +36,4 @@ Components
 
 Builders
 * [MessageBuilder](MessageBuilder)
-* [CommandBuilde](CommandBuilder)
+* [CommandBuilder](CommandBuilder)
