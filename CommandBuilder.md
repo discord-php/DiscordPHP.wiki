@@ -18,4 +18,4 @@ use Discord\Builders\CommandBuilder;
 
 ***
 
-For examples please visit the [Option](Option_command) page or the [Slash Command](Slash-Command) page.
+For examples please visit the [Option](Option_commands) page or the [Slash Command](Slash-Command) page.
