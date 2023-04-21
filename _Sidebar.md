@@ -30,9 +30,11 @@
 * [User](User)
 
 Components
-* [Buttons](Button)
 * [ActionRow](ActionRow)
-* [Option (commands)](Option_commands)
+  * [Buttons](Button)
+  * [Option (commands)](Option_commands)
+  * [SelectMenu](select_menu)
+  * [TextInput](text_input)
 
 Builders
 * [MessageBuilder](MessageBuilder)
