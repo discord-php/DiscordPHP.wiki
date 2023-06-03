@@ -6,6 +6,24 @@ use Discord\Parts\Guild\Guild;
 
 A Guild is Discord's equivalent of a server. It contains all the Members, Channels, Roles, Bans etc.
 
+
+### Repositories
+
+| name                   | type                               | notes                                                                       |
+| ---------------------- | ---------------------------------- | --------------------------------------------------------------------------- |
+| roles                  | [Role](#role)                      |                                                                             |
+| emojis                 | [Emoji](#emoji)                    |                                                                             |
+| members                | [Member](#member)                  | May not contain offline members, see the [`loadAllMembers` option](#basics) |
+| channels               | [Channel](#channel)                |                                                                             |
+| stage_instances        | [StageInstance](#stage_instance)   |                                                                             |
+| guild_scheduled_events | [ScheduledEvent](#scheduled_event) |                                                                             |
+| stickers               | [Sticker](#sticker)                |                                                                             |
+| invites                | [Invite](#invite)                  | Not initially loaded                                                        |
+| bans                   | [Ban](#ban)                        | Not initially loaded without [`retrieveBans` option](#basics)               |
+| commands               | [Command](#command)                | Not initially loaded                                                        |
+| templates              | [GuildTemplate](#guild_template)   | Not initially loaded                                                        |
+| integrations           | [Integration](#integration)        | Not initially loaded                                                        |
+
 ## [Methods](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#methods)
 
 ### [createdTimestamp()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_createdTimestamp)
@@ -23,9 +41,26 @@ echo $guild->createdTimestamp();
 ```php
 function createRole([array<string|int, mixed> $data = [] ]) : ExtendedPromiseInterface
 ```
-Creates a role in the guild with a given array of attributes. Returns the created role in a promise.
+Creates a role in the guild with a given array of attributes.
+Shortcut for `$guild->roles->save($role);`
+Returns the created role in a promise.
+
 
 https://discord.com/developers/docs/resources/guild#create-guild-role
+
+
+#### Parameters
+
+| name          | type    | description                  | default               |
+| ------------- | ------- | ---------------------------- | --------------------- |
+| name          | string  | Role name                    | new role              |
+| permissions   | string  | Bitwise value of permissions | @everyone permissions |
+| color         | integer | RGB color value              | 0                     |
+| hoist         | bool    | Hoisted role?                | false                 |
+| icon          | string  | image data for Role icon     | null                  |
+| unicode_emoji | string  | unicode emoji for Role icon  | null                  |
+| mentionable   | bool    | Mentionable role?            | false                 |
+
 
 **Example**
 ```php
@@ -102,17 +137,39 @@ $guild->leave();
 ```php
 function transferOwnership(Member|int $member) : ExtendedPromiseInterface
 ```
-Transfers the ownership of the guild to another member. The bot must be the owner of the guild. Returns a promise with no data.
+Transfers the ownership of the guild to another member. The bot must be the owner of the guild.
+Takes a member object or a member ID.
+Returns a promise with no data.
+
+#### Parameters
+
+| name   | type                | description                 |
+| ------ | ------------------- | --------------------------- |
+| member | Member or member ID | The member to get ownership |
+| reason | string              | Reason for Audit Log        |
+
+**Example**
+```php
+$guild->transferOwnership($member)->done(...);
+// or
+$guild->transferOwnership('member_id')->done(...);
+```
 
 ### [unban()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_unban)
 
-Unbans a member. Alias for `$guild->bans->unban($user)`.
+Unbans a member when passed a `User` object or a user ID. Alias for `$guild->bans->unban($user)`. If you have the ban object, you can do `$guild->bans->delete($ban);`
 
 https://discord.com/developers/docs/resources/guild#remove-guild-ban
 
 ```php
 function unban(User|string $user) : ExtendedPromiseInterface
 ```
+
+#### Parameters
+
+| name    | type              | description       |
+| ------- | ----------------- | ----------------- |
+| user_id | `User` or user ID | The user to unban |
 
 **Example**
 ```php
