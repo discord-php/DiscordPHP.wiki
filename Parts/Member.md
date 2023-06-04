@@ -1,199 +1,96 @@
----
-title: "Member"
----
-
-Members represent a user in a guild. There is a member object for every guild-user relationship, meaning that there will be multiple member objects in the Discord client with the same user ID, but they will belong to different guilds.
-
-A member object can also be serialised into a mention string. For example:
+Members can be either part of [Guild](Guild) or Voice [Channel](Channel). See [User](User) for Discord User object.
 
 ```php
-$discord->on(Event::MESSAGE_CREATE, function (Message $message) {
-    // Hello <@member_id>!
-    // Note: `$message->member` will be `null` if the message originated from
-    // a private message, or if the member object was not cached.
-    $message->channel->sendMessage('Hello '.$message->member.'!');
-});
+use Discord\Parts\User\Member;
 ```
 
-### Properties
-
-| name                         | type                                  | description                                                                                                                                              |
-| ---------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| user                         | [User](#user)                         | the user part of the member                                                                                                                              |
-| nick                         | string                                | the nickname of the member                                                                                                                               |
-| avatar                       | ?string                               | The guild avatar URL of the member                                                                                                                       |
-| avatar_hash                  | ?string                               | The guild avatar hash of the member                                                                                                                      |
-| roles                        | Collection of [Roles](#role)          | roles the member is a part of                                                                                                                            |
-| joined_at                    | `Carbon` timestamp                    | when the member joined the guild                                                                                                                         |
-| deaf                         | bool                                  | whether the member is deafened                                                                                                                           |
-| mute                         | bool                                  | whether the member is muted                                                                                                                              |
-| pending                      | ?string                               | whether the user has not yet passed the guild's Membership Screening requirements                                                                        |
-| communication_disabled_until | `?Carbon`                             | when the user's timeout will expire and the user will be able to communicate in the guild again, null or a time in the past if the user is not timed out |
-| id                           | string                                | the user ID of the member                                                                                                                                |
-| username                     | string                                | the username of the member                                                                                                                               |
-| discriminator                | string                                | the four digit discriminator of the member                                                                                                               |
-| displayname                  | string                                | nick/username#discriminator                                                                                                                              |
-| guild                        | [Guild](#guild)                       | the guild the member is a part of                                                                                                                        |
-| guild_id                     | string                                | the id of the guild the member is a part of                                                                                                              |
-| string                       | status                                | the status of the member                                                                                                                                 |
-| game                         | [Activity](#activity)                 | the current activity of the member                                                                                                                       |
-| premium_since                | `Carbon` timestamp                    | when the member started boosting the guild                                                                                                               |
-| activities                   | Collection of [Activities](#activity) | the current activities of the member                                                                                                                     |
-
-### Ban the member
-
-Bans the member from the guild. Returns a [Ban](#ban) part in a promise.
-
-#### Parameters
-
-| name         | type   | description                                          |
-| ------------ | ------ | ---------------------------------------------------- |
-| daysToDelete | int    | number of days back to delete messages, default none |
-| reason       | string | reason for the ban                                   |
-
+This requires SERVER MEMBERS INTENT && configure in Discord call.
 ```php
-$member->ban(5, 'bad person')->done(function (Ban $ban) {
+$discord = new Discord([
+        'token' => 'YOURTOKEN',
+	'intents' => Intents::getDefaultIntents() | Intents::GUILD_MEMBERS,
+]);
+```
+https://discord.com/developers/applications/yourapp/bot
+
+A member is a relationship between a user and a guild. It contains user-to-guild specific data like roles.
+
+## [Methods](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#methods)
+
+### [addRole()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#method_addRole)
+```php
+function addRole(Role|string $role) : ExtendedPromiseInterface
+```
+### [ban()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#method_ban)
+```php
+function ban([int|null $daysToDeleteMessages = null ][, string|null $reason = null ]) : ExtendedPromiseInterface
+```
+
+### [getPermissions()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#method_getPermissions)
+```php
+function getPermissions([Channel|null $channel = null ]) : RolePermission
+```
+
+### [moveMember()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#method_moveMember)
+```php
+function moveMember(Channel|string $channel) : ExtendedPromiseInterface
+```
+
+### [removeRole()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#method_removeRole)
+```php
+function removeRole(Role|string $role) : ExtendedPromiseInterface
+```
+
+### [setNickname()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#method_setNickname)
+```php
+function setNickname([string|null $nick = null ]) : ExtendedPromiseInterface
+```
+
+### [sendMessage()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Member.html#method_sendMessage)
+```php
+function sendMessage(MessageBuilder $message) : ExtendedPromiseInterface
+```
+
+## [Events](https://discord-php.github.io/DiscordPHP/#events)
+
+Requires `GUILD_MEMBERS` intent
+### GUILD_MEMBER_ADD
+### GUILD_MEMBER_REMOVE
+### GUILD_MEMBER_UPDATE
+
+***
+
+## Get a Specific Member
+
+Retrieving a Guild Member requires `GUILD_MEMBERS` intent
+
+You must first get the [Guild](Guild) object to use the code below. Change `123123123123123123` below with the User ID you want to retrieve
+
+Cached, synchrounous (i.e. `loadAllMembers` option is `true`):
+```php
+$member = $guild->members->get('id', '123123123123123123');
+```
+
+Cached Member can be also retrieved from related objects:
+* [Message](Message) `$member = $message->member;` member who sent the message (only in a guild)
+
+
+If the code above returns `null`, you may need to fetch it first (Promise, asynchrounous):
+```php
+$guild->members->fetch('123123123123123123')->done(function (Member $member) {
     // ...
 });
 ```
+https://discord.com/developers/docs/resources/guild#get-guild-member
 
-### Set the nickname of the member
+## Set a Nickname of a Member
 
-Sets the nickname of the member. Requires the `MANAGE_NICKNAMES` permission or `CHANGE_NICKNAME` if changing self nickname. Returns nothing in a promise.
+Your BOT must have `manage_nicknames` [permission](Permission)
 
-#### Parameters
-
-| name | type   | description                                         |
-| ---- | ------ | --------------------------------------------------- |
-| nick | string | nickname of the member, null to clear, default null |
-
+Set `$member` nick name to "_newnick_":
 ```php
 $member->setNickname('newnick')->done(function () {
     // ...
 });
 ```
-
-### Move member to channel
-
-Moves the member to another voice channel. Member must already be in a voice channel. Takes a channel or channel ID and returns nothing in a promise.
-
-#### Parameters
-
-| name    | type                          | description                       |
-| ------- | ----------------------------- | --------------------------------- |
-| channel | [Channel](#channel) or string | the channel to move the member to |
-
-```php
-$member->moveMember($channel)->done(function () {
-    // ...
-});
-
-// or
-
-$member->moveMember('123451231231')->done(function () {
-    // ...
-});
-```
-
-### Add member to role
-
-Adds the member to a role. Takes a role or role ID and returns nothing in a promise.
-
-#### Parameters
-
-| name | type                    | description                   |
-| ---- | ----------------------- | ----------------------------- |
-| role | [Role](#role) or string | the role to add the member to |
-
-```php
-$member->addRole($role)->done(function () {
-    // ...
-});
-
-// or
-
-$member->addRole('1231231231')->done(function () {
-    // ...
-});
-```
-
-### Remove member from role
-
-Removes the member from a role. Takes a role or role ID and returns nothing in a promise.
-
-#### Parameters
-
-| name | type                    | description                   |
-| ---- | ----------------------- | ----------------------------- |
-| role | [Role](#role) or string | the role to remove the member from |
-
-```php
-$member->removeRole($role)->done(function () {
-    // ...
-});
-
-// or
-
-$member->removeRole('1231231231')->done(function () {
-    // ...
-});
-```
-
-### Timeout member
-
-Times out the member in the server. Takes a carbon or null to remove. Returns nothing in a promise.
-
-#### Parameters
-
-| name                         | type               | description                      |
-| ---------------------------- | ------------------ | -------------------------------- |
-| communication_disabled_until | `Carbon` or `null` | the time for timeout to lasts on |
-
-```php
-$member->timeoutMember(new Carbon('6 hours'))->done(function () {
-    // ...
-});
-
-// to remove
-$member->timeoutMember()->done(function () {
-    // ...
-});
-```
-
-### Get permissions of member
-
-Gets the effective permissions of the member:
-- When given a channel, returns the effective permissions of a member in a channel.
-- Otherwise, returns the effective permissions of a member in a guild.
-
-Returns a [role permission](#permissions).
-
-#### Parameters
-
-| name    | type                        | description                                      |
-| ------- | --------------------------- | ------------------------------------------------ |
-| channel | [Channel](#channel) or null | the channel to get the effective permissions for |
-
-```php
-$permissions = $member->getPermissions($channel);
-
-// or
-
-$permissions = $member->getPermissions();
-```
-
-### Get guild specific avatar URL
-
-Gets the server-specific avatar URL for the member. Only call this function if you need to change the format or size of the image, otherwise use `$member->avatar`. Returns a string.
-
-#### Parameters
-
-| name   | type   | description                                                                    |
-| ------ | ------ | ------------------------------------------------------------------------------ |
-| format | string | format of the image, one of png, jpg or webp, default webp and gif if animated |
-| size   | int    | size of the image, default 1024                                                |
-
-```php
-$url = $member->getAvatarAttribute('png', 2048);
-echo $url; // https://cdn.discordapp.com/guilds/:guild_id/users/:id/avatars/:avatar_hash.png?size=2048
-```
+https://discord.com/developers/docs/resources/guild#modify-guild-member
