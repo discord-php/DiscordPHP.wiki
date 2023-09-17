@@ -43,4 +43,4 @@ Builders
 
 ***
 
-[Showcase](Who used DiscordPHP)
+[Who used DiscordPHP](Showcase)
