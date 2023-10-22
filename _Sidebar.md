@@ -1,7 +1,7 @@
 [Discord](Discord)
 
 * [Application Command](Slash-Command) (Slash based)
-  * [Options](Option_commands) (Slash based)
+  * [Options](Option_commands)
 
 [Command Client](Command-Client) (Message based)
 
