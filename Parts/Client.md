@@ -23,9 +23,9 @@ API Documentation: https://discord.com/developers/docs/resources/user#modify-cur
 
 **Example**
 ```php
-$discord->save()->done(function () {
+$discord->save()->then(function () {
     echo 'Bot data updated!';
-});
+})->done();
 ```
 
 ### [setAvatar()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-User-Client.html#method_setAvatar)
