@@ -118,9 +118,10 @@ $discord->on(Event::MESSAGE_CREATE, function (Message $message, Discord $discord
     if ($message->content == 'delete this') { // 2
         $message
             ->delete() // 3
-            ->done(function ($deletedMessage) { // 4
+            ->then(function ($deletedMessage) { // 4
                 // Message is deleted, $deletedMessage is the data of cached Message
-            });
+            })
+            ->done();
     }
 });
 ```
