@@ -134,12 +134,12 @@ function joinVoiceChannel(Channel $channel[, bool $mute = false ][, bool $deaf =
 ```php
 $channel = $discord->getChannel('192180797392814081'); // Get the voice channel by ID
 
-$discord->joinVoiceChannel($channel)->done(function (VoiceClient $vc) {
+$discord->joinVoiceChannel($channel)->then(function (VoiceClient $vc) {
     echo "Joined voice channel.\r\n";
     $vc->playFile('myaudio.mp3');
 }, function ($e) {
     echo "There was an error joining the voice channel: {$e->getMessage()}\r\n"; 
-});
+})->done();
 ```
 
 ### [run()](https://discord-php.github.io/DiscordPHP/classes/Discord-Discord.html#method_run)
