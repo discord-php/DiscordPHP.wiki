@@ -85,12 +85,14 @@ $guild->commands->save($guildCommand);
 To delete a registered command, get the command id by right clicking the command prompt (make sure your developer setting is enabled):
 
 * Chat input command: Type the command first (e.g. /dphp), select the command from your bot, and right click on the command at top of the input
+
 ![gambar](https://github.com/discord-php/DiscordPHP/assets/87897282/524f8368-9fa4-4b53-97ef-b234a32c4abe)
 
-* All command type: Go to Server Settings > Apps: Integrations > Select the bot > Below commands, right click on the command you want to remove
+* All command type: Go to Server Settings > Apps: Integrations > Select the bot > below commands, right click on the command you want to remove
+
 ![gambar](https://github.com/discord-php/DiscordPHP/assets/87897282/40ff9354-8990-40ab-97a2-17d9b3c1b7fb)
 
-Run the code once:
+Run the code once (replace 123123123123123123 with the copied Command ID):
 
 - For Global Command:
 ```php
