@@ -80,6 +80,33 @@ $guildCommand = new Command($discord, ['name' => 'ping', 'description' => 'Pong!
 $guild->commands->save($guildCommand);
 ```
 
+## Deleting command
+
+To delete a registered command, get the command id by right clicking the command prompt (make sure your developer setting is enabled):
+
+* Chat input command: Type the command first (e.g. /dphp), select the command from your bot, and right click on the command at top of the input
+![gambar](https://github.com/discord-php/DiscordPHP/assets/87897282/524f8368-9fa4-4b53-97ef-b234a32c4abe)
+
+* All command type: Go to Server Settings > Apps: Integrations > Select the bot > Below commands, right click on the command you want to remove
+![gambar](https://github.com/discord-php/DiscordPHP/assets/87897282/40ff9354-8990-40ab-97a2-17d9b3c1b7fb)
+
+Run the code once:
+
+- For Global Command:
+```php
+$discord->on('ready', function (Discord $discord) {
+    // When bot is ready, attempt to remove a global slash command "/blep"
+    // After the command deleted successfully in your bot, please remove this code
+    $discord->application->commands->delete('123123123123123123')->done();
+});
+```
+
+- For Guild Command:
+```php
+$guild->application->commands->delete('123123123123123123')->done();
+```
+
+
 ## Old Slash Library
 
 > If you are previously using DiscordPHP v6.x linked with [DiscordPHP-Slash](https://github.com/discord-php/DiscordPHP-Slash), slash commands are now integrated into the main library. **You no longer need the DiscordPHP-Slash library anymore**!
