@@ -30,24 +30,24 @@ You must first get the [Message](Message) object to use the code below
 
 Adds a reaction `$emoji` to the `$message`:
 ```php
-$message->react($emoji)->done(function () {
+$message->react($emoji)->then(function () {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/channel#create-reaction
 
 Or with Unicode Emoji:
 ```php
-$message->react('😀')->done(function () {
+$message->react('😀')->then(function () {
     // ...
-});
+})->done();
 ```
 
 Or with Custom Emoji:
 ```php
-$message->react(':michael:251127796439449631')->done(function () {
+$message->react(':michael:251127796439449631')->then(function () {
     // ...
-});
+})->done();
 ```
 
 ## Delete Reaction(s) from a Message
@@ -59,9 +59,9 @@ You must first get the [Message](Message) object to use the code below
 ### Delete all reactions
 (e.g. delete all ~~[😀1][❤️2]~~)
 ```php
-$message->deleteReaction(Message::REACT_DELETE_ALL)->done(function () {
+$message->deleteReaction(Message::REACT_DELETE_ALL)->then(function () {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/channel#delete-all-reactions
 
@@ -69,9 +69,9 @@ https://discord.com/developers/docs/resources/channel#delete-all-reactions
 ### Delete reaction by current user
 (e.g. the bot reacted 😀 so **[😀4]** becomes [😀3]):
 ```php
-$message->deleteReaction(Message::REACT_DELETE_ME, $emoji)->done(function () {
+$message->deleteReaction(Message::REACT_DELETE_ME, $emoji)->then(function () {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/channel#delete-own-reaction
 
@@ -79,9 +79,9 @@ https://discord.com/developers/docs/resources/channel#delete-own-reaction
 ### Delete reaction by another user
 (e.g. an user reacted 😀 so [😀2] becomes [😀1]), change `123123123123123123` with User ID:
 ```php
-$message->deleteReaction(Message::REACT_DELETE_ID, $emoji, '123123123123123123')->done(function () {
+$message->deleteReaction(Message::REACT_DELETE_ID, $emoji, '123123123123123123')->then(function () {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/channel#delete-user-reaction
 
@@ -89,9 +89,9 @@ https://discord.com/developers/docs/resources/channel#delete-user-reaction
 ### Delete all reactions of one emoji
 (e.g. deleting 😂 from [😀1]~~[😂4]~~[❤️2] becomes [😀1][❤️2])
 ```php
-$message->deleteReaction(Message::REACT_DELETE_EMOJI, $emoji)->done(function () {
+$message->deleteReaction(Message::REACT_DELETE_EMOJI, $emoji)->then(function () {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/channel#delete-all-reactions-for-emoji
 
@@ -106,8 +106,8 @@ $reaction = $message->reactions->get('id', '😀');
 
 If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
-$message->reactions->fetch('😀')->done(function (Reaction $reactions) {
+$message->reactions->fetch('😀')->then(function (Reaction $reactions) {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/channel#get-reactions

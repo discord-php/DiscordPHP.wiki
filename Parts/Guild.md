@@ -70,9 +70,11 @@ $guild->createRole([
     'hoist' => true,
     'mentionable' => false,
     // more options in Docs
-])->done(function (Role $role) {
+])
+->then(function (Role $role) {
     echo "Created role {$role->name}";
-});
+})
+->done();
 ```
 
 ### [getAuditLog()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_getAuditLog)
@@ -87,9 +89,9 @@ $guild->getAuditLog([
     'user_id' => '123123123123123123'
     'action_type' => Entry::MEMBER_KICK,
     // more options in Docs
-])->done(function (AuditLog $auditLog) {
+])->then(function (AuditLog $auditLog) {
     var_dump($auditLog);
-});
+})->done();
 ```
 
 ### [getInvites()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_getInvites)
@@ -105,11 +107,11 @@ Retrieves a list of invites in the guild. Returns a collection of invites in a p
 
 **Example**
 ```php
-$guild->getInvites()->done(function (Collection $invites) {
+$guild->getInvites()->then(function (Collection $invites) {
     foreach ($invites as $invite) {
         echo "Invite code {$invite->code} on {$invite->channel->name}";
     }
-});
+})->done();
 ```
 
 ### [getVoiceRegions()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_getVoiceRegions)
@@ -150,9 +152,9 @@ Returns a promise with no data.
 
 **Example**
 ```php
-$guild->transferOwnership($member)->done(...);
+$guild->transferOwnership($member)->then(...)->done();
 // or
-$guild->transferOwnership('member_id')->done(...);
+$guild->transferOwnership('member_id')->then(...)->done();
 ```
 
 ### [unban()](https://discord-php.github.io/DiscordPHP/classes/Discord-Parts-Guild-Guild.html#method_unban)
@@ -230,7 +232,7 @@ Cached Guild can be also retrieved from related objects:
 
 If the code above returns `null` (which most likely won't since guilds are always cached), you may need to fetch it first (Promise, asynchronous):
 ```php
-$discord->guilds->fetch('123123123123123123')->done(function (Guild $guild) {
+$discord->guilds->fetch('123123123123123123')->then(function (Guild $guild) {
     // ...
-});
+})->done();
 ```

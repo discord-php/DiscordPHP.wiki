@@ -49,9 +49,9 @@ Message can be also retrieved from related objects:
 
 If the code above returns `null`, you may need to fetch it first (Promise, asynchrounous):
 ```php
-$channel->messages->fetch('123123123123123123')->done(function (Message $message) {
+$channel->messages->fetch('123123123123123123')->then(function (Message $message) {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/channel#get-channel-message
 
@@ -59,9 +59,9 @@ https://discord.com/developers/docs/resources/channel#get-channel-message
 
 You must first get the [Message](Message) object to use the code below.
 ```php
-$message->delete()->done(function (Message $message) {
+$message->delete()->then(function (Message $message) {
   // ...
-});
+})->done();
 ```
 
 ## Edit a message
@@ -70,7 +70,7 @@ You must first get the [Message](Message) object to use the code below.
 You also need the [MessageBuilder](https://discord-php.github.io/DiscordPHP/classes/Discord-Builders-MessageBuilder.html) to create a message.
 
 ```php
-$message->edit(MessageBuilder::new()->setContent('new message content!'))->done(function (Message $message) {
+$message->edit(MessageBuilder::new()->setContent('new message content!'))->then(function (Message $message) {
   // ...
-});
+})->done();
 ```

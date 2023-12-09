@@ -25,9 +25,9 @@ You must first get the [Guild](Guild) object and the [Member](Member) object to 
 
 Ban the `$member` with reason "_bad person_" and delete their messages from 5 days back:
 ```php
-$member->ban(5, 'bad person')->done(function (Ban $ban) {
+$member->ban(5, 'bad person')->then(function (Ban $ban) {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/guild#create-guild-ban
 
@@ -39,16 +39,16 @@ You must first get the [Guild](Guild) object and the [User](User) object or User
 
 Unban with `$user` object:
 ```php
-$guild->unban($user)->done(function () {
+$guild->unban($user)->then(function () {
     // ...
-});
+})->done();
 ```
 
 Or, change `123123123123123123` below with the User ID:
 ```php
-$guild->unban('123123123123123123')->done(function () {
+$guild->unban('123123123123123123')->then(function () {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/guild#remove-guild-ban
 
@@ -65,8 +65,8 @@ $ban = $guild->bans->get('user_id', '123123123123123123');
 
 If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
-$guild->bans->fetch('123123123123123123')->done(function (Ban $ban) {
+$guild->bans->fetch('123123123123123123')->then(function (Ban $ban) {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/guild#get-guild-ban

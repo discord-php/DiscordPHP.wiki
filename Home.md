@@ -111,7 +111,7 @@ An example of a [`Message`](Message) Part life cycle in a [`Channel`](Channel):
    1. Additionally if `storeMessages` option is enabled, cache locally into [`$channel`](Channel)`->messages` Repository
 2. A `Member` sends a "delete this" `Message`
 3. If BOT is instructed to `$message->delete()` or `$channel->messages->delete($message)`, BOT will send a `DELETE` HTTP request to Discord API
-4. Once the HTTP request is `done()`, the `$message` is `unset()` from [`$channel`](Channel)`->messages` Repository
+4. Once the HTTP request is `then()`, the `$message` is `unset()` from [`$channel`](Channel)`->messages` Repository, and `done()`
 
 ```php
 $discord->on(Event::MESSAGE_CREATE, function (Message $message, Discord $discord) { // 1

@@ -32,8 +32,8 @@ $webhook = $channel->webhooks->get('id', '123123123123123123');
 
 If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
-$channel->webhooks->fetch('123123123123123123')->done(function (Webhook $webhook) {
+$channel->webhooks->fetch('123123123123123123')->then(function (Webhook $webhook) {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/webhook#get-channel-webhooks

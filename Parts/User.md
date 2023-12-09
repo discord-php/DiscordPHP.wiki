@@ -39,9 +39,9 @@ Cached User can be also retrieved from related objects:
 
 If the code above returns `null`, you may need to fetch it first (Promise, synchronous):
 ```php
-$discord->users->fetch('123123123123123123')->done(function (User $user) {
+$discord->users->fetch('123123123123123123')->then(function (User $user) {
     // ...
-});
+})->done();
 ```
 
 https://discord.com/developers/docs/resources/user#get-user

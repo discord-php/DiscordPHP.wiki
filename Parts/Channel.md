@@ -65,9 +65,9 @@ $newchannel = $guild->channels->create([
     // more options in Docs
 ]);
 
-$guild->channels->save($newchannel)->done(function (Channel $channel) {
+$guild->channels->save($newchannel)->then(function (Channel $channel) {
     echo 'Created a new text channel - ID: ', $channel->id;
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/guild#create-guild-channel
 
@@ -89,9 +89,9 @@ $channel = $guild->channels->get('id', '123123123123123123');
 
 If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
-$guild->channels->fetch('123123123123123123')->done(function (Channel $channel) {
+$guild->channels->fetch('123123123123123123')->then(function (Channel $channel) {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/channel#get-channel
 
@@ -121,16 +121,16 @@ You must first get the [Member](Member) object to use the code below
 
 Move the `$member` to the `$channel`:
 ```php
-$channel->moveMember($member)->done(function () {
+$channel->moveMember($member)->then(function () {
     // ...
-});
+})->done();
 ```
 
 Or, change `123123123123123123` below with the Member ID:
 ```php
-$channel->moveMember('123123123123123123')->done(function () {
+$channel->moveMember('123123123123123123')->then(function () {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/guild#modify-guild-member
 
@@ -147,9 +147,11 @@ $channel->setPermissions($member, [
     'attach_files',
 ], [
     'add_reactions',
-])->done(function () {
+])
+->then(function () {
     // ...
-});
+})
+->done();
 ```
 https://discord.com/developers/docs/resources/channel#edit-channel-permissions
 
@@ -166,9 +168,9 @@ $myChannel = $guild->channels->get('123123123123123123');
 
 $myChannel->name = 'mycoolchannel';
 
-$guild->channels->save($myChannel)->done(function (Channel $channel) {
+$guild->channels->save($myChannel)->then(function (Channel $channel) {
     echo 'Renamed my channel to: ', $channel->name;
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/channel#modify-channel
 
@@ -178,8 +180,8 @@ Your BOT must have `manage_channels` permission
 You must first get the [Guild](Guild) object to use the code below. You can either use the [Channel](Channel) object or the snowflake ID
 
 ```php
-$guild->channels->delete('123123123123123123')->done(function (Channel $channel) {
+$guild->channels->delete('123123123123123123')->then(function (Channel $channel) {
     echo 'Deleted channel: ', $channel->name;
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/channel#deleteclose-channel

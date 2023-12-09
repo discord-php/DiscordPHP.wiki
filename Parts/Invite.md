@@ -31,9 +31,9 @@ $channel->createInvite([
     'max_age' => 60, // 1 minute
     'max_uses' => 5, // 5 uses
     // more options in Docs
-])->done(function (Invite $invite) {
+])->then(function (Invite $invite) {
     echo "Here is the invite link: {$invite->invite_url}";
-});
+})->done();
 ```
 
 https://discord.com/developers/docs/resources/channel#create-channel-invite
@@ -44,11 +44,11 @@ You must first get the [Channel](Channel) object to use the code below.
 
 Get all `$invites` to `$channel`:
 ```php
-$channel->getInvites()->done(function (Collection $invites) {
+$channel->getInvites()->then(function (Collection $invites) {
     foreach ($invites as $invite) {
         // ...
     }
-});
+})->done();
 ```
 
 https://discord.com/developers/docs/resources/channel#get-channel-invites
@@ -64,8 +64,8 @@ $invite = $guild->invites->get('code', 'abc123');
 
 If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
-$guild->invites->fetch('abc123')->done(function (Invite $invite) {
+$guild->invites->fetch('abc123')->then(function (Invite $invite) {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/invite#get-invite

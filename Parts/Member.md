@@ -77,9 +77,9 @@ Cached Member can be also retrieved from related objects:
 
 If the code above returns `null`, you may need to fetch it first (Promise, asynchrounous):
 ```php
-$guild->members->fetch('123123123123123123')->done(function (Member $member) {
+$guild->members->fetch('123123123123123123')->then(function (Member $member) {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/guild#get-guild-member
 
@@ -89,8 +89,8 @@ Your BOT must have `manage_nicknames` [permission](Permission)
 
 Set `$member` nick name to "_newnick_":
 ```php
-$member->setNickname('newnick')->done(function () {
+$member->setNickname('newnick')->then(function () {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/guild#modify-guild-member

@@ -34,9 +34,9 @@ $guild->createRole([
     'hoist' => true,
     'mentionable' => true,
     // more options in Docs
-])->done(function (Role $role) {
+])->then(function (Role $role) {
     echo 'Created a new role - ID:', $role->id;
-});
+})->done();
 ```
 
 https://discord.com/developers/docs/resources/guild#create-guild-role
@@ -52,9 +52,9 @@ $role = $guild->roles->get('id', '123123123123123123');
 
 If the code above returns `null`, you may need to freshen the `RoleRepository` first (Promise, asynchronous):
 ```php
-$guild->roles->freshen()->done(function (RoleRepository $roles) {
+$guild->roles->freshen()->then(function (RoleRepository $roles) {
     $role = $roles->get('id', '123123123123123123');
-});
+})->done();
 ```
 
 ## Add a Member to the Role
@@ -65,16 +65,16 @@ You must first get the [Member](Member) object to use the code below
 
 Add the `$member` to the `$role`:
 ```php
-$member->addRole($role)->done(function () {
+$member->addRole($role)->then(function () {
     // ...
-});
+})->done();
 ```
 
 Or, change `123123123123123123` below with the Role ID:
 ```php
-$member->addRole('123123123123123123')->done(function () {
+$member->addRole('123123123123123123')->then(function () {
     // ...
-});
+})->done();
 ```
 
 https://discord.com/developers/docs/resources/guild#add-guild-member-role
@@ -87,16 +87,16 @@ You must first get the [Member](Member) object to use the code below
 
 Remove the `$member` from the `$role`:
 ```php
-$member->removeRole($role)->done(function () {
+$member->removeRole($role)->then(function () {
     // ...
-});
+})->done();
 ```
 
 Or, change `123123123123123123` below with the Role ID:
 ```php
-$member->removeRole('123123123123123123')->done(function () {
+$member->removeRole('123123123123123123')->then(function () {
     // ...
-});
+})->done();
 ```
 
 https://discord.com/developers/docs/resources/guild#remove-guild-member-role

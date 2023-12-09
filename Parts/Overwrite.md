@@ -41,8 +41,8 @@ $overwrite = $channel->overwrites->create([
 
 // Member can send messages and attach files,
 // but can't add reactions to message.
-$channel->setOverwrite($member, $overwrite)->done(function () {
+$channel->setOverwrite($member, $overwrite)->then(function () {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/channel#edit-channel-permissions

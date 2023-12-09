@@ -33,8 +33,8 @@ Emoji can be also retrieved from related objects:
 
 If the code above returns `null`, you may need to fetch it first (Promise, asynchronous):
 ```php
-$guild->emojis->fetch('123123123123123123')->done(function (Emoji $emoji) {
+$guild->emojis->fetch('123123123123123123')->then(function (Emoji $emoji) {
     // ...
-});
+})->done();
 ```
 https://discord.com/developers/docs/resources/emoji#get-guild-emoji
