@@ -12,7 +12,7 @@ Improvements are welcome! The wiki pages can be edited by anyone with a GitHub a
 
 ### Event Loop
 
-DiscordPHP is powered by [ReactPHP/Event-Loop](https://github.com/reactphp/event-loop). It is important to know that `$discord->start()` starts the event loop and blocks the code execution until the loop is stopped.
+DiscordPHP is powered by [ReactPHP/Event-Loop](https://github.com/reactphp/event-loop). It is important to know that `$discord->run()` starts the event loop and blocks the code execution until the loop is stopped.
 
 ```php
 $discord = new Discord([
