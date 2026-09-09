@@ -6,6 +6,8 @@ https://github.com/discord-php/DiscordPHP-MTG/ — official extension + example 
 
 https://github.com/discord-php/DiscordPHP-NHA/ — official extension + example bot: the No-Human-Allowed agent sandbox
 
+https://github.com/discord-php/DiscordPHP-Tutelar/ — official example bot: community management — event logging, native onboarding, per-guild config on a PSR-4 module architecture
+
 https://github.com/Valgorithms/DiscordPHP-EventLogger/ — extension: drop-in audit logging for DiscordPHP bots, every gateway event formatted
 
 https://github.com/Valgorithms/Civilizationbot/ — example bot: Civ13 game-server management, player verification and moderation
